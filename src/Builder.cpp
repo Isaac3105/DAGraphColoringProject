@@ -33,8 +33,9 @@ int Builder::webBuilder(){
             }
         }
         if (skip) continue;
+        int webIndex = 0;
+
         for (auto w : lr.myUFDS.unpack()){
-            int webIndex = 0;
             for (auto lr2 : w){
                 lr.allLines.merge(lr2.allLines);
                 lr.startLine.merge(lr2.startLine);
