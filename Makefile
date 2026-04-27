@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/Max-Flow-DA
+CMAKE_SOURCE_DIR = /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/Max-Flow-DA
+CMAKE_BINARY_DIR = /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/Max-Flow-DA/CMakeFiles /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/Max-Flow-DA//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/CMakeFiles /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/Max-Flow-DA/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
