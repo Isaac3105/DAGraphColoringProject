@@ -1,14 +1,14 @@
 cmake_minimum_required(VERSION 3.28.3)
-project(Max_Flow_DA)
+project(Graph_Coloring_DA)
 
 set(CMAKE_CXX_STANDARD 14)
 
-add_executable(Max_Flow_DA
+add_executable(Graph_Coloring_DA
         src/main.cpp
         lib/Graph.h
         lib/MutablePriorityQueue.h
-        src/GraphBuilder.cpp
-        src/GraphBuilder.h
+        src/Builder.cpp
+        src/Builder.h
         src/Parser.cpp
         src/Parser.h
         src/Menu.cpp
