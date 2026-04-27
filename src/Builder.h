@@ -22,7 +22,7 @@ public:
     
     int webBuilder ();
     
-    map<web, set<web>> edgeBuilder ();
+    int edgeBuilder ();
 };
 
 
