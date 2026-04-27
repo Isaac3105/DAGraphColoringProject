@@ -1,5 +1,6 @@
 #include "Builder.h"
 #include "Data.h"
+#include "Graph.h"
 
 int Builder::webBuilder(){}
 int Builder::edgeBuilder(){
@@ -29,5 +30,16 @@ int Builder::edgeBuilder(){
 }
 
 int Builder::graphBuilder(){
-    
+    Graph<int>* g = new Graph<int>();
+    for(web w : Data::listWebs){
+        g->addVertex(w.id);
+    }
+    for(pair<web, set<web>> p : Data::listEdges){
+        web first = p.first;
+        for(web w : p.second){
+            g->addEdge(first.id, w.id, 0);
+
+        }
+    }
+    return 0;
 }
