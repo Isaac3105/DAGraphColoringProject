@@ -1,0 +1,27 @@
+#ifndef GRAPH_COLORING_DA_BUILDER_H
+#define GRAPH_COLORING_DA_BUILDER_H
+#include "../lib/Graph.h"
+#include "../lib/Data.h"
+#include <string>
+#include <map>
+#include <vector>
+
+using std::map;
+using std::pair;
+using std::string;
+using std::to_string;
+using std::vector;
+
+class Builder
+{
+public:
+    Builder(){}
+    int graphBuilder();
+    
+    int webBuilder ();
+    
+    int edgeBuilder ();
+};
+
+
+#endif //GRAPH_COLORING_DA_BUILDER_H
