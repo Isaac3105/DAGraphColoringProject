@@ -1,0 +1,34 @@
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CMakeLists.txt.user
+CTestTestfile.cmake
+Makefile.cmake
+Makefile
+
+# Build artifacts
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.out
+*.d
+
+# Executables / bins
+Max_Flow_DA
+build/
+bin/
+
+# IDEs / editors
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Coverage / logs
+coverage/
+*.log
