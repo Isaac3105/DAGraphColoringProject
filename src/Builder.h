@@ -5,12 +5,14 @@
 #include <string>
 #include <map>
 #include <vector>
+#include <set>
 
 using std::map;
 using std::pair;
 using std::string;
 using std::to_string;
 using std::vector;
+using std::set;
 
 class Builder
 {
@@ -20,7 +22,7 @@ public:
     
     int webBuilder ();
     
-    int edgeBuilder ();
+    map<web, set<web>> edgeBuilder ();
 };
 
 
