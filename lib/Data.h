@@ -14,6 +14,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <unordered_set>
+#include <unordered_map>
+#include "UFDS.h"
 
 //Macros
 #define ReviewerThemeDefault -1
@@ -23,19 +26,15 @@
 using std::string;
 using std::vector;
 
-/**
- * @brief Estrutura que representa um artigo/submissão (file).
- * * Armazena as informações cruciais de um ficheiro a ser revisto, como 
- * o ID único, título, autores e as suas áreas de domínio primário e secundário.
- */
-struct file
+
+struct live_range
 {
   int id;
-  string title;
-  string authors;
-  string email;
-  int primary;
-  int secondary;
+  string varName;
+  std::unordered_set<int> allLines;
+  std::unordered_set<int> startLine;
+  std::unordered_set<int> endLine;
+  UFDS* myUFDS;
 
   /**
    * @brief Operador de comparação para ordenação de submissões.
@@ -43,52 +42,20 @@ struct file
    * * @param f Referência para o objeto file a comparar.
    * @return true se o id atual for menor que o id do ficheiro f, false caso contrário.
    */
-  bool operator<(const file& f) const {
+  bool operator<(const live_range& f) const {
     return this->id < f.id;
   }
 };
 
 
 
-/**
- * @brief Estrutura que representa um revisor (reviewer).
- * * Mantém o registo do ID único de um revisor, o seu nome e as 
- * suas áreas de especialidade primária e secundária.
- */
-struct reviewer
+struct web
 {
   int id;
-  string name;
-  string email;
-  int primary;
-  int secondary;
-};
-
-/**
- * @brief Estrutura que guarda os parâmetros de restrição da conferência.
- * * Contém o número mínimo/máximo de revisões, assim como os identificadores 
- * globais para áreas de especialidade e domínios.
- */
-struct parameters
-{
-  int minReviewsPerSubmission;
-  int maxReviewsPerReviewer;
-  int primaryReviewerExpertise;
-  int secondaryReviewerExpertise;
-  int primarySubmissionDomain;
-  int secondarySubmissionDomain;
-};
-
-/**
- * @brief Estrutura responsável pelas opções de controlo do programa.
- * * Indica quais as funcionalidades ativas (como geração de assignments e análise de risco) 
- * e o nome do ficheiro de output a ser gerado.
- */
-struct control
-{
-  int generateAssignments;
-  int riskAnalysis;
-  std::string outputFileName = "";
+  string varName;
+  std::unordered_set<int> allLines;
+  std::unordered_set<int> startLine;
+  std::unordered_set<int> endLine;
 };
 
 /**
@@ -99,12 +66,9 @@ struct control
 class Data 
 {
   public:
-  static vector<reviewer> curReviewers;
-  static vector<file> curFiles;
-  static parameters curParameters;
-  static control curControl;
-  static std::vector<std::string> riskRes;
-  static std::vector<std::vector<std::string>> riskResK;
+  static vector<struct live_range> listLiveRanges;
+  static vector<struct web> listWebs;
+  static std::unordered_map<struct web, std::vector<struct web>> listEdges;
 };
 
 #endif /* MAXFLOW_PROJECT_DATA */
