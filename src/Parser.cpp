@@ -24,98 +24,61 @@ int Parser::readFile(string filename) {
     return -1;
   }
 
+  std::map<string,int> namesTimes = {};
+  std::map<string,UFDS*> namesUFDS = {};
+
   string line = "initial";
-  while (line != "#Submissions") getline(f, line);
-  bool sub = false, rev = false, par = false, control = false;
-  if (line == "#Submissions"){
-    getline(f, line);
-    while (getline(f, line)) {
-      if(line == "#Reviewers") break;
-      if(line.empty() || line[0] == '#') continue;
-      
-      std::stringstream ss(line);
-      std::string field;
-      file cur;
-      int index = -1;
-      while (std::getline(ss, field, ',')) {
-        index++;
-        std::string cleaned = trim(field);
-        if (index == 0) cur.id = std::stoi(cleaned);
-        if (index == 1) cur.title = cleaned;
-        if (index == 2) cur.authors = cleaned;
-        if (index == 3) cur.email = cleaned;
-        if (index == 4) cur.primary = std::stoi(cleaned);
-        if (index == 5 && !cleaned.empty()) cur.secondary = std::stoi(cleaned);
+
+  while(getline(f,line)){
+    if(line[0] == '#') {continue;}
+    struct live_range var;
+
+    std::stringstream ss(line);
+    std::string field;
+
+    int iteration = 0;
+    while(std::getline(ss,field,':')){
+      if(iteration == 0){var.varName = field;}
+      if(iteration == 1){
+        
+        field = trim(field);
+        std::stringstream ss2(field);
+        std::string line;
+
+        std::unordered_set<int> allLines = {};
+        std::unordered_set<int> startLine = {};
+        std::unordered_set<int> endLine = {};
+        while(std::getline(ss2,line,',')){
+          if(line[1] == '+'){startLine.insert(std::stoi(line));}
+          if(line[1] == '-'){endLine.insert(std::stoi(line));}
+          allLines.insert(std::stoi(line));
+        }
+
+        var.allLines = allLines;
+        var.startLine = startLine;
+        var.endLine = endLine;
       }
-      if (index == 4) cur.secondary = FileThemeDafault;
-      if (index == 5 && trim(line).back() == ',') cur.secondary = FileThemeDafault;
-      
-      Data::curFiles.push_back(cur);
     }
+
+    if(namesTimes.find(var.varName) == namesTimes.end()){
+      namesTimes[var.varName] = 1;
+    }
+    else{
+      namesTimes[var.varName] += 1;
+    }
+
+    var.id = namesTimes[var.varName];
+
+    Data::listLiveRanges.push_back(var);
   }
 
-  if (line == "#Reviewers"){
-    getline(f, line);
-    while (getline(f, line)) {
-      if(line == "#Parameters") break;
-      if (line.empty() || line[0] == '#') continue;
-
-      std::stringstream ss(line);
-      std::string field;
-      reviewer cur;
-      int index = -1;
-      while (std::getline(ss, field, ',')) {
-        index++;
-        std::string cleaned = trim(field);
-        if (index == 0) cur.id = std::stoi(cleaned);
-        if (index == 1) cur.name = cleaned;
-        if (index == 2) cur.email = cleaned;
-        if (index == 3) cur.primary = std::stoi(cleaned);
-        if (index == 4) cur.secondary = ReviewerThemeDefault;
-      }
-      if (index == 3) cur.secondary = ReviewerThemeDefault;
-      if (index == 4 && trim(line).back() == ',') cur.secondary = ReviewerThemeDefault;
-      Data::curReviewers.push_back(cur);
+  for(live_range& lv : Data::listLiveRanges){
+    if(namesUFDS.find(lv.varName) == namesUFDS.end()){
+      namesUFDS[lv.varName] = new UFDS(namesTimes[lv.varName]);
     }
+    lv.myUFDS = namesUFDS[lv.varName];
   }
 
-  if (line == "#Parameters"){
-    int index = 0;
-    while (getline(f, line)) {
-      if(line == "#Control") break;
-      if(line.empty() || line[0] == '#') continue;
-
-      std::stringstream ss(line);
-      std::string field;
-      
-      std::getline(ss, field, ','); 
-      std::getline(ss, field, ',');
-      if (index == 0) Data::curParameters.minReviewsPerSubmission = std::stoi(field);
-      if (index == 1) Data::curParameters.maxReviewsPerReviewer = std::stoi(field);
-      if (index == 2) Data::curParameters.primaryReviewerExpertise = std::stoi(field);
-      if (index == 3) Data::curParameters.secondaryReviewerExpertise = std::stoi(field);
-      if (index == 4) Data::curParameters.primarySubmissionDomain = std::stoi(field);
-      if (index == 5) Data::curParameters.secondarySubmissionDomain = std::stoi(field);
-      index++;
-    }
-  }
-  
-  if (line == "#Control"){
-    int index = 0;
-    while (getline(f, line)) {
-      if(line.empty() || line[0] == '#') continue;
-
-      std::stringstream ss(line);
-      std::string field;
-      
-      std::getline(ss, field, ','); 
-      std::getline(ss, field, ',');
-      if (index == 0) Data::curControl.generateAssignments = std::stoi(field);
-      if (index == 1) Data::curControl.riskAnalysis = std::stoi(field);
-      if (index == 2) Data::curControl.outputFileName = Data::curControl.outputFileName == "" ? field:Data::curControl.outputFileName;
-      index++;
-    }
-  }
   f.close();
   return 0;
 }

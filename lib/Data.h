@@ -15,7 +15,7 @@
 #include <string>
 #include <vector>
 #include <unordered_set>
-#include <unordered_map>
+#include <map>
 #include "UFDS.h"
 
 //Macros
@@ -56,6 +56,10 @@ struct web
   std::unordered_set<int> allLines;
   std::unordered_set<int> startLine;
   std::unordered_set<int> endLine;
+  bool operator<(const web& f) const {
+    return this->id < f.id;
+  }
+
 };
 
 /**
@@ -68,7 +72,7 @@ class Data
   public:
   static vector<struct live_range> listLiveRanges;
   static vector<struct web> listWebs;
-  static std::unordered_map<struct web, std::vector<struct web>> listEdges;
+  static std::map<struct web, std::vector<struct web>> listEdges;
 };
 
 #endif /* MAXFLOW_PROJECT_DATA */

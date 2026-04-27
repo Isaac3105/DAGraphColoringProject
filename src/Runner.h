@@ -63,7 +63,7 @@ public:
      * * @param m Referência ao dicionário (map) a ser preenchido com as correspondências (file -> revisores).
      * @return 0 se o mapeamento for bem-sucedido, -1 se houver parâmetros inválidos.
      */
-    int mapper(std::map<file, vector<reviewer>>& m);
+    int mapper();
 };
 
 #endif /* MAXFLOW_PROJECT_RUNNER */
