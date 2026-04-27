@@ -17,6 +17,8 @@ add_executable(Max_Flow_DA
         src/Runner.h
         lib/Data.h
         lib/Data.cpp
+        lib/UFDS.h
+        lib/UFDS.cpp
         src/Outputter.h
         src/Outputter.cpp
         )
