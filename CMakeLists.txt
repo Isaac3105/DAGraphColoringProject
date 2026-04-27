@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.28.3)
+project(Max_Flow_DA)
+
+set(CMAKE_CXX_STANDARD 14)
+
+add_executable(Max_Flow_DA
+        src/main.cpp
+        lib/Graph.h
+        lib/MutablePriorityQueue.h
+        src/GraphBuilder.cpp
+        src/GraphBuilder.h
+        src/Parser.cpp
+        src/Parser.h
+        src/Menu.cpp
+        src/Menu.h
+        src/Runner.cpp
+        src/Runner.h
+        lib/Data.h
+        lib/Data.cpp
+        src/Outputter.h
+        src/Outputter.cpp
+        )
