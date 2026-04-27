@@ -42,7 +42,7 @@ public:
      * @param linking Apontador para o mapa que relaciona cada ficheiro aos seus possíveis revisores.
      * @return int Retorna um código de estado (ex: 0 para sucesso).
      */
-    int builder (Graph<string> *myGraph, map<file, vector<reviewer>> *linking);
+    int builder ();
 };
 
 

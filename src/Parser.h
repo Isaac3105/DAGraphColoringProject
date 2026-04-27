@@ -11,6 +11,7 @@
 
 #include <iostream>
 #include <string>
+#include "../lib/UFDS.h"
 
 class Parser {
   public: 
