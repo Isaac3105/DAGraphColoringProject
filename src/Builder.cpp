@@ -44,9 +44,9 @@ int Builder::webBuilder(){
             for (int lrId : w){
                 for (auto& lr2 : Data::listLiveRanges){
                     if (lr2.id == lrId && lr2.varName == lr.varName){
-                        mergedAllLines.merge(lr2.allLines);
-                        mergedStartLine.merge(lr2.startLine);
-                        mergedEndLine.merge(lr2.endLine);
+                        for (int line : lr2.allLines) mergedAllLines.insert(line);
+                        for (int line : lr2.startLine) mergedStartLine.insert(line);
+                        for (int line : lr2.endLine) mergedEndLine.insert(line);
                         break;
                     }
                 }
