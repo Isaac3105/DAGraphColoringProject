@@ -1,15 +1,5 @@
-/**
- * @file Menu.h
- * @brief Definição da interface de utilizador baseada em terminal.
- * * Contém a declaração da classe Menu responsável por orquestrar a interação 
- * com o utilizador, chamando os parsers, construtores de grafos e runners.
- * * Projeto: Organização de Conferências Científicas (DA)
- * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
- * Grupo: DA2026_PRJ1_T13_G05
- */
-
-#ifndef MAXFLOW_PROJECT_MENU
-#define MAXFLOW_PROJECT_MENU
+#ifndef GRAPH_COLORING_PROJECT_MENU
+#define GRAPH_COLORING_PROJECT_MENU
 
 #include <iostream>
 #include <vector>
@@ -20,7 +10,7 @@
 
 #include "Runner.h"
 #include "Parser.h"
-#include "GraphBuilder.h"
+#include "Builder.h"
 #include "../lib/Data.h"
 
 
@@ -48,48 +38,23 @@ public:
 
 private:
     Parser* parser;
-    GraphBuilder* builder;
     Runner* runner;
 
-    /**
-     * @brief Menu para o carregamento dos ficheiros (datasets).
-     */
     void readFileMenu() const;
 
-    /**
-     * @brief Exibe o menu associado às submissões.
-     */
-    void showSumbissionsMenu() const;
-
-    /**
-     * @brief Exibe o menu com as informações sobre os revisores.
-     */
-    void showReviewersMenu() const;
-
-    /**
-     * @brief Exibe e permite gerir o menu dos parâmetros do modelo.
-     */
-    void showParametersMenu() const;
-
-    /**
-     * @brief Exibe e permite alterar as variáveis de controlo de execução do programa.
-     */
-    void showControlMenu() const;
-
-    /**
-     * @brief Despoleta o processo de construção do grafo bipartido.
-     */
     void buildGraphMenu() const;
+    
+    void buildWebsMenu() const;
 
-    /**
-     * @brief Executa os algoritmos principais (Edmonds-Karp) a partir da interface do menu.
-     */
+    void showRangesMenu() const;
+
+    void showRegistersMenu() const;
+    
+    void showWebsMenu() const;
+
     void runProgramMenu() const;
 
-    /**
-     * @brief Apresenta os resultados finais gerados pelo modelo.
-     */
     void showResultsMenu() const;
 };
 
-#endif /* MAXFLOW_PROJECT_MENU */
+#endif /* GRAPH_COLORING_PROJECT_MENU */
