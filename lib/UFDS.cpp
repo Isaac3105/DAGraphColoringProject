@@ -39,3 +39,26 @@ void UFDS::linkSets(unsigned int i, unsigned int j) {
     }
 }
 
+std::vector<std::vector<int>> UFDS::unpack(){
+    std::vector<std::vector<int>> res = {};
+    std::map<int,int> idFinalid = {};
+    std::map<int,int> realIndex = {};
+
+    int k = 0;
+
+    for(int i = 0; i < path.size(); i++){
+        if(realIndex.find(findSet(i)) == realIndex.end()){
+            res.push_back({});
+            realIndex[findSet(i)] = k;
+            k++;
+        }
+        idFinalid[i] = findSet(i);
+    }
+
+    for(int i = 0; i < path.size(); i++){
+        res[realIndex[idFinalid[i]]].push_back(i);
+    }
+
+    return res;
+}
+

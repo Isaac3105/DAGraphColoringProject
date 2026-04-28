@@ -20,7 +20,7 @@
 
 #include "Runner.h"
 #include "Parser.h"
-#include "GraphBuilder.h"
+#include "Builder.h"
 #include "../lib/Data.h"
 
 
@@ -48,7 +48,7 @@ public:
 
 private:
     Parser* parser;
-    GraphBuilder* builder;
+    Builder* builder;
     Runner* runner;
 
     /**

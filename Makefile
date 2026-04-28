@@ -117,24 +117,24 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named Max_Flow_DA
+# Target rules for targets named Graph_Coloring_DA
 
 # Build rule for target.
-Max_Flow_DA: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 Max_Flow_DA
-.PHONY : Max_Flow_DA
+Graph_Coloring_DA: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 Graph_Coloring_DA
+.PHONY : Graph_Coloring_DA
 
 # fast build rule for target.
-Max_Flow_DA/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/build
-.PHONY : Max_Flow_DA/fast
+Graph_Coloring_DA/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/build
+.PHONY : Graph_Coloring_DA/fast
 
 lib/Data.o: lib/Data.cpp.o
 .PHONY : lib/Data.o
 
 # target to build an object file
 lib/Data.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/lib/Data.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/lib/Data.cpp.o
 .PHONY : lib/Data.cpp.o
 
 lib/Data.i: lib/Data.cpp.i
@@ -142,7 +142,7 @@ lib/Data.i: lib/Data.cpp.i
 
 # target to preprocess a source file
 lib/Data.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/lib/Data.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/lib/Data.cpp.i
 .PHONY : lib/Data.cpp.i
 
 lib/Data.s: lib/Data.cpp.s
@@ -150,7 +150,7 @@ lib/Data.s: lib/Data.cpp.s
 
 # target to generate assembly for a file
 lib/Data.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/lib/Data.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/lib/Data.cpp.s
 .PHONY : lib/Data.cpp.s
 
 lib/UFDS.o: lib/UFDS.cpp.o
@@ -158,7 +158,7 @@ lib/UFDS.o: lib/UFDS.cpp.o
 
 # target to build an object file
 lib/UFDS.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/lib/UFDS.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/lib/UFDS.cpp.o
 .PHONY : lib/UFDS.cpp.o
 
 lib/UFDS.i: lib/UFDS.cpp.i
@@ -166,7 +166,7 @@ lib/UFDS.i: lib/UFDS.cpp.i
 
 # target to preprocess a source file
 lib/UFDS.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/lib/UFDS.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/lib/UFDS.cpp.i
 .PHONY : lib/UFDS.cpp.i
 
 lib/UFDS.s: lib/UFDS.cpp.s
@@ -174,39 +174,39 @@ lib/UFDS.s: lib/UFDS.cpp.s
 
 # target to generate assembly for a file
 lib/UFDS.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/lib/UFDS.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/lib/UFDS.cpp.s
 .PHONY : lib/UFDS.cpp.s
 
-src/GraphBuilder.o: src/GraphBuilder.cpp.o
-.PHONY : src/GraphBuilder.o
+src/Builder.o: src/Builder.cpp.o
+.PHONY : src/Builder.o
 
 # target to build an object file
-src/GraphBuilder.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/GraphBuilder.cpp.o
-.PHONY : src/GraphBuilder.cpp.o
+src/Builder.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Builder.cpp.o
+.PHONY : src/Builder.cpp.o
 
-src/GraphBuilder.i: src/GraphBuilder.cpp.i
-.PHONY : src/GraphBuilder.i
+src/Builder.i: src/Builder.cpp.i
+.PHONY : src/Builder.i
 
 # target to preprocess a source file
-src/GraphBuilder.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/GraphBuilder.cpp.i
-.PHONY : src/GraphBuilder.cpp.i
+src/Builder.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Builder.cpp.i
+.PHONY : src/Builder.cpp.i
 
-src/GraphBuilder.s: src/GraphBuilder.cpp.s
-.PHONY : src/GraphBuilder.s
+src/Builder.s: src/Builder.cpp.s
+.PHONY : src/Builder.s
 
 # target to generate assembly for a file
-src/GraphBuilder.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/GraphBuilder.cpp.s
-.PHONY : src/GraphBuilder.cpp.s
+src/Builder.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Builder.cpp.s
+.PHONY : src/Builder.cpp.s
 
 src/Menu.o: src/Menu.cpp.o
 .PHONY : src/Menu.o
 
 # target to build an object file
 src/Menu.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Menu.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Menu.cpp.o
 .PHONY : src/Menu.cpp.o
 
 src/Menu.i: src/Menu.cpp.i
@@ -214,7 +214,7 @@ src/Menu.i: src/Menu.cpp.i
 
 # target to preprocess a source file
 src/Menu.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Menu.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Menu.cpp.i
 .PHONY : src/Menu.cpp.i
 
 src/Menu.s: src/Menu.cpp.s
@@ -222,7 +222,7 @@ src/Menu.s: src/Menu.cpp.s
 
 # target to generate assembly for a file
 src/Menu.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Menu.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Menu.cpp.s
 .PHONY : src/Menu.cpp.s
 
 src/Outputter.o: src/Outputter.cpp.o
@@ -230,7 +230,7 @@ src/Outputter.o: src/Outputter.cpp.o
 
 # target to build an object file
 src/Outputter.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Outputter.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Outputter.cpp.o
 .PHONY : src/Outputter.cpp.o
 
 src/Outputter.i: src/Outputter.cpp.i
@@ -238,7 +238,7 @@ src/Outputter.i: src/Outputter.cpp.i
 
 # target to preprocess a source file
 src/Outputter.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Outputter.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Outputter.cpp.i
 .PHONY : src/Outputter.cpp.i
 
 src/Outputter.s: src/Outputter.cpp.s
@@ -246,7 +246,7 @@ src/Outputter.s: src/Outputter.cpp.s
 
 # target to generate assembly for a file
 src/Outputter.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Outputter.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Outputter.cpp.s
 .PHONY : src/Outputter.cpp.s
 
 src/Parser.o: src/Parser.cpp.o
@@ -254,7 +254,7 @@ src/Parser.o: src/Parser.cpp.o
 
 # target to build an object file
 src/Parser.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Parser.cpp.o
 .PHONY : src/Parser.cpp.o
 
 src/Parser.i: src/Parser.cpp.i
@@ -262,7 +262,7 @@ src/Parser.i: src/Parser.cpp.i
 
 # target to preprocess a source file
 src/Parser.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Parser.cpp.i
 .PHONY : src/Parser.cpp.i
 
 src/Parser.s: src/Parser.cpp.s
@@ -270,7 +270,7 @@ src/Parser.s: src/Parser.cpp.s
 
 # target to generate assembly for a file
 src/Parser.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Parser.cpp.s
 .PHONY : src/Parser.cpp.s
 
 src/Runner.o: src/Runner.cpp.o
@@ -278,7 +278,7 @@ src/Runner.o: src/Runner.cpp.o
 
 # target to build an object file
 src/Runner.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Runner.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Runner.cpp.o
 .PHONY : src/Runner.cpp.o
 
 src/Runner.i: src/Runner.cpp.i
@@ -286,7 +286,7 @@ src/Runner.i: src/Runner.cpp.i
 
 # target to preprocess a source file
 src/Runner.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Runner.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Runner.cpp.i
 .PHONY : src/Runner.cpp.i
 
 src/Runner.s: src/Runner.cpp.s
@@ -294,7 +294,7 @@ src/Runner.s: src/Runner.cpp.s
 
 # target to generate assembly for a file
 src/Runner.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/Runner.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/Runner.cpp.s
 .PHONY : src/Runner.cpp.s
 
 src/main.o: src/main.cpp.o
@@ -302,7 +302,7 @@ src/main.o: src/main.cpp.o
 
 # target to build an object file
 src/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/main.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/main.cpp.o
 .PHONY : src/main.cpp.o
 
 src/main.i: src/main.cpp.i
@@ -310,7 +310,7 @@ src/main.i: src/main.cpp.i
 
 # target to preprocess a source file
 src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/main.cpp.i
 .PHONY : src/main.cpp.i
 
 src/main.s: src/main.cpp.s
@@ -318,7 +318,7 @@ src/main.s: src/main.cpp.s
 
 # target to generate assembly for a file
 src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Max_Flow_DA.dir/build.make CMakeFiles/Max_Flow_DA.dir/src/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Graph_Coloring_DA.dir/build.make CMakeFiles/Graph_Coloring_DA.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
 # Help Target
@@ -329,16 +329,16 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... Max_Flow_DA"
+	@echo "... Graph_Coloring_DA"
 	@echo "... lib/Data.o"
 	@echo "... lib/Data.i"
 	@echo "... lib/Data.s"
 	@echo "... lib/UFDS.o"
 	@echo "... lib/UFDS.i"
 	@echo "... lib/UFDS.s"
-	@echo "... src/GraphBuilder.o"
-	@echo "... src/GraphBuilder.i"
-	@echo "... src/GraphBuilder.s"
+	@echo "... src/Builder.o"
+	@echo "... src/Builder.i"
+	@echo "... src/Builder.s"
 	@echo "... src/Menu.o"
 	@echo "... src/Menu.i"
 	@echo "... src/Menu.s"
