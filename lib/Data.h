@@ -17,6 +17,7 @@
 #include <unordered_set>
 #include <map>
 #include "UFDS.h"
+#include <set>
 
 //Macros
 #define ReviewerThemeDefault -1
@@ -72,7 +73,7 @@ class Data
   public:
   static vector<struct live_range> listLiveRanges;
   static vector<struct web> listWebs;
-  static std::map<struct web, std::vector<struct web>> listEdges;
+  static std::map<struct web, std::set<struct web>> listEdges;
 };
 
 #endif /* MAXFLOW_PROJECT_DATA */
