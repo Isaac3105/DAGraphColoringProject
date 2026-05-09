@@ -14,7 +14,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <unordered_set>
+#include <set>
 #include <map>
 #include "UFDS.h"
 #include <set>
@@ -32,9 +32,9 @@ struct live_range
 {
   int id;
   string varName;
-  std::unordered_set<int> allLines;
-  std::unordered_set<int> startLine;
-  std::unordered_set<int> endLine;
+  std::set<int> allLines;
+  std::set<int> startLine;
+  std::set<int> endLine;
   UFDS* myUFDS;
 
   /**
@@ -54,9 +54,9 @@ struct web
 {
   int id;
   string varName;
-  std::unordered_set<int> allLines;
-  std::unordered_set<int> startLine;
-  std::unordered_set<int> endLine;
+  std::set<int> allLines;
+  std::set<int> startLine;
+  std::set<int> endLine;
   bool operator<(const web& f) const {
     return this->id < f.id;
   }
