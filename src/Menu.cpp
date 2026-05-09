@@ -162,7 +162,7 @@ void Menu::buildGraphMenu() const{
     std::cout << std::endl;
     std::cout << "Building edge..." << std::endl;
     int retVal = builder->edgeBuilder();
-    if(retVal == 0){std::cout << "Build edge successful";}
+    if(retVal == 0){std::cout << "Build edge successful" << std::endl;}
     else{std::cout << "Error" << std::endl;}  
     std::cout << "Building graph..." << std::endl;  
     retVal = builder->graphBuilder();
@@ -172,6 +172,10 @@ void Menu::buildGraphMenu() const{
 }
 
 void Menu::runProgramMenu() const{
+    std::cout << "Running..." << std::endl;
+    int retv = runner->run();
+    if (retv) std::cout << "Error" << std::endl;
+    else std::cout << "Run Successful!" << std::endl;
 }
 
 void Menu::showResultsMenu() const{

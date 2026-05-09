@@ -750,9 +750,9 @@ void edmondsKarp(Graph<T> *g, T source, T target) {
 
 template <class T>
 bool Graph<T>::addFilledVertex(Vertex<T> v) {
-    if (findVertex(v.in) != nullptr)
+    if (findVertex(v.getInfo()) != nullptr)
         return false;
-    vertexSet.push_back(v);
+    vertexSet.push_back(&v);
     return true;
 }
 

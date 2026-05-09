@@ -41,7 +41,7 @@ int Runner::run(){
         }
         g->addFilledVertex(*node);
     }
-    
+    return 0;
 }
 
 
