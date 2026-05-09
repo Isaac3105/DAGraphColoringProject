@@ -34,7 +34,7 @@ public:
     /**
      * @brief Apontador para o grafo bipartido em que o Runner irá operar.
      */
-    Graph<std::string>* g;
+    Graph<int>* g;
 
     /**
      * @brief Variável estática responsável por identificar se o grafo foi corretamente construído.

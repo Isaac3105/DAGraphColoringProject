@@ -139,9 +139,11 @@ template <class T>
 class Graph {
 public:
     ~Graph();
+    bool addFilledVertex(Vertex<T> v);
+    bool removeVertexIncomming(const T &in);
     /*
-    * Auxiliary function to find a vertex with a given the content.
-    */
+     * Auxiliary function to find a vertex with a given the content.
+     */
     Vertex<T> *findVertex(const T &in) const;
     /*
      *  Adds a vertex with a given content or info (in) to a graph (this).
@@ -745,5 +747,31 @@ void edmondsKarp(Graph<T> *g, T source, T target) {
         augmentFlowAlongPath(s,t,flow);
     }
 }
+
+template <class T>
+bool Graph<T>::addFilledVertex(Vertex<T> v) {
+    if (findVertex(v.in) != nullptr)
+        return false;
+    vertexSet.push_back(v);
+    return true;
+}
+
+template <class T>
+bool Graph<T>::removeVertexIncomming(const T &in) {
+    for (auto it = vertexSet.begin(); it != vertexSet.end(); it++) {
+        if ((*it)->getInfo() == in) {
+            auto v = *it;
+            for (auto u : vertexSet) {
+                u->removeEdge(v->getInfo());
+            }
+            vertexSet.erase(it);
+            delete v;
+            return true;
+        }
+    }
+    return false;
+}
+
+
 
 #endif /* DA_TP_CLASSES_GRAPH */

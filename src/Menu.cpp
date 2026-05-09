@@ -78,7 +78,7 @@ void Menu::readFileMenu() const{
     Data::listLiveRanges = {};
     Data::listWebs = {};
     Data::listEdges = {};
-    runner->g = new Graph<std::string>();
+    runner->g = new Graph<int>();
     int retVal = parser->readFile(filename);
     if(retVal == 0){std::cout << "Read successful" << std::endl;}
     else{std::cout << "Error" << std::endl;}
@@ -142,7 +142,7 @@ void Menu::buildWebsMenu() const{
 void Menu::buildGraphMenu() const{
     std::cout << std::endl;
     std::cout << "Building graph..." << std::endl;
-    runner->g = new Graph<std::string>();
+    runner->g = new Graph<int>();
     int retVal = builder->graphBuilder();
     if(retVal == 0){std::cout << "Build successful" << std::endl;}
     else{std::cout << "Error" << std::endl;}
