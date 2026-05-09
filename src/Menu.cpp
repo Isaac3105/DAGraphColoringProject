@@ -39,7 +39,6 @@ void Menu::run() const
         }
         else if(action == 2){
             readFileMenu();
-
         }
         else if(action == 3){
             buildWebsMenu();
@@ -123,6 +122,19 @@ void Menu::showWebsMenu() const{
             }
             std::cout << std::endl;
         }
+    }
+    std::cout << std::endl;
+}
+
+void Menu::buildWebsMenu() const{
+    std::cout << std::endl;
+    std::cout << "Building webs..." << std::endl;
+    int retVal = builder->webBuilder();
+    if(retVal == 0){
+        std::cout << "Webs built successfully" << std::endl;
+    }
+    else{
+        std::cout << "Error building webs" << std::endl;
     }
     std::cout << std::endl;
 }
