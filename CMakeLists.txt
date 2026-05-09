@@ -1,10 +1,10 @@
-cmake_minimum_required(VERSION 3.22.1)
-project(Max_Flow_DA)
+cmake_minimum_required(VERSION 3.28.3)
+project(Graph_Coloring_DA)
 
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(Max_Flow_DA
+add_executable(Graph_Coloring_DA
         src/main.cpp
         lib/Graph.h
         lib/MutablePriorityQueue.h

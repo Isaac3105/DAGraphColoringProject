@@ -2,7 +2,7 @@
 
 Menu::Menu(){
     this->parser = new Parser();
-    this->builder = new GraphBuilder();
+    this->builder = new Builder();
     this->runner = new Runner();
 }
 
@@ -82,6 +82,19 @@ void Menu::readFileMenu() const{
 }
 
 void Menu::showSumbissionsMenu() const{
+    UFDS test = UFDS(6);
+    test.linkSets(2,3);
+    test.linkSets(1,2);
+    test.linkSets(4,5);
+    std::vector<std::vector<int>> unpacked_sets = test.unpack();
+    std::cout << std::endl;
+    for(std::vector<int> i : unpacked_sets){
+        for(int j : i){
+            std::cout << j << " ";
+        }
+        std::cout << std::endl;
+    }
+
 }
 
 void Menu::showReviewersMenu() const{

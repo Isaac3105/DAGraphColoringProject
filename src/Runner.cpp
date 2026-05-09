@@ -18,5 +18,5 @@ int Runner::run()
 
 int Runner::mapper()
 {
-
+    return 1;
 }
