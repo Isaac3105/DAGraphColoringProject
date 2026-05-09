@@ -14,14 +14,15 @@ void Menu::run() const
         while (action < 1 || action > 8)
         {
             action = -1;
-            std::cout << "1. Read file" << std::endl;
-            std::cout << "2. Show submissions" << std::endl;
-            std::cout << "3. Show reviewers" << std::endl;
-            std::cout << "4. Show parameters" << std::endl;
-            std::cout << "5. Show control" << std::endl;
-            std::cout << "6. Build graph" << std::endl;
-            std::cout << "7. Run Program" << std::endl;
-            std::cout << "8. Show results" << std::endl;
+            std::cout << "1. Read ranges file" << std::endl;
+            std::cout << "2. Read registers file" << std::endl;
+            std::cout << "3. Build webs" << std::endl;
+            std::cout << "4. Show ranges" << std::endl;
+            std::cout << "5. Show registers" << std::endl;
+            std::cout << "6. Show webs" << std::endl;
+            std::cout << "7. Build graph" << std::endl;
+            std::cout << "8. Run Program" << std::endl;
+            std::cout << "9. Show results" << std::endl;
             std::string temp;
             std::cin >> temp;
             try
@@ -37,24 +38,28 @@ void Menu::run() const
             readFileMenu();
         }
         else if(action == 2){
-            showSumbissionsMenu();
+            readFileMenu();
+
         }
         else if(action == 3){
-            showReviewersMenu();
+            buildWebsMenu();
         }
         else if(action == 4){
-            showParametersMenu();
+            showRangesMenu();
         }
         else if(action == 5){
-            showControlMenu();
+            showRegistersMenu();
         }
         else if(action == 6){
+            showWebsMenu();
+        }
+        else if(action == 7) {
             buildGraphMenu();
         }
-        else if(action == 7){
+        else if(action == 8) {
             runProgramMenu();
         }
-        else if(action == 8){
+        else if(action == 9){
             showResultsMenu();
         }
         action = -1;
@@ -81,29 +86,45 @@ void Menu::readFileMenu() const{
     return;
 }
 
-void Menu::showSumbissionsMenu() const{
-    UFDS test = UFDS(6);
-    test.linkSets(2,3);
-    test.linkSets(1,2);
-    test.linkSets(4,5);
-    std::vector<std::vector<int>> unpacked_sets = test.unpack();
+void Menu::showRangesMenu() const{
     std::cout << std::endl;
-    for(std::vector<int> i : unpacked_sets){
-        for(int j : i){
-            std::cout << j << " ";
-        }
-        std::cout << std::endl;
+    if(Data::listLiveRanges.empty()){
+        std::cout << "No ranges loaded." << std::endl;
     }
-
+    else{
+        std::cout << "Live Ranges:" << std::endl;
+        for(const auto& range : Data::listLiveRanges){
+            std::cout << "ID: " << range.id << " | Variable: " << range.varName 
+                    << " | Lines: ";
+            for(int line : range.allLines){
+                std::cout << line << " ";
+            }
+            std::cout << std::endl;
+        }
+    }
+    std::cout << std::endl;
 }
 
-void Menu::showReviewersMenu() const{
+void Menu::showRegistersMenu() const{
 }
 
-void Menu::showParametersMenu() const{
-}
-
-void Menu::showControlMenu() const{
+void Menu::showWebsMenu() const{
+    std::cout << std::endl;
+    if(Data::listWebs.empty()){
+        std::cout << "No webs loaded." << std::endl;
+    }
+    else{
+        std::cout << "Webs:" << std::endl;
+        for(const auto& web_item : Data::listWebs){
+            std::cout << "ID: " << web_item.id << " | Variable: " << web_item.varName 
+                      << " | Lines: ";
+            for(int line : web_item.allLines){
+                std::cout << line << " ";
+            }
+            std::cout << std::endl;
+        }
+    }
+    std::cout << std::endl;
 }
 
 void Menu::buildGraphMenu() const{
@@ -114,4 +135,3 @@ void Menu::runProgramMenu() const{
 
 void Menu::showResultsMenu() const{
 }
-
