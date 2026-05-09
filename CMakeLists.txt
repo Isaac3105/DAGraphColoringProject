@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.28.3)
 project(Graph_Coloring_DA)
 
 set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(Graph_Coloring_DA
         src/main.cpp
@@ -22,3 +23,9 @@ add_executable(Graph_Coloring_DA
         src/Outputter.h
         src/Outputter.cpp
         )
+
+# Make headers discoverable for both compiler and clangd/IntelliSense.
+target_include_directories(Max_Flow_DA PRIVATE
+        ${PROJECT_SOURCE_DIR}/src
+        ${PROJECT_SOURCE_DIR}/lib
+)
