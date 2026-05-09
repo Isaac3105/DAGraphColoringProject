@@ -25,7 +25,7 @@ add_executable(Graph_Coloring_DA
         )
 
 # Make headers discoverable for both compiler and clangd/IntelliSense.
-target_include_directories(Max_Flow_DA PRIVATE
+target_include_directories(Graph_Coloring_DA PRIVATE
         ${PROJECT_SOURCE_DIR}/src
         ${PROJECT_SOURCE_DIR}/lib
 )

@@ -1,6 +1,4 @@
-# this line is just a comment to be ignored
-sum: 7+,8,9,10-
-i: 1+,2,3,4,5,6-
-i: 9+,10,11,12-
-i: 12+,13,14-
-i: 20+,11,12-
+# comment line
+registers: 1
+# algorithm variants: basic, splitting and spilling each with a numeric parameter
+algorithm: basic

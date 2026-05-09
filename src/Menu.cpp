@@ -36,10 +36,10 @@ void Menu::run() const
             }
         }
         if(action == 1){
-            readFileMenu();
+            readRangesMenu();
         }
         else if(action == 2){
-            readFileMenu();
+            readRegistersMenu();
         }
         else if(action == 3){
             buildWebsMenu();
@@ -66,10 +66,10 @@ void Menu::run() const
     }
 }
 
-void Menu::readFileMenu() const{
+void Menu::readRangesMenu() const{
     std::cout << std::endl;
 
-    std::cout << "Write input filename" << std::endl;
+    std::cout << "Write ranges filename" << std::endl;
     std::string filename;
     std::cin >> filename;
 
@@ -79,7 +79,25 @@ void Menu::readFileMenu() const{
     Data::listWebs = {};
     Data::listEdges = {};
     runner->g = new Graph<std::string>();
-    int retVal = parser->readFile(filename);
+    int retVal = parser->readRanges(filename);
+    if(retVal == 0){std::cout << "Read successful" << std::endl;}
+    else{std::cout << "Error" << std::endl;}
+    std::cout << std::endl;
+    return;
+}
+
+void Menu::readRegistersMenu() const{
+    std::cout << std::endl;
+
+    std::cout << "Write registers filename" << std::endl;
+    std::string filename;
+    std::cin >> filename;
+
+    std::cout << "Reading..." << std::endl;
+
+    Data::numRegisters = 0;
+    Data::algorithmType = "none";
+    int retVal = parser->readRegisters(filename);
     if(retVal == 0){std::cout << "Read successful" << std::endl;}
     else{std::cout << "Error" << std::endl;}
     std::cout << std::endl;
