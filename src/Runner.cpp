@@ -1,6 +1,5 @@
 #include "Runner.h"
 #include "../lib/Data.h"
-#include <algorithm>
 #include <stack>
 
 bool Runner::buildSuccess = false;
@@ -12,9 +11,11 @@ int Runner::run() {
   int numRemoved = 0;
   int totalVertices = Data::g->getNumVertex();
 
+  std::unordered_map<Vertex<int> *, int> currentDegrees;
   for (auto node : Data::g->getVertexSet()) {
     node->setProcessing(false);
     node->setNum(-1);
+    currentDegrees[node] = node->getAdj().size();
   }
 
   while (numRemoved < totalVertices) {
@@ -24,18 +25,18 @@ int Runner::run() {
       if (node->isProcessing())
         continue;
 
-      int degree = 0;
-      for (auto e : node->getAdj()) {
-        if (!e->getDest()->isProcessing()) {
-          degree++;
-        }
-      }
-
-      if (degree < Data::numRegisters) {
+      if (currentDegrees[node] < Data::numRegisters) {
         s.push(node);
         node->setProcessing(true);
         numRemoved++;
         again = true;
+
+        for (auto e : node->getAdj()) {
+          auto neighbor = e->getDest();
+          if (!neighbor->isProcessing()) {
+            currentDegrees[neighbor]--;
+          }
+        }
       }
     }
     if (!again) {
