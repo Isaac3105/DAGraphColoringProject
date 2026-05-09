@@ -2,6 +2,7 @@
 
 Menu::Menu(){
     this->parser = new Parser();
+    this->builder = new Builder();
     this->runner = new Runner();
 }
 
@@ -134,4 +135,3 @@ void Menu::runProgramMenu() const{
 
 void Menu::showResultsMenu() const{
 }
-

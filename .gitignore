@@ -32,3 +32,5 @@ bin/
 # Coverage / logs
 coverage/
 *.log
+
+.cache/

@@ -38,6 +38,7 @@ public:
 
 private:
     Parser* parser;
+    Builder* builder;
     Runner* runner;
 
     void readFileMenu() const;

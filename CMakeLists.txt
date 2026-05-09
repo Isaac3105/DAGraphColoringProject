@@ -1,14 +1,15 @@
 cmake_minimum_required(VERSION 3.28.3)
-project(Max_Flow_DA)
+project(Graph_Coloring_DA)
 
 set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(Max_Flow_DA
+add_executable(Graph_Coloring_DA
         src/main.cpp
         lib/Graph.h
         lib/MutablePriorityQueue.h
-        src/GraphBuilder.cpp
-        src/GraphBuilder.h
+        src/Builder.cpp
+        src/Builder.h
         src/Parser.cpp
         src/Parser.h
         src/Menu.cpp
@@ -22,3 +23,9 @@ add_executable(Max_Flow_DA
         src/Outputter.h
         src/Outputter.cpp
         )
+
+# Make headers discoverable for both compiler and clangd/IntelliSense.
+target_include_directories(Max_Flow_DA PRIVATE
+        ${PROJECT_SOURCE_DIR}/src
+        ${PROJECT_SOURCE_DIR}/lib
+)
