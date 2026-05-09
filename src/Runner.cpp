@@ -15,7 +15,7 @@ int Runner::run(){
     while (g->getNumVertex()){
         bool again = false;
         for (auto node : g->getVertexSet()){
-            if (node->getAdj().size() < N){
+            if (node->getAdj().size() < Data::numRegisters){
                 s.push(node);
                 g->removeVertexIncomming(node->getInfo());
                 again = true;
@@ -29,6 +29,16 @@ int Runner::run(){
     while (g->getNumVertex()) {
         auto node = s.top();
         s.pop();
+        std::vector<bool> available(Data::numRegisters, true);
+        for (auto i : node->getAdj()){
+            available[i->getDest()->getNum()] = false;
+        }
+        for (int i = 0; i < available.size(); i++){
+            if (available[i]){
+                node->setNum(i);
+                break;
+            }
+        }
         g->addFilledVertex(*node);
     }
     
