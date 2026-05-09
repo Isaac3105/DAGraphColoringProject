@@ -1,7 +1,7 @@
 #include <algorithm>
 #include "Builder.h"
-#include "Data.h"
-#include "Graph.h"
+#include "lib/Data.h"
+#include "lib/Graph.h"
 
 int Builder::webBuilder(){
     std::map<int, std::vector<live_range>> mapaLinhas = {};
