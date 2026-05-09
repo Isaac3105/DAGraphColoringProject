@@ -1,51 +1,68 @@
 #include "Runner.h"
+#include "../lib/Data.h"
 #include <algorithm>
 #include <stack>
-#include "../lib/Data.h"
 
 bool Runner::buildSuccess = false;
 
-Runner::Runner()
-{
-    this->g = new Graph<int>();
-}
+Runner::Runner() {}
 
-int Runner::run(){
-    std::stack<Vertex<int>*> s;
-    while (g->getNumVertex()){
-        bool again = false;
-        for (auto node : g->getVertexSet()){
-            if (node->getAdj().size() < Data::numRegisters){
-                s.push(node);
-                g->removeVertexIncomming(node->getInfo());
-                again = true;
-            }
+int Runner::run() {
+  std::stack<Vertex<int> *> s;
+  int numRemoved = 0;
+  int totalVertices = Data::g->getNumVertex();
+
+  for (auto node : Data::g->getVertexSet()) {
+    node->setProcessing(false);
+    node->setNum(-1);
+  }
+
+  while (numRemoved < totalVertices) {
+    bool again = false;
+    auto vertexSet = Data::g->getVertexSet();
+    for (auto node : vertexSet) {
+      if (node->isProcessing())
+        continue;
+
+      int degree = 0;
+      for (auto e : node->getAdj()) {
+        if (!e->getDest()->isProcessing()) {
+          degree++;
         }
-        if (!again){
-            return false;
-        }
-        
+      }
+
+      if (degree < Data::numRegisters) {
+        s.push(node);
+        node->setProcessing(true);
+        numRemoved++;
+        again = true;
+      }
     }
-    while (g->getNumVertex()) {
-        auto node = s.top();
-        s.pop();
-        std::vector<bool> available(Data::numRegisters, true);
-        for (auto i : node->getAdj()){
-            available[i->getDest()->getNum()] = false;
-        }
-        for (int i = 0; i < available.size(); i++){
-            if (available[i]){
-                node->setNum(i);
-                break;
-            }
-        }
-        g->addFilledVertex(*node);
+    if (!again) {
+      return 1; // Graph cannot be colored (needs spill)
     }
-    return 0;
+  }
+
+  while (!s.empty()) {
+    auto node = s.top();
+    s.pop();
+
+    std::vector<bool> available(Data::numRegisters, true);
+    for (auto e : node->getAdj()) {
+      int neighborColor = e->getDest()->getNum();
+      if (neighborColor != -1 && neighborColor < Data::numRegisters) {
+        available[neighborColor] = false;
+      }
+    }
+
+    for (int i = 0; i < available.size(); i++) {
+      if (available[i]) {
+        node->setNum(i);
+        break;
+      }
+    }
+  }
+  return 0;
 }
 
-
-int Runner::mapper()
-{
-    return 1;
-}
+int Runner::mapper() { return 1; }

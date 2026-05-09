@@ -73,7 +73,7 @@ int Builder::edgeBuilder(){
         vector<web> lineWebs = p.second;
         for(int i = 0; i < lineWebs.size(); i++){
             web web1 = lineWebs[i];
-            for(int j = i; j < lineWebs.size(); j++){
+            for(int j = i + 1; j < lineWebs.size(); j++){
                 web web2 = lineWebs[j];
                 if(!((std::find(web1.startLine.begin(),web1.startLine.end(),line) != web1.startLine.end() && std::find(web2.endLine.begin(), web2.endLine.end(), line) != web2.endLine.end())
                     || (std::find(web1.endLine.begin(), web1.endLine.end(), line) != web1.endLine.end() && std::find(web2.startLine.begin(), web2.startLine.end(), line) != web2.startLine.end()))){
@@ -99,5 +99,6 @@ int Builder::graphBuilder(){
 
         }
     }
+    Data::g = g;
     return 0;
 }

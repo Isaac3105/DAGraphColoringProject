@@ -752,7 +752,9 @@ template <class T>
 bool Graph<T>::addFilledVertex(Vertex<T> v) {
     if (findVertex(v.getInfo()) != nullptr)
         return false;
-    vertexSet.push_back(&v);
+    Vertex<T>* newVertex = new Vertex<T>(v.getInfo());
+    newVertex->setNum(v.getNum());
+    vertexSet.push_back(newVertex);
     return true;
 }
 
