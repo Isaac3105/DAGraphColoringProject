@@ -141,9 +141,12 @@ void Menu::buildWebsMenu() const{
 
 void Menu::buildGraphMenu() const{
     std::cout << std::endl;
-    std::cout << "Building graph..." << std::endl;
-    runner->g = new Graph<std::string>();
-    int retVal = builder->graphBuilder();
+    std::cout << "Building edge..." << std::endl;
+    int retVal = builder->edgeBuilder();
+    if(retVal == 0){std::cout << "Build edge successful";}
+    else{std::cout << "Error" << std::endl;}  
+    std::cout << "Building graph..." << std::endl;  
+    retVal = builder->graphBuilder();
     if(retVal == 0){std::cout << "Build successful" << std::endl;}
     else{std::cout << "Error" << std::endl;}
     std::cout << std::endl;

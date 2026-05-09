@@ -88,6 +88,7 @@ int Builder::edgeBuilder(){
 
 int Builder::graphBuilder(){
     Graph<int>* g = new Graph<int>();
+    
     for(web w : Data::listWebs){
         g->addVertex(w.id);
     }
