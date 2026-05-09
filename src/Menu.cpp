@@ -1,4 +1,5 @@
 #include "Menu.h"
+#include "Builder.h"
 
 Menu::Menu(){
     this->parser = new Parser();
@@ -116,8 +117,7 @@ void Menu::showWebsMenu() const{
     else{
         std::cout << "Webs:" << std::endl;
         for(const auto& web_item : Data::listWebs){
-            std::cout << "ID: " << web_item.id << " | Variable: " << web_item.varName 
-                      << " | Lines: ";
+            std::cout << "ID: " << web_item.id << " | Variable: " << web_item.varName << " | Lines: ";
             for(int line : web_item.allLines){
                 std::cout << line << " ";
             }
@@ -128,6 +128,13 @@ void Menu::showWebsMenu() const{
 }
 
 void Menu::buildGraphMenu() const{
+    std::cout << std::endl;
+    std::cout << "Building graph..." << std::endl;
+    runner->g = new Graph<std::string>();
+    int retVal = builder->graphBuilder();
+    if(retVal == 0){std::cout << "Build successful" << std::endl;}
+    else{std::cout << "Error" << std::endl;}
+    std::cout << std::endl;
 }
 
 void Menu::runProgramMenu() const{

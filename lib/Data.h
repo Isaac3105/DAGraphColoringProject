@@ -21,7 +21,7 @@
 
 //Macros
 #define ReviewerThemeDefault -1
-#define FileThemeDafault -2
+#define FileThemeDefault -2
 #define SuperNodeDefault -3
 
 using std::string;

@@ -3,7 +3,6 @@
 #include "Data.h"
 #include "Graph.h"
 
-int Builder::graphBuilder(){}
 int Builder::webBuilder(){
     std::map<int, std::vector<live_range>> mapaLinhas = {};
     std::vector<std::string> seenVars = {};
