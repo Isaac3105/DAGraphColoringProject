@@ -23,6 +23,7 @@ int Builder::webBuilder(){
             }
         }
     }
+    int webIndex = 0;
 
     for (auto& lr : Data::listLiveRanges){
         bool skip = false;
@@ -34,12 +35,11 @@ int Builder::webBuilder(){
         }
         if (skip) continue;
         seenVars.push_back(lr.varName);
-        int webIndex = 0;
 
         for (auto w : lr.myUFDS->unpack()){
-            std::unordered_set<int> mergedAllLines = {};
-            std::unordered_set<int> mergedStartLine = {};
-            std::unordered_set<int> mergedEndLine = {};
+            std::set<int> mergedAllLines = {};
+            std::set<int> mergedStartLine = {};
+            std::set<int> mergedEndLine = {};
 
             for (int lrId : w){
                 for (auto& lr2 : Data::listLiveRanges){
@@ -75,8 +75,8 @@ int Builder::edgeBuilder(){
             web web1 = lineWebs[i];
             for(int j = i; j < lineWebs.size(); j++){
                 web web2 = lineWebs[j];
-                if(!((web1.startLine.find(line) != web1.startLine.end() && web2.endLine.find(line) != web2.endLine.end())
-                    || (web1.endLine.find(line) != web1.endLine.end() && web2.startLine.find(line) != web2.startLine.end()))){
+                if(!((std::find(web1.startLine.begin(),web1.startLine.end(),line) != web1.startLine.end() && std::find(web2.endLine.begin(), web2.endLine.end(), line) != web2.endLine.end())
+                    || (std::find(web1.endLine.begin(), web1.endLine.end(), line) != web1.endLine.end() && std::find(web2.startLine.begin(), web2.startLine.end(), line) != web2.startLine.end()))){
                     Data::listEdges[web1].insert(web2);
                     Data::listEdges[web2].insert(web1);
                 }

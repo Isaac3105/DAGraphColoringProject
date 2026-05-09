@@ -146,6 +146,7 @@ void Menu::showWebsMenu() const{
 
 void Menu::buildWebsMenu() const{
     std::cout << std::endl;
+    Data::listWebs = {};
     std::cout << "Building webs..." << std::endl;
     int retVal = builder->webBuilder();
     if(retVal == 0){

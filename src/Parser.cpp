@@ -45,9 +45,9 @@ int Parser::readRanges(string filename) {
         std::stringstream ss2(field);
         std::string line;
 
-        std::unordered_set<int> allLines = {};
-        std::unordered_set<int> startLine = {};
-        std::unordered_set<int> endLine = {};
+        std::set<int> allLines = {};
+        std::set<int> startLine = {};
+        std::set<int> endLine = {};
         while(std::getline(ss2,line,',')){
           if(line[1] == '+'){startLine.insert(std::stoi(line));}
           if(line[1] == '-'){endLine.insert(std::stoi(line));}
@@ -58,6 +58,7 @@ int Parser::readRanges(string filename) {
         var.startLine = startLine;
         var.endLine = endLine;
       }
+      iteration++;
     }
 
     if(namesTimes.find(var.varName) == namesTimes.end()){
@@ -67,7 +68,7 @@ int Parser::readRanges(string filename) {
       namesTimes[var.varName] += 1;
     }
 
-    var.id = namesTimes[var.varName];
+    var.id = namesTimes[var.varName]-1;
 
     Data::listLiveRanges.push_back(var);
   }
