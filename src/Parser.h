@@ -23,7 +23,8 @@ class Parser {
      * * @param filename O caminho/nome do diretório e ficheiro a ser processado.
      * @return int Código de estado da operação (ex: 0 para sucesso, outro valor para falha de leitura).
      */
-    int readFile(std::string filename);
+    int readRanges(std::string filename);
+    int readRegisters(std::string filename);
 };
 
 #endif /* MAXFLOW_PROJECT_PARSER */

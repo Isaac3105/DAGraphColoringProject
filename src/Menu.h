@@ -41,7 +41,9 @@ private:
     Builder* builder;
     Runner* runner;
 
-    void readFileMenu() const;
+    void readRangesMenu() const;
+
+    void readRegistersMenu() const;
 
     void buildGraphMenu() const;
     
