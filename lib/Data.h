@@ -74,6 +74,8 @@ class Data
   static vector<struct live_range> listLiveRanges;
   static vector<struct web> listWebs;
   static std::map<struct web, std::set<struct web>> listEdges;
+  static int numRegisters;
+  static std::string algorithmType;
 };
 
 #endif /* MAXFLOW_PROJECT_DATA */

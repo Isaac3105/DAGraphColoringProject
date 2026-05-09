@@ -18,7 +18,7 @@ static std::string trim(const std::string &value) {
   return value.substr(start, end - start);
 }
 
-int Parser::readFile(string filename) {
+int Parser::readRanges(string filename) {
   ifstream f(filename);
   if (!f.is_open()) {
     return -1;
@@ -77,6 +77,47 @@ int Parser::readFile(string filename) {
       namesUFDS[lv.varName] = new UFDS(namesTimes[lv.varName]);
     }
     lv.myUFDS = namesUFDS[lv.varName];
+  }
+
+  f.close();
+  return 0;
+}
+
+int Parser::readRegisters(string filename) {
+  ifstream f(filename);
+  if (!f.is_open()) {
+    return -1;
+  }
+
+  string line = "initial";
+
+  while(getline(f,line)){
+    if(line[0] == '#') {continue;}
+    struct live_range var;
+
+    std::stringstream ss(line);
+    std::string field;
+
+    bool rOrA = false; // 0 means registers, 1 means algorithm
+
+    while(std::getline(ss,field,':')){
+      if(field == "registers"){
+        rOrA = false;
+        continue;
+      }
+      if(field == "algorithm"){
+        rOrA = true;
+        continue;
+      }
+      if(!rOrA){
+        field = trim(field);
+        Data::numRegisters = std::stoi(field);
+      }
+      if(rOrA){
+        field = trim(field);
+        Data::algorithmType = field;
+      }
+    }
   }
 
   f.close();
