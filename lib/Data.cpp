@@ -5,3 +5,4 @@ vector<struct web> Data::listWebs;
 std::map<struct web, std::set<struct web>> Data::listEdges;
 int Data::numRegisters;
 std::string Data::algorithmType;
+Graph<int>* Data::g;

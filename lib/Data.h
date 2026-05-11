@@ -18,6 +18,7 @@
 #include <map>
 #include "UFDS.h"
 #include <set>
+#include "Graph.h"
 
 //Macros
 #define ReviewerThemeDefault -1
@@ -76,6 +77,7 @@ class Data
   static std::map<struct web, std::set<struct web>> listEdges;
   static int numRegisters;
   static std::string algorithmType;
+  static Graph<int>* g;
 };
 
 #endif /* MAXFLOW_PROJECT_DATA */

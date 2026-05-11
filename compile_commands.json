@@ -1,50 +1,50 @@
 [
 {
-  "directory": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject",
-  "command": "/usr/bin/c++  -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/main.cpp.o -c /home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/main.cpp",
-  "file": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/main.cpp",
+  "directory": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject",
+  "command": "/usr/bin/c++  -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/main.cpp.o -c /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/main.cpp",
+  "file": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/main.cpp",
   "output": "CMakeFiles/Graph_Coloring_DA.dir/src/main.cpp.o"
 },
 {
-  "directory": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject",
-  "command": "/usr/bin/c++  -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Builder.cpp.o -c /home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Builder.cpp",
-  "file": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Builder.cpp",
+  "directory": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject",
+  "command": "/usr/bin/c++  -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Builder.cpp.o -c /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Builder.cpp",
+  "file": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Builder.cpp",
   "output": "CMakeFiles/Graph_Coloring_DA.dir/src/Builder.cpp.o"
 },
 {
-  "directory": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject",
-  "command": "/usr/bin/c++  -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Parser.cpp.o -c /home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Parser.cpp",
-  "file": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Parser.cpp",
+  "directory": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject",
+  "command": "/usr/bin/c++  -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Parser.cpp.o -c /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Parser.cpp",
+  "file": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Parser.cpp",
   "output": "CMakeFiles/Graph_Coloring_DA.dir/src/Parser.cpp.o"
 },
 {
-  "directory": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject",
-  "command": "/usr/bin/c++  -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Menu.cpp.o -c /home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Menu.cpp",
-  "file": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Menu.cpp",
+  "directory": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject",
+  "command": "/usr/bin/c++  -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Menu.cpp.o -c /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Menu.cpp",
+  "file": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Menu.cpp",
   "output": "CMakeFiles/Graph_Coloring_DA.dir/src/Menu.cpp.o"
 },
 {
-  "directory": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject",
-  "command": "/usr/bin/c++  -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Runner.cpp.o -c /home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Runner.cpp",
-  "file": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Runner.cpp",
+  "directory": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject",
+  "command": "/usr/bin/c++  -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Runner.cpp.o -c /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Runner.cpp",
+  "file": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Runner.cpp",
   "output": "CMakeFiles/Graph_Coloring_DA.dir/src/Runner.cpp.o"
 },
 {
-  "directory": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject",
-  "command": "/usr/bin/c++  -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/lib/Data.cpp.o -c /home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib/Data.cpp",
-  "file": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib/Data.cpp",
+  "directory": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject",
+  "command": "/usr/bin/c++  -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/lib/Data.cpp.o -c /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib/Data.cpp",
+  "file": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib/Data.cpp",
   "output": "CMakeFiles/Graph_Coloring_DA.dir/lib/Data.cpp.o"
 },
 {
-  "directory": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject",
-  "command": "/usr/bin/c++  -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/lib/UFDS.cpp.o -c /home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib/UFDS.cpp",
-  "file": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib/UFDS.cpp",
+  "directory": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject",
+  "command": "/usr/bin/c++  -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/lib/UFDS.cpp.o -c /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib/UFDS.cpp",
+  "file": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib/UFDS.cpp",
   "output": "CMakeFiles/Graph_Coloring_DA.dir/lib/UFDS.cpp.o"
 },
 {
-  "directory": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject",
-  "command": "/usr/bin/c++  -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src -I/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Outputter.cpp.o -c /home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Outputter.cpp",
-  "file": "/home/miguel/Desktop/DA/GraphColoring_Project/DAGraphColoringProject/src/Outputter.cpp",
+  "directory": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject",
+  "command": "/usr/bin/c++  -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src -I/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/lib -std=gnu++14 -o CMakeFiles/Graph_Coloring_DA.dir/src/Outputter.cpp.o -c /home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Outputter.cpp",
+  "file": "/home/isaac/Documentos/LEIC/2ºAno/2Semestre/DA/DAGraphColoringProject/src/Outputter.cpp",
   "output": "CMakeFiles/Graph_Coloring_DA.dir/src/Outputter.cpp.o"
 }
 ]

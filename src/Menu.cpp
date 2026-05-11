@@ -12,7 +12,7 @@ void Menu::run() const
     int action = -1;
     while (action == -1)
     {
-        while (action < 1 || action > 8)
+        while (action < 1 || action > 9)
         {
             action = -1;
             std::cout << "1. Read ranges file" << std::endl;
@@ -78,7 +78,7 @@ void Menu::readRangesMenu() const{
     Data::listLiveRanges = {};
     Data::listWebs = {};
     Data::listEdges = {};
-    runner->g = new Graph<std::string>();
+    Data::g = new Graph<int>();
     int retVal = parser->readRanges(filename);
     if(retVal == 0){std::cout << "Read successful" << std::endl;}
     else{std::cout << "Error" << std::endl;}
@@ -124,6 +124,10 @@ void Menu::showRangesMenu() const{
 }
 
 void Menu::showRegistersMenu() const{
+    std::cout << std::endl;
+    std::cout << "Number of registers: " << Data::numRegisters << std::endl;
+    std::cout << "Algorithm type: " << Data::algorithmType << std::endl;
+    std::cout << std::endl;
 }
 
 void Menu::showWebsMenu() const{
@@ -162,7 +166,7 @@ void Menu::buildGraphMenu() const{
     std::cout << std::endl;
     std::cout << "Building edge..." << std::endl;
     int retVal = builder->edgeBuilder();
-    if(retVal == 0){std::cout << "Build edge successful";}
+    if(retVal == 0){std::cout << "Build edge successful" << std::endl;}
     else{std::cout << "Error" << std::endl;}  
     std::cout << "Building graph..." << std::endl;  
     retVal = builder->graphBuilder();
@@ -172,7 +176,25 @@ void Menu::buildGraphMenu() const{
 }
 
 void Menu::runProgramMenu() const{
+    std::cout << "Running..." << std::endl;
+    int retv = runner->run();
+    if (retv) std::cout << "Error" << std::endl;
+    else std::cout << "Run Successful!" << std::endl;
 }
 
 void Menu::showResultsMenu() const{
+    std::cout << std::endl;
+    if(Data::g == nullptr){
+        std::cout << "No graph built yet." << std::endl;
+    }
+    else if(Data::g->getVertexSet().empty()){
+        std::cout << "No results available." << std::endl;
+    }
+    else{
+        std::cout << "Graph Coloring Results:" << std::endl;
+        for (auto v : Data::g->getVertexSet()){
+            std::cout << "Web: " << v->getInfo() << " | Color: " << v->getNum() << std::endl;
+        }
+    }
+    std::cout << std::endl;
 }
