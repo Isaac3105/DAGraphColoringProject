@@ -40,7 +40,23 @@ int Runner::run() {
       }
     }
     if (!again) {
-      return 1; // Graph cannot be colored (needs spill)
+      if (Data::algorithmType != "spilling") return 1;
+      
+      Vertex<int>* maxNode = vertexSet[0]; 
+      for (auto n : vertexSet){
+        if (!n->isProcessing() && currentDegrees[n] > currentDegrees[maxNode]) maxNode = n;
+      }
+      
+      maxNode->setProcessing(true);
+      numRemoved++;
+      again = true;
+
+      for (auto e : maxNode->getAdj()) {
+        auto neighbor = e->getDest();
+        if (!neighbor->isProcessing()) {
+          currentDegrees[neighbor]--;
+        }
+      }
     }
   }
 
