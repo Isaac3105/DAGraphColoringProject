@@ -178,6 +178,11 @@ void Menu::buildGraphMenu() const{
 void Menu::runProgramMenu() const{
     std::cout << "Running..." << std::endl;
     int retv = runner->run();
+    while(retv == -2){
+        builder->edgeBuilder();
+        builder->graphBuilder();
+        retv = runner->run();
+    }
     if (retv) std::cout << "Error" << std::endl;
     else std::cout << "Run Successful!" << std::endl;
 }
