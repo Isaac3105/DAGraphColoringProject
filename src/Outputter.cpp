@@ -38,7 +38,7 @@ int Outputter::createFile() {
     ss << "# Total number of registers used, followed by assignment to webs" << std::endl;
 
     std::map<int, std::vector<int>> registerToWebs;
-    int maxReg = 0;
+    int maxReg = -1;
     
     for (int i = 0; i < Data::listWebs.size(); i++){
         auto vertex = Data::g->findVertex(Data::listWebs[i].id);
@@ -49,14 +49,48 @@ int Outputter::createFile() {
         }
     }
     
-    ss << "registers: " << maxReg + 1 << std::endl;
+    ss << "registers: " << (maxReg >= 0 ? maxReg + 1 : 0) << std::endl;
     
     for (auto regWeb : registerToWebs){
         for (int i = 0; i < regWeb.second.size(); i++){
+            if (regWeb.first < 0) continue;
             ss << "r" << regWeb.first << ": " << "web" << regWeb.second[i] << std::endl;
         }
     }
     
+    if (Data::algorithmType == "spilling"){
+        ss << "# Spilled webs" << std::endl;
+        ss << "spilled: ";
+        int spilledCount = 0;
+        for (int i = 0; i < Data::listWebs.size(); i++){
+            auto vertex = Data::g->findVertex(Data::listWebs[i].id);
+            if (vertex != nullptr && vertex->getNum() < 0){
+                if (spilledCount > 0) ss << ",";
+                ss << "web" << i;
+                spilledCount++;
+            }
+        }
+        if (spilledCount == 0) ss << "none";
+        ss << std::endl;
+    }
+    
+    if (Data::algorithmType == "spliting"){
+        ss << std::endl;
+        ss << "# Splitting webs" << std::endl;
+        ss << "split: ";
+        int splitCount = 0;
+        for (int i = 0; i < Data::listWebs.size(); i++){
+            auto vertex = Data::g->findVertex(Data::listWebs[i].id);
+            if (vertex != nullptr && vertex->getNum() < 0){
+                if (splitCount > 0) ss << ",";
+                ss << "web" << i;
+                splitCount++;
+            }
+        }
+        if (splitCount == 0) ss << "none";
+        ss << std::endl;
+    }
+
     ofstream f("output.txt");
     if (!f.is_open()) return -1;
     f << ss.str();
