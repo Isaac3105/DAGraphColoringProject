@@ -82,8 +82,15 @@ int Runner::run() {
         // build linesAdj
         std::map<int,int> linesAdj = {};
         int curSum = 0;
+        std::vector<bool> seen (Data::listWebs.size(),false);
         for(int l : curWeb.allLines){
-          curSum += Data::dictLinha[l].size() - 1;
+          int maxId = 0;
+          for(web w : Data::dictLinha[l]){
+            maxId = w.id;
+          }
+          for(web w : Data::dictLinha[l]){
+            if(curWeb.id != w.id && !seen[w.id]){curSum++; seen[w.id] = true;}
+          }
           linesAdj[l] = curSum;
         }
 
