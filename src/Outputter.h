@@ -15,7 +15,7 @@
 
 class Outputter {
   public:
-    int createFile(Graph<int>* g);
+  int createFile();
 };
 
 #endif /* GRAPH_COLORING_DA_OUTPUTTER */

@@ -8,7 +8,7 @@
 
 using std::ofstream;
 
-int Outputter::createFile(Graph<int>* g) {
+int Outputter::createFile() {
     std::stringstream ss;
     ss << "# Total number of webs followed by the listing of the program points of each one" << std::endl << "# program points in each web are sorted in ascending order" << std::endl;
     
@@ -41,7 +41,7 @@ int Outputter::createFile(Graph<int>* g) {
     int maxReg = 0;
     
     for (int i = 0; i < Data::listWebs.size(); i++){
-        auto vertex = g->findVertex(Data::listWebs[i].id);
+        auto vertex = Data::g->findVertex(Data::listWebs[i].id);
         if (vertex != nullptr){
             int color = vertex->getNum();
             registerToWebs[color].push_back(i);
@@ -53,7 +53,7 @@ int Outputter::createFile(Graph<int>* g) {
     
     for (auto regWeb : registerToWebs){
         for (int i = 0; i < regWeb.second.size(); i++){
-            ss << regWeb.first << ": " << "web" << regWeb.second[i] << std::endl;
+            ss << "r" << regWeb.first << ": " << "web" << regWeb.second[i] << std::endl;
         }
     }
     

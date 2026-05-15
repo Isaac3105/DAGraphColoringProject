@@ -1,5 +1,6 @@
 #include "Menu.h"
 #include "Builder.h"
+#include "Outputter.h"
 
 Menu::Menu(){
     this->parser = new Parser();
@@ -12,7 +13,7 @@ void Menu::run() const
     int action = -1;
     while (action == -1)
     {
-        while (action < 1 || action > 9)
+        while (action < 1 || action > 10)
         {
             action = -1;
             std::cout << "1. Read ranges file" << std::endl;
@@ -24,6 +25,7 @@ void Menu::run() const
             std::cout << "7. Build graph" << std::endl;
             std::cout << "8. Run Program" << std::endl;
             std::cout << "9. Show results" << std::endl;
+            std::cout << "10. Outputter" << std::endl;
             std::string temp;
             std::cin >> temp;
             try
@@ -61,6 +63,10 @@ void Menu::run() const
         }
         else if(action == 9){
             showResultsMenu();
+        }
+        else if(action == 10){
+            Outputter o = Outputter();
+            o.createFile();
         }
         action = -1;
     }
