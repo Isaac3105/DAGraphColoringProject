@@ -61,14 +61,14 @@ int Builder::webBuilder(){
 }
 
 int Builder::edgeBuilder(){
-    map<int, vector<web>> dictLinha;
+    Data::dictLinha = {};
     for(web w : Data::listWebs){
         for(int i : w.allLines){
-            dictLinha[i].push_back(w);
+            Data::dictLinha[i].push_back(w);
         }
     }
 
-    for(pair<int, vector<web>> p : dictLinha){
+    for(pair<int, vector<web>> p : Data::dictLinha){
         int line = p.first;
         vector<web> lineWebs = p.second;
         for(int i = 0; i < lineWebs.size(); i++){

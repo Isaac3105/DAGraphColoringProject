@@ -19,6 +19,7 @@
 #include "UFDS.h"
 #include <set>
 #include "Graph.h"
+#include <map>
 
 //Macros
 #define ReviewerThemeDefault -1
@@ -78,6 +79,7 @@ class Data
   static int numRegisters;
   static std::string algorithmType;
   static Graph<int>* g;
+  static std::map<int, vector<web>> dictLinha;
 };
 
 #endif /* MAXFLOW_PROJECT_DATA */
