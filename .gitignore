@@ -1,13 +1,15 @@
-# CMake
+# CMake / build (gerado localmente — cada pessoa corre cmake + make)
+build/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-CMakeLists.txt.user
 CTestTestfile.cmake
-Makefile.cmake
 Makefile
+compile_commands.json
 
-# Build artifacts
+# Binários / artefactos de compilação
+Graph_Coloring_DA
+Max_Flow_DA
 *.o
 *.obj
 *.a
@@ -17,17 +19,15 @@ Makefile
 *.out
 *.d
 
-# Executables / bins
-Max_Flow_DA
-build/
-bin/
-
-# IDEs / editors
+# IDE / editor (config local; .clangd pode ficar no repo se a equipa quiser)
 .idea/
 .vscode/
 *.swp
 *~
 .DS_Store
+
+# Cursor / debug
+.cursor/
 
 # Coverage / logs
 coverage/

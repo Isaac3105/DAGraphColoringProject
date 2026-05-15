@@ -6,11 +6,12 @@ bool Runner::buildSuccess = false;
 
 Vertex<int> *getMaxNode(std::map<Vertex<int> *, int>& currentDegrees)
 {
-  auto vertexSet = Data::g->getVertexSet();
-  Vertex<int> *maxNode = vertexSet[0];
-  for (auto n : vertexSet)
+  Vertex<int> *maxNode = nullptr;
+  for (auto n : Data::g->getVertexSet())
   {
-    if (!n->isProcessing() && currentDegrees[n] > currentDegrees[maxNode])
+    if (n->isProcessing())
+      continue;
+    if (maxNode == nullptr || currentDegrees[n] > currentDegrees[maxNode])
       maxNode = n;
   }
   return maxNode;
@@ -72,14 +73,16 @@ int Runner::run() {
       }
       else if(Data::algorithmType == "splitting"){
         Vertex<int>* maxNode = getMaxNode(currentDegrees);
+        if(maxNode == nullptr){return 1;}
 
-        // get curWeb tracking curVertex
         web curWeb;
         for(web& w : Data::listWebs){
           if(w.id == maxNode->getInfo()){curWeb = w; break;}
         }
 
-        // build linesAdj
+        if(curWeb.allLines.size() < 2){return 1;}
+
+        // build linesAdj (cumulative interference weight per line)
         std::map<int,int> linesAdj = {};
         int curSum = 0;
         for(int l : curWeb.allLines){
@@ -87,19 +90,22 @@ int Runner::run() {
           linesAdj[l] = curSum;
         }
 
-        // get splitting line
+        // splitting line: first line whose cumulative weight reaches half of curSum
         int splittingLine = -1;
-
-        for(std::pair<int,int> p : linesAdj){
-          if(p.second*2 <= curSum){splittingLine = p.first;}
+        int target = (curSum + 1) / 2;
+        for(int l : curWeb.allLines){
+          if(linesAdj[l] >= target){
+            splittingLine = l;
+            break;
+          }
         }
 
-        if(splittingLine == -1){return false;}
+        if(splittingLine == -1){return 1;}
 
         //build resulting webs
-        int maxId = 0;
+        int maxId = -1;
         for(web w : Data::listWebs){
-          maxId = w.id;
+          if(w.id > maxId){maxId = w.id;}
         }
         web wLeft = {maxId+1, curWeb.varName, {}, {}, {}};
         web wRight = {maxId+2, curWeb.varName, {}, {}, {}};
@@ -133,85 +139,62 @@ int Runner::run() {
         //add new webs to listWebs
         Data::listWebs.push_back(wLeft);
         Data::listWebs.push_back(wRight);
-
-        //delete previous web from dictLinha
-        for(int i : curWeb.allLines){
-          for(int j = 0; j < Data::dictLinha[i].size(); j++){
-            if(Data::dictLinha[i][j].id == curWeb.id){Data::dictLinha[i].erase(Data::dictLinha[i].begin()+j); break;}
+        // rebuild dictLinha and listEdges (same logic as Builder::edgeBuilder)
+        Data::dictLinha.clear();
+        for (web& w : Data::listWebs) {
+          for (int line : w.allLines) {
+            Data::dictLinha[line].push_back(w);
           }
         }
-
-        //update dictLinhas with new webs
-        for(int i : wLeft.allLines){
-          Data::dictLinha[i].push_back(wLeft);
-        }
-        for(int i : wRight.allLines){
-          Data::dictLinha[i].push_back(wRight);
-        }
-
-        // remove curWeb from listEdges
-        for(std::pair<web, std::set<web>> pack : Data::listEdges){
-          pack.second.erase(curWeb);
-        }
-        Data::listEdges.erase(curWeb);
-
-        //update listEdges with new webs
-        Data::listEdges[wLeft] = {};
-        for (int l : wLeft.allLines)
-        {
-          vector<web> lineWebs = Data::dictLinha[l];
-          web web1 = wLeft;
-          for (int i = 0; i < lineWebs.size(); i++)
-          {
-            web web2 = lineWebs[i];
-            if (!((std::find(web1.startLine.begin(), web1.startLine.end(), l) != web1.startLine.end() && std::find(web2.endLine.begin(), web2.endLine.end(), l) != web2.endLine.end()) || (std::find(web1.endLine.begin(), web1.endLine.end(), l) != web1.endLine.end() && std::find(web2.startLine.begin(), web2.startLine.end(), l) != web2.startLine.end())))
-            {
-              Data::listEdges[web1].insert(web2);
-              Data::listEdges[web2].insert(web1);
-            }
-          }
-        }
-        Data::listEdges[wRight] = {};
-        for (int l : wRight.allLines)
-        {
-          vector<web> lineWebs = Data::dictLinha[l];
-          web web1 = wRight;
-          for (int i = 0; i < lineWebs.size(); i++)
-          {
-            web web2 = lineWebs[i];
-            if (!((std::find(web1.startLine.begin(), web1.startLine.end(), l) != web1.startLine.end() && std::find(web2.endLine.begin(), web2.endLine.end(), l) != web2.endLine.end()) || (std::find(web1.endLine.begin(), web1.endLine.end(), l) != web1.endLine.end() && std::find(web2.startLine.begin(), web2.startLine.end(), l) != web2.startLine.end())))
-            {
-              Data::listEdges[web1].insert(web2);
-              Data::listEdges[web2].insert(web1);
+        Data::listEdges.clear();
+        for (std::pair<int, vector<web>> p : Data::dictLinha) {
+          int line = p.first;
+          vector<web> lineWebs = p.second;
+          for (size_t i = 0; i < lineWebs.size(); i++) {
+            for (size_t j = i + 1; j < lineWebs.size(); j++) {
+              web web1 = lineWebs[i];
+              web web2 = lineWebs[j];
+              if (!((std::find(web1.startLine.begin(), web1.startLine.end(), line) != web1.startLine.end() && std::find(web2.endLine.begin(), web2.endLine.end(), line) != web2.endLine.end())
+                  || (std::find(web1.endLine.begin(), web1.endLine.end(), line) != web1.endLine.end() && std::find(web2.startLine.begin(), web2.startLine.end(), line) != web2.startLine.end()))) {
+                Data::listEdges[web1].insert(web2);
+                Data::listEdges[web2].insert(web1);
+              }
             }
           }
         }
 
-        //remove curWeb from graph
-        for(Vertex<int>* v : vertexSet){
-          if(v->getInfo() == curWeb.id){Data::g->removeVertex(v->getInfo()); break;}
+        // rebuild graph from listEdges, preserving processing state
+        std::map<int, bool> processingById;
+        for (Vertex<int>* v : Data::g->getVertexSet()) {
+          processingById[v->getInfo()] = v->isProcessing();
         }
+        currentDegrees.erase(maxNode);
 
-        //update graph with new webs
-        Data::g->addVertex(wLeft.id);
-        Data::g->addVertex(wRight.id);
-        for (std::pair<web, std::set<web>> p : Data::listEdges)
-        {
-          web first = p.first;
-          for (web w : p.second)
-          {
-            if(first.id == wLeft.id || first.id == wRight.id || w.id == wLeft.id || w.id == wRight.id){Data::g->addEdge(first.id, w.id, 0);}
+        delete Data::g;
+        Data::g = new Graph<int>();
+        for (web& w : Data::listWebs) {
+          Data::g->addVertex(w.id);
+        }
+        for (const auto& p : Data::listEdges) {
+          for (const web& w : p.second) {
+            Data::g->addEdge(p.first.id, w.id, 0);
+          }
+        }
+        for (Vertex<int>* v : Data::g->getVertexSet()) {
+          if (processingById.count(v->getInfo())) {
+            v->setProcessing(processingById[v->getInfo()]);
           }
         }
 
+        currentDegrees.clear();
+        for (Vertex<int>* node : Data::g->getVertexSet()) {
+          if (!node->isProcessing()) {
+            currentDegrees[node] = node->getAdj().size();
+          }
+        }
+        totalVertices = Data::g->getNumVertex();
         vertexSet = Data::g->getVertexSet();
-        
-        // Update totalVertices and initialize degrees for new webs
-        totalVertices++;
-        for (auto node : Data::g->getVertexSet())
-        {
-          currentDegrees[node] = node->getAdj().size();
-        }
+        again = true;
       }
       else{return 1;}
     }
