@@ -1,0 +1,2 @@
+registers: 100
+algorithm: free

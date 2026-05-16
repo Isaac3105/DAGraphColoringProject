@@ -12,9 +12,10 @@ void Menu::run() const
     int action = -1;
     while (action == -1)
     {
-        while (action < 1 || action > 9)
+        while (action < 0 || action > 9)
         {
             action = -1;
+            std::cout << "0. Exit" << std::endl;
             std::cout << "1. Read ranges file" << std::endl;
             std::cout << "2. Read registers file" << std::endl;
             std::cout << "3. Build webs" << std::endl;
@@ -25,7 +26,7 @@ void Menu::run() const
             std::cout << "8. Run Program" << std::endl;
             std::cout << "9. Show results" << std::endl;
             std::string temp;
-            std::cin >> temp;
+            if (!(std::cin >> temp)) return; // Handle EOF
             try
             {
                 action = std::stoi(temp);
@@ -35,7 +36,10 @@ void Menu::run() const
                 action = -1;
             }
         }
-        if(action == 1){
+        if(action == 0){
+            return;
+        }
+        else if(action == 1){
             readRangesMenu();
         }
         else if(action == 2){
