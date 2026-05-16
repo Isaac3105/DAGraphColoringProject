@@ -78,6 +78,8 @@ class Data
   static std::map<struct web, std::set<struct web>> listEdges;
   static int numRegisters;
   static std::string algorithmType;
+  static int algorithmLimit;
+  static vector<string> listSplitWebs;
   static Graph<int>* g;
   static std::map<int, vector<web>> dictLinha;
 };

@@ -7,10 +7,6 @@ web2: 4+,5,6,7-
 web3: 6+,7,8,9-
 web4: 8+,9,10,11-
 # Total number of registers used, followed by assignment to webs
-registers: 2
-r0: web2
-r0: web4
-r1: web1
-r1: web3
+registers: 0
 # Spilled webs
-spilled: web0
+spilled: web0,web1,web2,web3,web4

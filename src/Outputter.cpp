@@ -8,7 +8,7 @@
 
 using std::ofstream;
 
-int Outputter::createFile() {
+int Outputter::createFile(std::string filename) {
     std::stringstream ss;
     ss << "# Total number of webs followed by the listing of the program points of each one" << std::endl << "# program points in each web are sorted in ascending order" << std::endl;
     
@@ -74,24 +74,21 @@ int Outputter::createFile() {
         ss << std::endl;
     }
     
-    if (Data::algorithmType == "spliting"){
-        ss << std::endl;
-        ss << "# Splitting webs" << std::endl;
+    if (Data::algorithmType == "splitting"){
+        ss << "# Split webs" << std::endl;
         ss << "split: ";
-        int splitCount = 0;
-        for (int i = 0; i < Data::listWebs.size(); i++){
-            auto vertex = Data::g->findVertex(Data::listWebs[i].id);
-            if (vertex != nullptr && vertex->getNum() < 0){
-                if (splitCount > 0) ss << ",";
-                ss << "web" << i;
-                splitCount++;
+        if (Data::listSplitWebs.empty()) {
+            ss << "none";
+        } else {
+            for (int i = 0; i < Data::listSplitWebs.size(); i++){
+                if (i > 0) ss << ",";
+                ss << Data::listSplitWebs[i];
             }
         }
-        if (splitCount == 0) ss << "none";
         ss << std::endl;
     }
 
-    ofstream f("output.txt");
+    ofstream f(filename);
     if (!f.is_open()) return -1;
     f << ss.str();
     f.close();

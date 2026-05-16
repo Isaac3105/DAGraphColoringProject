@@ -9,25 +9,16 @@ run_test() {
     local expected=$3
 
     echo "Testing $alg_name..."
-    ./Graph_Coloring_DA <<EOF > /tmp/test_output.txt
-1
-$RANGES
-2
-$reg_file
-3
-7
-8
-9
-0
-EOF
+    ./Graph_Coloring_DA -b $RANGES $reg_file /tmp/test_output_alloc.txt > /tmp/test_output.txt 2> /tmp/test_error.txt
     
     if grep -q "Run Successful!" /tmp/test_output.txt && [ "$expected" == "success" ]; then
         echo "$alg_name: PASSED (Success)"
-    elif grep -q "Error" /tmp/test_output.txt && [ "$expected" == "fail" ]; then
+    elif grep -q "Error" /tmp/test_error.txt && [ "$expected" == "fail" ]; then
         echo "$alg_name: PASSED (Fail)"
     else
         echo "$alg_name: FAILED"
-        grep -A 5 "Running..." /tmp/test_output.txt
+        cat /tmp/test_error.txt
+        cat /tmp/test_output.txt
     fi
 }
 

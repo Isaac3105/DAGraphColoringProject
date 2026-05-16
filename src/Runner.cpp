@@ -204,6 +204,8 @@ static int runSpilling() {
     currentDegrees[node] = node->getAdj().size();
   }
 
+  int currentSpills = 0;
+
   while (numRemoved < totalVertices) {
     bool again = false;
     for (auto node : Data::g->getVertexSet()) {
@@ -237,6 +239,10 @@ static int runSpilling() {
         }
       }
       again = true;
+      currentSpills++;
+      if (Data::algorithmLimit != -1 && currentSpills > Data::algorithmLimit) {
+        return 1;
+      }
     }
   }
 
@@ -274,6 +280,8 @@ static int runSplitting() {
     currentDegrees[node] = node->getAdj().size();
   }
 
+  int currentSplits = 0;
+
   while (numRemoved < totalVertices) {
     bool again = false;
     auto vertexSet = Data::g->getVertexSet();
@@ -299,8 +307,17 @@ static int runSplitting() {
       if(maxNode == nullptr) return 1;
 
       web curWeb;
-      for(web& w : Data::listWebs){
-        if(w.id == maxNode->getInfo()){curWeb = w; break;}
+      int webIdx = -1;
+      for(int i = 0; i < Data::listWebs.size(); i++){
+        if(Data::listWebs[i].id == maxNode->getInfo()){
+          curWeb = Data::listWebs[i];
+          webIdx = i;
+          break;
+        }
+      }
+
+      if(webIdx != -1) {
+          Data::listSplitWebs.push_back("web" + std::to_string(webIdx));
       }
 
       if(curWeb.allLines.size() < 2){return 1;}
@@ -415,6 +432,10 @@ static int runSplitting() {
       totalVertices = Data::g->getNumVertex();
       vertexSet = Data::g->getVertexSet();
       again = true;
+      currentSplits++;
+      if (Data::algorithmLimit != -1 && currentSplits > Data::algorithmLimit) {
+        return 1;
+      }
     }
   }
 
@@ -443,6 +464,7 @@ static int runSplitting() {
 Runner::Runner() {}
 
 int Runner::run() {
+  Data::listSplitWebs.clear();
   if (Data::algorithmType == "free") {
     Graph<int> copiedGraph = copyGraphByValue(*Data::g);
 

@@ -9,13 +9,11 @@
 #ifndef GRAPH_COLORING_DA_OUTPUTTER
 #define GRAPH_COLORING_DA_OUTPUTTER
 
-#include <iostream>
 #include <string>
-#include "../lib/Graph.h"
 
 class Outputter {
   public:
-  int createFile();
+  int createFile(std::string filename = "output.txt");
 };
 
 #endif /* GRAPH_COLORING_DA_OUTPUTTER */

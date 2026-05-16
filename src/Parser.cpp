@@ -115,7 +115,14 @@ int Parser::readRegisters(string filename) {
       }
       if(rOrA){
         field = trim(field);
-        Data::algorithmType = field;
+        size_t commaPos = field.find(',');
+        if (commaPos != std::string::npos) {
+            Data::algorithmType = trim(field.substr(0, commaPos));
+            Data::algorithmLimit = std::stoi(trim(field.substr(commaPos + 1)));
+        } else {
+            Data::algorithmType = field;
+            Data::algorithmLimit = -1;
+        }
       }
     }
   }
