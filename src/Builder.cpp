@@ -1,3 +1,11 @@
+/**
+ * @file Builder.cpp
+ * @brief Implementação da construção de webs, arestas de interferência e grafo.
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
+ * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
+ * Grupo: DA2026_PRJ2_T13_G05
+ */
+
 #include <algorithm>
 #include "Builder.h"
 #include "../lib/Data.h"

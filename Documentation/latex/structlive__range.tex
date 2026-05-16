@@ -1,0 +1,111 @@
+\hypertarget{structlive__range}{}\doxysection{live\+\_\+range Struct Reference}
+\label{structlive__range}\index{live\_range@{live\_range}}
+
+
+Representa um intervalo de vida (live range) de uma variável num programa.  
+
+
+
+
+{\ttfamily \#include $<$Data.\+h$>$}
+
+
+
+Collaboration diagram for live\+\_\+range\+:
+% FIG 0
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structlive__range_a5fb1df36b1ba056b932b9a7fe1a30330}{operator$<$}} (const \mbox{\hyperlink{structlive__range}{live\+\_\+range}} \&f) const
+\begin{DoxyCompactList}\small\item\em Operador de comparação para ordenação de live ranges. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structlive__range_a387803b520bd888be13621a00ade4dd7}{id}}
+\item 
+string \mbox{\hyperlink{structlive__range_ab0a716ca4b3963dbeb320356b3404cb2}{var\+Name}}
+\item 
+std\+::set$<$ int $>$ \mbox{\hyperlink{structlive__range_a9e97763dc76b52f90bea797ecd98d34d}{all\+Lines}}
+\item 
+std\+::set$<$ int $>$ \mbox{\hyperlink{structlive__range_ad3978068c1ca137fada5a062d954a368}{start\+Line}}
+\item 
+std\+::set$<$ int $>$ \mbox{\hyperlink{structlive__range_a432341197ebf04166dc975e99fb08537}{end\+Line}}
+\item 
+\mbox{\hyperlink{classUFDS}{UFDS}} $\ast$ \mbox{\hyperlink{structlive__range_a63fa9cffec92dec8835ec5453c9c75bc}{my\+UFDS}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Representa um intervalo de vida (live range) de uma variável num programa. 
+
+
+\begin{DoxyItemize}
+\item Armazena o identificador, o nome da variável, o conjunto de linhas onde está viva, as linhas de início (+) e fim (-\/) do intervalo, e o \mbox{\hyperlink{classUFDS}{UFDS}} partilhado entre intervalos da mesma variável para fusão posterior em webs. 
+\end{DoxyItemize}
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structlive__range_a5fb1df36b1ba056b932b9a7fe1a30330}\label{structlive__range_a5fb1df36b1ba056b932b9a7fe1a30330}} 
+\index{live\_range@{live\_range}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!live\_range@{live\_range}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily bool live\+\_\+range\+::operator$<$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structlive__range}{live\+\_\+range}} \&}]{f }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Operador de comparação para ordenação de live ranges. 
+
+
+\begin{DoxyItemize}
+\item Permite ordenar os intervalos com base no identificador (id). @complexity O(1). 
+\begin{DoxyParams}{Parameters}
+{\em f} & Referência ao live range a comparar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true se o id atual for menor que o id de f, false caso contrário. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structlive__range_a9e97763dc76b52f90bea797ecd98d34d}\label{structlive__range_a9e97763dc76b52f90bea797ecd98d34d}} 
+\index{live\_range@{live\_range}!allLines@{allLines}}
+\index{allLines@{allLines}!live\_range@{live\_range}}
+\doxysubsubsection{\texorpdfstring{allLines}{allLines}}
+{\footnotesize\ttfamily std\+::set$<$int$>$ live\+\_\+range\+::all\+Lines}
+
+\mbox{\Hypertarget{structlive__range_a432341197ebf04166dc975e99fb08537}\label{structlive__range_a432341197ebf04166dc975e99fb08537}} 
+\index{live\_range@{live\_range}!endLine@{endLine}}
+\index{endLine@{endLine}!live\_range@{live\_range}}
+\doxysubsubsection{\texorpdfstring{endLine}{endLine}}
+{\footnotesize\ttfamily std\+::set$<$int$>$ live\+\_\+range\+::end\+Line}
+
+\mbox{\Hypertarget{structlive__range_a387803b520bd888be13621a00ade4dd7}\label{structlive__range_a387803b520bd888be13621a00ade4dd7}} 
+\index{live\_range@{live\_range}!id@{id}}
+\index{id@{id}!live\_range@{live\_range}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily int live\+\_\+range\+::id}
+
+\mbox{\Hypertarget{structlive__range_a63fa9cffec92dec8835ec5453c9c75bc}\label{structlive__range_a63fa9cffec92dec8835ec5453c9c75bc}} 
+\index{live\_range@{live\_range}!myUFDS@{myUFDS}}
+\index{myUFDS@{myUFDS}!live\_range@{live\_range}}
+\doxysubsubsection{\texorpdfstring{myUFDS}{myUFDS}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUFDS}{UFDS}}$\ast$ live\+\_\+range\+::my\+UFDS}
+
+\mbox{\Hypertarget{structlive__range_ad3978068c1ca137fada5a062d954a368}\label{structlive__range_ad3978068c1ca137fada5a062d954a368}} 
+\index{live\_range@{live\_range}!startLine@{startLine}}
+\index{startLine@{startLine}!live\_range@{live\_range}}
+\doxysubsubsection{\texorpdfstring{startLine}{startLine}}
+{\footnotesize\ttfamily std\+::set$<$int$>$ live\+\_\+range\+::start\+Line}
+
+\mbox{\Hypertarget{structlive__range_ab0a716ca4b3963dbeb320356b3404cb2}\label{structlive__range_ab0a716ca4b3963dbeb320356b3404cb2}} 
+\index{live\_range@{live\_range}!varName@{varName}}
+\index{varName@{varName}!live\_range@{live\_range}}
+\doxysubsubsection{\texorpdfstring{varName}{varName}}
+{\footnotesize\ttfamily string live\+\_\+range\+::var\+Name}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+lib/\mbox{\hyperlink{Data_8h}{Data.\+h}}\end{DoxyCompactItemize}

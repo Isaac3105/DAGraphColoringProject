@@ -1,0 +1,100 @@
+\hypertarget{classBuilder}{}\doxysection{Builder Class Reference}
+\label{classBuilder}\index{Builder@{Builder}}
+
+
+Constrói webs a partir de live ranges, arestas de interferência e o grafo final.  
+
+
+
+
+{\ttfamily \#include $<$Builder.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBuilder_af8e018e77879c6136e6dabbd5eab0634}{Builder}} ()
+\begin{DoxyCompactList}\small\item\em Construtor padrão da classe \mbox{\hyperlink{classBuilder}{Builder}}. @complexity O(1). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classBuilder_a3fa57121e3a6718fef558efd758eafab}{graph\+Builder}} ()
+\begin{DoxyCompactList}\small\item\em Instancia o grafo de interferência a partir de \mbox{\hyperlink{classData_a34b00d5ff6ea369aafd6d78f9c10f427}{Data\+::list\+Webs}} e \mbox{\hyperlink{classData_a9e59eb8949678535e3d18a0be85f11b2}{Data\+::list\+Edges}}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classBuilder_a5e9731defd26093fca989a290d98d9c4}{web\+Builder}} ()
+\begin{DoxyCompactList}\small\item\em Funde live ranges sobrepostos da mesma variável em webs (teias). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classBuilder_a2c12daff89a6b9033856a078b198709d}{edge\+Builder}} ()
+\begin{DoxyCompactList}\small\item\em Constrói o mapa de interferência entre webs (\mbox{\hyperlink{classData_a9e59eb8949678535e3d18a0be85f11b2}{Data\+::list\+Edges}} e \mbox{\hyperlink{classData_a3ff90436d8c10902dcb163ff343353ca}{Data\+::dict\+Linha}}). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Constrói webs a partir de live ranges, arestas de interferência e o grafo final. 
+
+
+\begin{DoxyItemize}
+\item Utiliza \mbox{\hyperlink{classUFDS}{UFDS}} para fundir intervalos da mesma variável e gera o grafo onde cada vértice é uma web e cada aresta representa interferência simultânea de registos. 
+\end{DoxyItemize}
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classBuilder_af8e018e77879c6136e6dabbd5eab0634}\label{classBuilder_af8e018e77879c6136e6dabbd5eab0634}} 
+\index{Builder@{Builder}!Builder@{Builder}}
+\index{Builder@{Builder}!Builder@{Builder}}
+\doxysubsubsection{\texorpdfstring{Builder()}{Builder()}}
+{\footnotesize\ttfamily Builder\+::\+Builder (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Construtor padrão da classe \mbox{\hyperlink{classBuilder}{Builder}}. @complexity O(1). 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classBuilder_a2c12daff89a6b9033856a078b198709d}\label{classBuilder_a2c12daff89a6b9033856a078b198709d}} 
+\index{Builder@{Builder}!edgeBuilder@{edgeBuilder}}
+\index{edgeBuilder@{edgeBuilder}!Builder@{Builder}}
+\doxysubsubsection{\texorpdfstring{edgeBuilder()}{edgeBuilder()}}
+{\footnotesize\ttfamily int Builder\+::edge\+Builder (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constrói o mapa de interferência entre webs (\mbox{\hyperlink{classData_a9e59eb8949678535e3d18a0be85f11b2}{Data\+::list\+Edges}} e \mbox{\hyperlink{classData_a3ff90436d8c10902dcb163ff343353ca}{Data\+::dict\+Linha}}). 
+
+
+\begin{DoxyItemize}
+\item Duas webs na mesma linha interferem exceto quando uma termina e a outra começa nessa linha. @complexity O(Σ\+\_\+l C(n\+\_\+l, 2)), onde n\+\_\+l é o número de webs na linha l. \begin{DoxyReturn}{Returns}
+0 em caso de sucesso. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\mbox{\Hypertarget{classBuilder_a3fa57121e3a6718fef558efd758eafab}\label{classBuilder_a3fa57121e3a6718fef558efd758eafab}} 
+\index{Builder@{Builder}!graphBuilder@{graphBuilder}}
+\index{graphBuilder@{graphBuilder}!Builder@{Builder}}
+\doxysubsubsection{\texorpdfstring{graphBuilder()}{graphBuilder()}}
+{\footnotesize\ttfamily int Builder\+::graph\+Builder (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Instancia o grafo de interferência a partir de \mbox{\hyperlink{classData_a34b00d5ff6ea369aafd6d78f9c10f427}{Data\+::list\+Webs}} e \mbox{\hyperlink{classData_a9e59eb8949678535e3d18a0be85f11b2}{Data\+::list\+Edges}}. 
+
+
+\begin{DoxyItemize}
+\item Cria um vértice por web e adiciona arestas entre pares que interferem. @complexity O(V + E), onde V é o número de webs e E o número de arestas. \begin{DoxyReturn}{Returns}
+0 em caso de sucesso. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\mbox{\Hypertarget{classBuilder_a5e9731defd26093fca989a290d98d9c4}\label{classBuilder_a5e9731defd26093fca989a290d98d9c4}} 
+\index{Builder@{Builder}!webBuilder@{webBuilder}}
+\index{webBuilder@{webBuilder}!Builder@{Builder}}
+\doxysubsubsection{\texorpdfstring{webBuilder()}{webBuilder()}}
+{\footnotesize\ttfamily int Builder\+::web\+Builder (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Funde live ranges sobrepostos da mesma variável em webs (teias). 
+
+
+\begin{DoxyItemize}
+\item Agrupa por linha, liga intervalos da mesma variável no \mbox{\hyperlink{classUFDS}{UFDS}} e gera uma web por componente. @complexity O(L · R²) no pior caso por linha, com L linhas e R live ranges por linha (R pequeno na prática). \begin{DoxyReturn}{Returns}
+0 em caso de sucesso. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Builder_8h}{Builder.\+h}}\item 
+src/\mbox{\hyperlink{Builder_8cpp}{Builder.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,209 @@
+\hypertarget{classMenu}{}\doxysection{Menu Class Reference}
+\label{classMenu}\index{Menu@{Menu}}
+
+
+Classe principal de interação com o sistema.  
+
+
+
+
+{\ttfamily \#include $<$Menu.\+h$>$}
+
+
+
+Collaboration diagram for Menu\+:
+% FIG 0
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classMenu_ad466dd83355124a6ed958430450bfe94}{Menu}} ()
+\begin{DoxyCompactList}\small\item\em Construtor da classe \mbox{\hyperlink{classMenu}{Menu}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_a7a25ab75aed8e3948af150590ed8c299}{run}} () const
+\begin{DoxyCompactList}\small\item\em Inicia o ciclo principal de execução do \mbox{\hyperlink{classMenu}{Menu}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classMenu_a4c8f9b0331159ed455ad8bbb1ba32127}{read\+Ranges\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para carregar o ficheiro de live ranges. @complexity O(\+N) na leitura do ficheiro escolhido. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_a5f19afb83ad2547614cd2824bb8028f9}{read\+Registers\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para carregar o ficheiro de registos e algoritmo. @complexity O(\+N) na leitura do ficheiro escolhido. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_a53f41715aadc43b787a8134cb6d2930b}{build\+Graph\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para construir o grafo de interferência (arestas + vértices). @complexity O(V + E) na construção do grafo. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_aa8b65162fcef2562887dc1c6af5e7633}{build\+Webs\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para construir webs a partir dos live ranges carregados. @complexity O(L · R²) conforme web\+Builder. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_ae93f70eb05a9a81065fa91c4f79d37a3}{show\+Ranges\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em Exibe os live ranges atualmente carregados. @complexity O(\+N), onde N é o número de live ranges. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_af2443af4b73bafed4f889c766e1173f9}{show\+Registers\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em Exibe o número de registos e o tipo de algoritmo configurado. @complexity O(1). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_a16e5e0d779a9276ad406ee9d86be1450}{show\+Webs\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em Exibe as webs construídas e as respetivas linhas. @complexity O(\+W), onde W é o número de webs. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_a43e786de7a2960c84995fa8da1470f41}{run\+Program\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em Executa o algoritmo de alocação com backup do estado em caso de falha. @complexity Conforme \mbox{\hyperlink{classRunner_a8b3dd8871c4a2a5c38b6053db6213c20}{Runner\+::run}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMenu_aa9afdcb961bf686c2650d05398247eac}{show\+Results\+Menu}} () const
+\begin{DoxyCompactList}\small\item\em Apresenta a coloração/atribuição de registos por vértice do grafo. @complexity O(\+V). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classParser}{Parser}} $\ast$ \mbox{\hyperlink{classMenu_ab0331997f0a7f5dbd26c6ba2b79d33dc}{parser}}
+\item 
+\mbox{\hyperlink{classBuilder}{Builder}} $\ast$ \mbox{\hyperlink{classMenu_a663f7bcaf6a949f4a7616752ebc773a5}{builder}}
+\item 
+\mbox{\hyperlink{classRunner}{Runner}} $\ast$ \mbox{\hyperlink{classMenu_ab9963d933628024844acac493b0e448a}{runner}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe principal de interação com o sistema. 
+
+
+\begin{DoxyItemize}
+\item Controla os fluxos de ecrã do utilizador, a leitura das opções e a chamada subsequente dos diferentes serviços (leitura de datasets, construção do grafo e execução). 
+\end{DoxyItemize}
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classMenu_ad466dd83355124a6ed958430450bfe94}\label{classMenu_ad466dd83355124a6ed958430450bfe94}} 
+\index{Menu@{Menu}!Menu@{Menu}}
+\index{Menu@{Menu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{Menu()}{Menu()}}
+{\footnotesize\ttfamily Menu\+::\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Construtor da classe \mbox{\hyperlink{classMenu}{Menu}}. 
+
+
+\begin{DoxyItemize}
+\item Inicializa os ponteiros \mbox{\hyperlink{classParser}{Parser}}, \mbox{\hyperlink{classBuilder}{Builder}} e \mbox{\hyperlink{classRunner}{Runner}}. @complexity O(1). 
+\end{DoxyItemize}
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classMenu_a53f41715aadc43b787a8134cb6d2930b}\label{classMenu_a53f41715aadc43b787a8134cb6d2930b}} 
+\index{Menu@{Menu}!buildGraphMenu@{buildGraphMenu}}
+\index{buildGraphMenu@{buildGraphMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{buildGraphMenu()}{buildGraphMenu()}}
+{\footnotesize\ttfamily void Menu\+::build\+Graph\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\mbox{\hyperlink{classMenu}{Menu}} para construir o grafo de interferência (arestas + vértices). @complexity O(V + E) na construção do grafo. 
+
+\mbox{\Hypertarget{classMenu_aa8b65162fcef2562887dc1c6af5e7633}\label{classMenu_aa8b65162fcef2562887dc1c6af5e7633}} 
+\index{Menu@{Menu}!buildWebsMenu@{buildWebsMenu}}
+\index{buildWebsMenu@{buildWebsMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{buildWebsMenu()}{buildWebsMenu()}}
+{\footnotesize\ttfamily void Menu\+::build\+Webs\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\mbox{\hyperlink{classMenu}{Menu}} para construir webs a partir dos live ranges carregados. @complexity O(L · R²) conforme web\+Builder. 
+
+\mbox{\Hypertarget{classMenu_a4c8f9b0331159ed455ad8bbb1ba32127}\label{classMenu_a4c8f9b0331159ed455ad8bbb1ba32127}} 
+\index{Menu@{Menu}!readRangesMenu@{readRangesMenu}}
+\index{readRangesMenu@{readRangesMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{readRangesMenu()}{readRangesMenu()}}
+{\footnotesize\ttfamily void Menu\+::read\+Ranges\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\mbox{\hyperlink{classMenu}{Menu}} para carregar o ficheiro de live ranges. @complexity O(\+N) na leitura do ficheiro escolhido. 
+
+\mbox{\Hypertarget{classMenu_a5f19afb83ad2547614cd2824bb8028f9}\label{classMenu_a5f19afb83ad2547614cd2824bb8028f9}} 
+\index{Menu@{Menu}!readRegistersMenu@{readRegistersMenu}}
+\index{readRegistersMenu@{readRegistersMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{readRegistersMenu()}{readRegistersMenu()}}
+{\footnotesize\ttfamily void Menu\+::read\+Registers\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\mbox{\hyperlink{classMenu}{Menu}} para carregar o ficheiro de registos e algoritmo. @complexity O(\+N) na leitura do ficheiro escolhido. 
+
+\mbox{\Hypertarget{classMenu_a7a25ab75aed8e3948af150590ed8c299}\label{classMenu_a7a25ab75aed8e3948af150590ed8c299}} 
+\index{Menu@{Menu}!run@{run}}
+\index{run@{run}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{run()}{run()}}
+{\footnotesize\ttfamily void Menu\+::run (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Inicia o ciclo principal de execução do \mbox{\hyperlink{classMenu}{Menu}}. 
+
+
+\begin{DoxyItemize}
+\item Apresenta continuamente as opções disponíveis no terminal até que o utilizador decida terminar a aplicação. Trata e encaminha a escolha do utilizador. @complexity Depende das ações do utilizador (loop até saída). 
+\end{DoxyItemize}\mbox{\Hypertarget{classMenu_a43e786de7a2960c84995fa8da1470f41}\label{classMenu_a43e786de7a2960c84995fa8da1470f41}} 
+\index{Menu@{Menu}!runProgramMenu@{runProgramMenu}}
+\index{runProgramMenu@{runProgramMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{runProgramMenu()}{runProgramMenu()}}
+{\footnotesize\ttfamily void Menu\+::run\+Program\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Executa o algoritmo de alocação com backup do estado em caso de falha. @complexity Conforme \mbox{\hyperlink{classRunner_a8b3dd8871c4a2a5c38b6053db6213c20}{Runner\+::run}}. 
+
+\mbox{\Hypertarget{classMenu_ae93f70eb05a9a81065fa91c4f79d37a3}\label{classMenu_ae93f70eb05a9a81065fa91c4f79d37a3}} 
+\index{Menu@{Menu}!showRangesMenu@{showRangesMenu}}
+\index{showRangesMenu@{showRangesMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{showRangesMenu()}{showRangesMenu()}}
+{\footnotesize\ttfamily void Menu\+::show\+Ranges\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Exibe os live ranges atualmente carregados. @complexity O(\+N), onde N é o número de live ranges. 
+
+\mbox{\Hypertarget{classMenu_af2443af4b73bafed4f889c766e1173f9}\label{classMenu_af2443af4b73bafed4f889c766e1173f9}} 
+\index{Menu@{Menu}!showRegistersMenu@{showRegistersMenu}}
+\index{showRegistersMenu@{showRegistersMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{showRegistersMenu()}{showRegistersMenu()}}
+{\footnotesize\ttfamily void Menu\+::show\+Registers\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Exibe o número de registos e o tipo de algoritmo configurado. @complexity O(1). 
+
+\mbox{\Hypertarget{classMenu_aa9afdcb961bf686c2650d05398247eac}\label{classMenu_aa9afdcb961bf686c2650d05398247eac}} 
+\index{Menu@{Menu}!showResultsMenu@{showResultsMenu}}
+\index{showResultsMenu@{showResultsMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{showResultsMenu()}{showResultsMenu()}}
+{\footnotesize\ttfamily void Menu\+::show\+Results\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Apresenta a coloração/atribuição de registos por vértice do grafo. @complexity O(\+V). 
+
+\mbox{\Hypertarget{classMenu_a16e5e0d779a9276ad406ee9d86be1450}\label{classMenu_a16e5e0d779a9276ad406ee9d86be1450}} 
+\index{Menu@{Menu}!showWebsMenu@{showWebsMenu}}
+\index{showWebsMenu@{showWebsMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{showWebsMenu()}{showWebsMenu()}}
+{\footnotesize\ttfamily void Menu\+::show\+Webs\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Exibe as webs construídas e as respetivas linhas. @complexity O(\+W), onde W é o número de webs. 
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classMenu_a663f7bcaf6a949f4a7616752ebc773a5}\label{classMenu_a663f7bcaf6a949f4a7616752ebc773a5}} 
+\index{Menu@{Menu}!builder@{builder}}
+\index{builder@{builder}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{builder}{builder}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classBuilder}{Builder}}$\ast$ Menu\+::builder\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMenu_ab0331997f0a7f5dbd26c6ba2b79d33dc}\label{classMenu_ab0331997f0a7f5dbd26c6ba2b79d33dc}} 
+\index{Menu@{Menu}!parser@{parser}}
+\index{parser@{parser}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{parser}{parser}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classParser}{Parser}}$\ast$ Menu\+::parser\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMenu_ab9963d933628024844acac493b0e448a}\label{classMenu_ab9963d933628024844acac493b0e448a}} 
+\index{Menu@{Menu}!runner@{runner}}
+\index{runner@{runner}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{runner}{runner}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRunner}{Runner}}$\ast$ Menu\+::runner\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Menu_8h}{Menu.\+h}}\item 
+src/\mbox{\hyperlink{Menu_8cpp}{Menu.\+cpp}}\end{DoxyCompactItemize}

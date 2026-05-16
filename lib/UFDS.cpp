@@ -1,9 +1,9 @@
-/*
- * UFDS.cpp
- * A simple implementation of Union-Find Disjoint Set (UFDS), required by Kruskal's algorithm.
- *
- * Created on: 25/01/2022
- *      Author: Gonçalo Leão
+/**
+ * @file UFDS.cpp
+ * @brief Implementação dos métodos da estrutura Union-Find (UFDS).
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
+ * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
+ * Grupo: DA2026_PRJ2_T13_G05
  */
 
 #include "UFDS.h"

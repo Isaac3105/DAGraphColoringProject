@@ -1,0 +1,72 @@
+\hypertarget{classParser}{}\doxysection{Parser Class Reference}
+\label{classParser}\index{Parser@{Parser}}
+
+
+Lê e interpreta ficheiros de entrada do formato do projeto (ranges e registers).  
+
+
+
+
+{\ttfamily \#include $<$Parser.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classParser_a25385990768f8287cb2f15a01ac30b79}{read\+Ranges}} (std\+::string filename)
+\begin{DoxyCompactList}\small\item\em Lê o ficheiro de live ranges e preenche \mbox{\hyperlink{classData_a642e4892be498cb243e33ee3d4ceee19}{Data\+::list\+Live\+Ranges}}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classParser_ad209aa8fb406928a0ca0911a9291c7a1}{read\+Registers}} (std\+::string filename)
+\begin{DoxyCompactList}\small\item\em Lê o ficheiro de configuração de registos e algoritmo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Lê e interpreta ficheiros de entrada do formato do projeto (ranges e registers). 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classParser_a25385990768f8287cb2f15a01ac30b79}\label{classParser_a25385990768f8287cb2f15a01ac30b79}} 
+\index{Parser@{Parser}!readRanges@{readRanges}}
+\index{readRanges@{readRanges}!Parser@{Parser}}
+\doxysubsubsection{\texorpdfstring{readRanges()}{readRanges()}}
+{\footnotesize\ttfamily int Parser\+::read\+Ranges (\begin{DoxyParamCaption}\item[{std\+::string}]{filename }\end{DoxyParamCaption})}
+
+
+
+Lê o ficheiro de live ranges e preenche \mbox{\hyperlink{classData_a642e4892be498cb243e33ee3d4ceee19}{Data\+::list\+Live\+Ranges}}. 
+
+
+\begin{DoxyItemize}
+\item Cada linha descreve uma variável, linhas vivas e marcadores de início (+) e fim (-\/). Atribui ids por variável e associa um \mbox{\hyperlink{classUFDS}{UFDS}} partilhado por nome de variável. @complexity O(N · L), onde N é o número de linhas do ficheiro e L o tamanho médio de cada registo. 
+\begin{DoxyParams}{Parameters}
+{\em filename} & Caminho do ficheiro de intervalos de vida. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 em sucesso, -\/1 se o ficheiro não puder ser aberto. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\mbox{\Hypertarget{classParser_ad209aa8fb406928a0ca0911a9291c7a1}\label{classParser_ad209aa8fb406928a0ca0911a9291c7a1}} 
+\index{Parser@{Parser}!readRegisters@{readRegisters}}
+\index{readRegisters@{readRegisters}!Parser@{Parser}}
+\doxysubsubsection{\texorpdfstring{readRegisters()}{readRegisters()}}
+{\footnotesize\ttfamily int Parser\+::read\+Registers (\begin{DoxyParamCaption}\item[{std\+::string}]{filename }\end{DoxyParamCaption})}
+
+
+
+Lê o ficheiro de configuração de registos e algoritmo. 
+
+
+\begin{DoxyItemize}
+\item Extrai \mbox{\hyperlink{classData_a404354ca440ea05ef79c87cde9ff141e}{Data\+::num\+Registers}}, \mbox{\hyperlink{classData_a089418d023f01f1167b84923bf7366d8}{Data\+::algorithm\+Type}} e opcionalmente \mbox{\hyperlink{classData_a7d387ec440ffd447fd660ec51618eaa3}{Data\+::algorithm\+Limit}}. @complexity O(\+N), onde N é o número de linhas do ficheiro. 
+\begin{DoxyParams}{Parameters}
+{\em filename} & Caminho do ficheiro de registos/algoritmo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 em sucesso, -\/1 se o ficheiro não puder ser aberto. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Parser_8h}{Parser.\+h}}\item 
+src/\mbox{\hyperlink{Parser_8cpp}{Parser.\+cpp}}\end{DoxyCompactItemize}

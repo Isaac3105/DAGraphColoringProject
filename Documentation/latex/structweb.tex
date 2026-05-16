@@ -1,0 +1,111 @@
+\hypertarget{structweb}{}\doxysection{web Struct Reference}
+\label{structweb}\index{web@{web}}
+
+
+Representa uma teia (web) de interferência após fusão de live ranges.  
+
+
+
+
+{\ttfamily \#include $<$Data.\+h$>$}
+
+
+
+Collaboration diagram for web\+:
+% FIG 0
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structweb_a5a65aeb15b9bf6f3461694cedfd31d8e}{operator$<$}} (const \mbox{\hyperlink{structweb}{web}} \&f) const
+\begin{DoxyCompactList}\small\item\em Operador de comparação para ordenação de webs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structweb_ab090f0fceba8589034e3f5d2db94ac9d}{id}}
+\item 
+string \mbox{\hyperlink{structweb_a250f485cafeb74cfc1724cdb36ba6ad5}{name}}
+\item 
+string \mbox{\hyperlink{structweb_a674e95e47b955375972d66f3411c53fc}{var\+Name}}
+\item 
+std\+::set$<$ int $>$ \mbox{\hyperlink{structweb_a0088e3b3bc92c56f57d7a618f1f78155}{all\+Lines}}
+\item 
+std\+::set$<$ int $>$ \mbox{\hyperlink{structweb_a4f67d204218b0e1cf68cd2af8e4dd2c0}{start\+Line}}
+\item 
+std\+::set$<$ int $>$ \mbox{\hyperlink{structweb_a41563e78dc17deaa2025ec9237efdd59}{end\+Line}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Representa uma teia (web) de interferência após fusão de live ranges. 
+
+
+\begin{DoxyItemize}
+\item Uma web agrupa linhas e pontos de programa onde variáveis simultâneas competem pelo mesmo registo físico; cada web corresponde a um vértice no grafo de interferência. 
+\end{DoxyItemize}
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structweb_a5a65aeb15b9bf6f3461694cedfd31d8e}\label{structweb_a5a65aeb15b9bf6f3461694cedfd31d8e}} 
+\index{web@{web}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!web@{web}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily bool web\+::operator$<$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structweb}{web}} \&}]{f }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Operador de comparação para ordenação de webs. 
+
+
+\begin{DoxyItemize}
+\item Permite ordenar as teias com base no identificador (id). @complexity O(1). 
+\begin{DoxyParams}{Parameters}
+{\em f} & Referência à web a comparar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true se o id atual for menor que o id de f, false caso contrário. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structweb_a0088e3b3bc92c56f57d7a618f1f78155}\label{structweb_a0088e3b3bc92c56f57d7a618f1f78155}} 
+\index{web@{web}!allLines@{allLines}}
+\index{allLines@{allLines}!web@{web}}
+\doxysubsubsection{\texorpdfstring{allLines}{allLines}}
+{\footnotesize\ttfamily std\+::set$<$int$>$ web\+::all\+Lines}
+
+\mbox{\Hypertarget{structweb_a41563e78dc17deaa2025ec9237efdd59}\label{structweb_a41563e78dc17deaa2025ec9237efdd59}} 
+\index{web@{web}!endLine@{endLine}}
+\index{endLine@{endLine}!web@{web}}
+\doxysubsubsection{\texorpdfstring{endLine}{endLine}}
+{\footnotesize\ttfamily std\+::set$<$int$>$ web\+::end\+Line}
+
+\mbox{\Hypertarget{structweb_ab090f0fceba8589034e3f5d2db94ac9d}\label{structweb_ab090f0fceba8589034e3f5d2db94ac9d}} 
+\index{web@{web}!id@{id}}
+\index{id@{id}!web@{web}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily int web\+::id}
+
+\mbox{\Hypertarget{structweb_a250f485cafeb74cfc1724cdb36ba6ad5}\label{structweb_a250f485cafeb74cfc1724cdb36ba6ad5}} 
+\index{web@{web}!name@{name}}
+\index{name@{name}!web@{web}}
+\doxysubsubsection{\texorpdfstring{name}{name}}
+{\footnotesize\ttfamily string web\+::name}
+
+\mbox{\Hypertarget{structweb_a4f67d204218b0e1cf68cd2af8e4dd2c0}\label{structweb_a4f67d204218b0e1cf68cd2af8e4dd2c0}} 
+\index{web@{web}!startLine@{startLine}}
+\index{startLine@{startLine}!web@{web}}
+\doxysubsubsection{\texorpdfstring{startLine}{startLine}}
+{\footnotesize\ttfamily std\+::set$<$int$>$ web\+::start\+Line}
+
+\mbox{\Hypertarget{structweb_a674e95e47b955375972d66f3411c53fc}\label{structweb_a674e95e47b955375972d66f3411c53fc}} 
+\index{web@{web}!varName@{varName}}
+\index{varName@{varName}!web@{web}}
+\doxysubsubsection{\texorpdfstring{varName}{varName}}
+{\footnotesize\ttfamily string web\+::var\+Name}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+lib/\mbox{\hyperlink{Data_8h}{Data.\+h}}\end{DoxyCompactItemize}

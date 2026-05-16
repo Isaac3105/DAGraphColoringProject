@@ -1,0 +1,75 @@
+\hypertarget{md_README_autotoc_md5}{}\doxysection{Authors}\label{md_README_autotoc_md5}
+
+\begin{DoxyItemize}
+\item Antonio Faria
+\item Dalton Djoesman
+\item Isaac Santos
+\item {\bfseries{Group\+:}} DA2026\+\_\+\+PRJ1\+\_\+\+T13\+\_\+\+G05
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md6}{}\doxysection{Features}\label{md_README_autotoc_md6}
+\hypertarget{md_README_autotoc_md7}{}\doxysection{Project Structure}\label{md_README_autotoc_md7}
+The project is organized into several key components\+:
+
+
+\begin{DoxyItemize}
+\item {\ttfamily \mbox{\hyperlink{classData}{Data}}}\+: A static class holding all global data, including lists of submissions ({\ttfamily file}), reviewers ({\ttfamily reviewer}), and configuration parameters ({\ttfamily parameters}, {\ttfamily control}).
+\item {\ttfamily \mbox{\hyperlink{classParser}{Parser}}}\+: Responsible for reading and parsing the input data file.
+\item {\ttfamily Graph\+Builder}\+: Constructs the bipartite flow network based on the parsed data and compatibility rules.
+\item {\ttfamily \mbox{\hyperlink{classRunner}{Runner}}}\+: Orchestrates the main logic, including running the Edmonds-\/\+Karp algorithm and performing risk analysis.
+\item {\ttfamily \mbox{\hyperlink{classOutputter}{Outputter}}}\+: Generates the final assignment file in {\ttfamily .csv} format.
+\item {\ttfamily \mbox{\hyperlink{classMenu}{Menu}}}\+: Provides the interactive command-\/line interface for the user.
+\item {\ttfamily main}\+: The entry point of the application, handling command-\/line arguments and launching either the batch mode or the interactive menu.
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md8}{}\doxysection{Compilation}\label{md_README_autotoc_md8}
+This project uses CMake to manage the build process. Ensure you have CMake and a C++ compiler installed.
+
+First, generate the build files using CMake, then compile the project.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\# From the project root, generate the build files (e.g., Makefile)}
+\DoxyCodeLine{cmake -\/B .}
+\DoxyCodeLine{}
+\DoxyCodeLine{\# Compile the project using make or the cmake build tool}
+\DoxyCodeLine{make}
+\DoxyCodeLine{\# or}
+\DoxyCodeLine{cmake -\/-\/build .}
+
+\end{DoxyCode}
+\hypertarget{md_README_autotoc_md9}{}\doxysection{Usage}\label{md_README_autotoc_md9}
+The program can be run in two modes.\hypertarget{md_README_autotoc_md10}{}\doxysubsection{1. Interactive Mode}\label{md_README_autotoc_md10}
+Run the executable without any arguments to launch the interactive menu.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./maxflow}
+
+\end{DoxyCode}
+
+
+The menu provides options to\+:
+\begin{DoxyEnumerate}
+\item Load a dataset file.
+\item View and manage submissions.
+\item View and manage reviewers.
+\item View and edit model parameters (e.\+g., min reviews per paper).
+\item Configure execution controls (e.\+g., enable risk analysis, set output filename).
+\item Build the flow network graph.
+\item Run the assignment and risk analysis algorithms.
+\item Display the results.
+\end{DoxyEnumerate}\hypertarget{md_README_autotoc_md11}{}\doxysubsection{2. Batch Mode}\label{md_README_autotoc_md11}
+Run the executable with the {\ttfamily -\/b} flag followed by the input and output file paths for direct processing. This is useful for scripting and automation.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./maxflow -\/b <path/to/input\_data.txt> <path/to/output\_assignments.csv>}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily $<$path/to/input\+\_\+data.\+txt$>$}\+: The path to the file containing conference data.
+\item {\ttfamily $<$path/to/output\+\_\+assignments.\+csv$>$}\+: The path where the resulting {\ttfamily .csv} file will be saved.
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md12}{}\doxysection{Algorithm and Model}\label{md_README_autotoc_md12}
+The assignment problem is modeled as a maximum flow problem on a directed graph.\hypertarget{md_README_autotoc_md13}{}\doxysubsection{Graph Construction}\label{md_README_autotoc_md13}
+\hypertarget{md_README_autotoc_md14}{}\doxysubsection{Solving}\label{md_README_autotoc_md14}
+\hypertarget{md_README_autotoc_md15}{}\doxysubsection{Risk Analysis}\label{md_README_autotoc_md15}

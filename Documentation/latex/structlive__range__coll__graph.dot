@@ -1,0 +1,11 @@
+digraph "live_range"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  Node1 [label="live_range",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Representa um intervalo de vida (live range) de uma variável num programa."];
+  Node2 -> Node1 [dir="back",color="darkorchid3",fontsize="10",style="dashed",label=" myUFDS" ];
+  Node2 [label="UFDS",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classUFDS.html",tooltip="Estrutura Union-Find para agrupar conjuntos disjuntos de live ranges."];
+  Node3 -> Node1 [dir="back",color="darkorchid3",fontsize="10",style="dashed",label=" varName" ];
+  Node3 [label="string",height=0.2,width=0.4,color="grey75", fillcolor="white", style="filled",tooltip=" "];
+}

@@ -1,0 +1,169 @@
+\hypertarget{classUFDS}{}\doxysection{UFDS Class Reference}
+\label{classUFDS}\index{UFDS@{UFDS}}
+
+
+Estrutura Union-\/\+Find para agrupar conjuntos disjuntos de live ranges.  
+
+
+
+
+{\ttfamily \#include $<$UFDS.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classUFDS_a9daac3830c0769f08aceb6236f407248}{UFDS}} (unsigned int N)
+\begin{DoxyCompactList}\small\item\em Constrói uma estrutura \mbox{\hyperlink{classUFDS}{UFDS}} com N conjuntos singleton. \end{DoxyCompactList}\item 
+unsigned long \mbox{\hyperlink{classUFDS_afe161413e4cd6702b2ca2f475eddeca0}{find\+Set}} (unsigned int i)
+\begin{DoxyCompactList}\small\item\em Devolve o representante (raiz) do conjunto que contém o elemento i. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classUFDS_a793b0e0337223456401318c652f0cdd0}{is\+Same\+Set}} (unsigned int i, unsigned int j)
+\begin{DoxyCompactList}\small\item\em Verifica se dois elementos pertencem ao mesmo conjunto. @complexity Amortizado O(α(\+N)). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUFDS_a0955e92d417b1bfbba94dc8c660f86d3}{link\+Sets}} (unsigned int i, unsigned int j)
+\begin{DoxyCompactList}\small\item\em Une os conjuntos que contêm i e j (union by rank). \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \mbox{\hyperlink{classUFDS_ab225acaac05f117069c66c148d6d7912}{unpack}} ()
+\begin{DoxyCompactList}\small\item\em Expande a estrutura \mbox{\hyperlink{classUFDS}{UFDS}} numa lista de conjuntos disjuntos. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ unsigned int $>$ \mbox{\hyperlink{classUFDS_af77dd98a4e13936452f132a49b36e95a}{path}}
+\begin{DoxyCompactList}\small\item\em Pai de cada nó na floresta (path\mbox{[}i\mbox{]} pode ser i se i for raiz). \end{DoxyCompactList}\item 
+std\+::vector$<$ unsigned int $>$ \mbox{\hyperlink{classUFDS_afd7eb102f101a1c6f441a8e47aa5a399}{rank}}
+\begin{DoxyCompactList}\small\item\em Rank (cota superior da altura) da árvore cuja raiz é i. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Estrutura Union-\/\+Find para agrupar conjuntos disjuntos de live ranges. 
+
+
+\begin{DoxyItemize}
+\item Mantém um floresta de árvores onde cada nó aponta para o seu representante (path) e o rank limita a altura das árvores na união. 
+\end{DoxyItemize}
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classUFDS_a9daac3830c0769f08aceb6236f407248}\label{classUFDS_a9daac3830c0769f08aceb6236f407248}} 
+\index{UFDS@{UFDS}!UFDS@{UFDS}}
+\index{UFDS@{UFDS}!UFDS@{UFDS}}
+\doxysubsubsection{\texorpdfstring{UFDS()}{UFDS()}}
+{\footnotesize\ttfamily UFDS\+::\+UFDS (\begin{DoxyParamCaption}\item[{unsigned int}]{N }\end{DoxyParamCaption})}
+
+
+
+Constrói uma estrutura \mbox{\hyperlink{classUFDS}{UFDS}} com N conjuntos singleton. 
+
+
+\begin{DoxyItemize}
+\item Inicializa path\mbox{[}i\mbox{]}=i e rank\mbox{[}i\mbox{]}=0 para todos os elementos. @complexity O(\+N). 
+\begin{DoxyParams}{Parameters}
+{\em N} & Número de elementos (live ranges da mesma variável). \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classUFDS_afe161413e4cd6702b2ca2f475eddeca0}\label{classUFDS_afe161413e4cd6702b2ca2f475eddeca0}} 
+\index{UFDS@{UFDS}!findSet@{findSet}}
+\index{findSet@{findSet}!UFDS@{UFDS}}
+\doxysubsubsection{\texorpdfstring{findSet()}{findSet()}}
+{\footnotesize\ttfamily unsigned long UFDS\+::find\+Set (\begin{DoxyParamCaption}\item[{unsigned int}]{i }\end{DoxyParamCaption})}
+
+
+
+Devolve o representante (raiz) do conjunto que contém o elemento i. 
+
+
+\begin{DoxyItemize}
+\item Aplica path compression durante a descida recursiva. @complexity Amortizado O(α(\+N)), onde α é a função inversa de Ackermann. 
+\begin{DoxyParams}{Parameters}
+{\em i} & Índice do elemento. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Índice do representante do conjunto. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\mbox{\Hypertarget{classUFDS_a793b0e0337223456401318c652f0cdd0}\label{classUFDS_a793b0e0337223456401318c652f0cdd0}} 
+\index{UFDS@{UFDS}!isSameSet@{isSameSet}}
+\index{isSameSet@{isSameSet}!UFDS@{UFDS}}
+\doxysubsubsection{\texorpdfstring{isSameSet()}{isSameSet()}}
+{\footnotesize\ttfamily bool UFDS\+::is\+Same\+Set (\begin{DoxyParamCaption}\item[{unsigned int}]{i,  }\item[{unsigned int}]{j }\end{DoxyParamCaption})}
+
+
+
+Verifica se dois elementos pertencem ao mesmo conjunto. @complexity Amortizado O(α(\+N)). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i} & Primeiro elemento. \\
+\hline
+{\em j} & Segundo elemento. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true se i e j estão no mesmo conjunto, false caso contrário. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classUFDS_a0955e92d417b1bfbba94dc8c660f86d3}\label{classUFDS_a0955e92d417b1bfbba94dc8c660f86d3}} 
+\index{UFDS@{UFDS}!linkSets@{linkSets}}
+\index{linkSets@{linkSets}!UFDS@{UFDS}}
+\doxysubsubsection{\texorpdfstring{linkSets()}{linkSets()}}
+{\footnotesize\ttfamily void UFDS\+::link\+Sets (\begin{DoxyParamCaption}\item[{unsigned int}]{i,  }\item[{unsigned int}]{j }\end{DoxyParamCaption})}
+
+
+
+Une os conjuntos que contêm i e j (union by rank). 
+
+
+\begin{DoxyItemize}
+\item Não faz nada se i e j já estiverem no mesmo conjunto. @complexity Amortizado O(α(\+N)). 
+\begin{DoxyParams}{Parameters}
+{\em i} & Primeiro elemento. \\
+\hline
+{\em j} & Segundo elemento. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\mbox{\Hypertarget{classUFDS_ab225acaac05f117069c66c148d6d7912}\label{classUFDS_ab225acaac05f117069c66c148d6d7912}} 
+\index{UFDS@{UFDS}!unpack@{unpack}}
+\index{unpack@{unpack}!UFDS@{UFDS}}
+\doxysubsubsection{\texorpdfstring{unpack()}{unpack()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$ int $>$ $>$ UFDS\+::unpack (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Expande a estrutura \mbox{\hyperlink{classUFDS}{UFDS}} numa lista de conjuntos disjuntos. 
+
+
+\begin{DoxyItemize}
+\item Cada vetor interno contém os ids dos live ranges pertencentes à mesma componente. @complexity O(N · α(\+N)). \begin{DoxyReturn}{Returns}
+Vetor de conjuntos, cada um com os índices dos elementos agrupados. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classUFDS_af77dd98a4e13936452f132a49b36e95a}\label{classUFDS_af77dd98a4e13936452f132a49b36e95a}} 
+\index{UFDS@{UFDS}!path@{path}}
+\index{path@{path}!UFDS@{UFDS}}
+\doxysubsubsection{\texorpdfstring{path}{path}}
+{\footnotesize\ttfamily std\+::vector$<$unsigned int$>$ UFDS\+::path\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pai de cada nó na floresta (path\mbox{[}i\mbox{]} pode ser i se i for raiz). 
+
+\mbox{\Hypertarget{classUFDS_afd7eb102f101a1c6f441a8e47aa5a399}\label{classUFDS_afd7eb102f101a1c6f441a8e47aa5a399}} 
+\index{UFDS@{UFDS}!rank@{rank}}
+\index{rank@{rank}!UFDS@{UFDS}}
+\doxysubsubsection{\texorpdfstring{rank}{rank}}
+{\footnotesize\ttfamily std\+::vector$<$unsigned int$>$ UFDS\+::rank\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Rank (cota superior da altura) da árvore cuja raiz é i. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+lib/\mbox{\hyperlink{UFDS_8h}{UFDS.\+h}}\item 
+lib/\mbox{\hyperlink{UFDS_8cpp}{UFDS.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,34 @@
+Estes casos complementam {\ttfamily datasets/basic}\+: aqui o algoritmo {\bfseries{basic}} falha (ou a instância é impossível), e o {\bfseries{splitting}} é necessário — ou também falha.
+
+\tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{5}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Range   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Registers   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Basic (2 reg)   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Splitting (2 reg)   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Allocation    }\\\cline{1-5}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Range   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Registers   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Basic (2 reg)   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Splitting (2 reg)   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Allocation    }\\\cline{1-5}
+\endhead
+{\ttfamily ranges1.\+txt}   &{\ttfamily registers2.\+txt}   &falha   &sucesso   &{\ttfamily allocation1.\+txt}    \\\cline{1-5}
+{\ttfamily ranges2.\+txt}   &{\ttfamily registers2.\+txt}   &falha   &sucesso   &{\ttfamily allocation2.\+txt}    \\\cline{1-5}
+{\ttfamily ranges3.\+txt}   &{\ttfamily registers2.\+txt}   &falha   &falha (não termina)   &{\ttfamily allocation3.\+txt}    \\\cline{1-5}
+{\ttfamily ranges4.\+txt}   &{\ttfamily registers2.\+txt}   &falha   &falha (não termina)   &{\ttfamily allocation4.\+txt}    \\\cline{1-5}
+{\ttfamily ranges5.\+txt}   &{\ttfamily registers2.\+txt}   &falha   &falha (não termina)   &{\ttfamily allocation5.\+txt}   \\\cline{1-5}
+\end{longtabu}
+
+
+Use {\ttfamily registers1.\+txt} ({\ttfamily algorithm\+: basic}) para reproduzir apenas a falha do basic nos casos 1–5.
+
+Use {\ttfamily registers3.\+txt} ({\ttfamily registers\+: 3}, {\ttfamily algorithm\+: splitting}) com {\ttfamily ranges1.\+txt} para uma alocação sem necessidade de split (referência).\hypertarget{md_datasets_splitting_README_autotoc_md3}{}\doxysection{Output}\label{md_datasets_splitting_README_autotoc_md3}
+A pasta {\ttfamily output} contém soluções de referência no formato do {\ttfamily \mbox{\hyperlink{classOutputter}{Outputter}}} (webs + atribuição {\ttfamily rN\+: webM}).
+
+Nos ficheiros {\ttfamily allocation3.\+txt}–{\ttfamily allocation5.\+txt}, a linha {\ttfamily error\+: cannot allocate} indica que o {\ttfamily \mbox{\hyperlink{classRunner_a8b3dd8871c4a2a5c38b6053db6213c20}{Runner\+::run()}}} devolve erro no {\bfseries{basic}}, ou que o {\bfseries{splitting}} não consegue concluir a alocação.
+
+Como em {\ttfamily datasets/basic}\+:
+
+
+\begin{DoxyItemize}
+\item Os nomes/índices das webs no output podem diferir ligeiramente da vossa implementação após splits.
+\item Os registos concretos atribuídos podem variar, desde que a coloração seja válida. 
+\end{DoxyItemize}

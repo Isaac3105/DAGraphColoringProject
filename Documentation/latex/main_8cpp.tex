@@ -1,0 +1,58 @@
+\hypertarget{main_8cpp}{}\doxysection{src/main.cpp File Reference}
+\label{main_8cpp}\index{src/main.cpp@{src/main.cpp}}
+
+
+Ponto de entrada da aplicação de alocação de registos por coloração de grafos.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include \char`\"{}Graph.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Menu.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Outputter.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Parser.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Builder.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Runner.\+h\char`\"{}}\newline
+Include dependency graph for main.\+cpp\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8cpp_abf9e6b7e6f15df4b525a2e7705ba3089}{main}} (int argc, char const $\ast$argv\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Inicia o programa em modo menu ou em modo batch. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Ponto de entrada da aplicação de alocação de registos por coloração de grafos. 
+
+
+\begin{DoxyItemize}
+\item Suporta modo interativo (sem argumentos) e modo batch (-\/b ranges registers output).
+\item Projeto\+: Coloração de Grafos / Alocação de Registos (DA) Autores\+: Antonio Faria, Dalton Djoesman, Isaac Santos Grupo\+: DA2026\+\_\+\+PRJ2\+\_\+\+T13\+\_\+\+G05 
+\end{DoxyItemize}
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{main_8cpp_abf9e6b7e6f15df4b525a2e7705ba3089}\label{main_8cpp_abf9e6b7e6f15df4b525a2e7705ba3089}} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char const $\ast$}]{argv\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Inicia o programa em modo menu ou em modo batch. 
+
+
+\begin{DoxyItemize}
+\item Sem argumentos\+: lança \mbox{\hyperlink{classMenu_a7a25ab75aed8e3948af150590ed8c299}{Menu\+::run()}}. Com -\/b\+: lê ficheiros, constrói grafo, executa \mbox{\hyperlink{classRunner}{Runner}} e grava o resultado via \mbox{\hyperlink{classOutputter}{Outputter}}; em falha restaura o estado anterior. @complexity Modo batch\+: O(N + V + E + T\+\_\+run), com T\+\_\+run dependente do algoritmo escolhido. 
+\begin{DoxyParams}{Parameters}
+{\em argc} & Número de argumentos da linha de comandos. \\
+\hline
+{\em argv} & Argumentos\+: vazio (menu) ou -\/b, ficheiro ranges, ficheiro registers, ficheiro saída. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 em sucesso no modo menu; no batch termina com EXIT\+\_\+\+FAILURE em erro. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}

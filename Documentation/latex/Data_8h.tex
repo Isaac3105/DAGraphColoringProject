@@ -1,0 +1,78 @@
+\hypertarget{Data_8h}{}\doxysection{lib/\+Data.h File Reference}
+\label{Data_8h}\index{lib/Data.h@{lib/Data.h}}
+
+
+Definição das estruturas de dados principais e da classe estática \mbox{\hyperlink{classData}{Data}}.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$set$>$}\newline
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include \char`\"{}UFDS.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Graph.\+h\char`\"{}}\newline
+Include dependency graph for Data.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structlive__range}{live\+\_\+range}}
+\begin{DoxyCompactList}\small\item\em Representa um intervalo de vida (live range) de uma variável num programa. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structweb}{web}}
+\begin{DoxyCompactList}\small\item\em Representa uma teia (web) de interferência após fusão de live ranges. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classData}{Data}}
+\begin{DoxyCompactList}\small\item\em Classe global de acesso aos dados do projeto. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{Data_8h_a97c59ffe0015b29f317622cd27bfd558}{Reviewer\+Theme\+Default}}~-\/1
+\begin{DoxyCompactList}\small\item\em Valor por omissão para temas de revisor (macro legada, não utilizada neste projeto). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{Data_8h_a7fecb8ae8d057a5a2101b2afe2cc827a}{File\+Theme\+Default}}~-\/2
+\begin{DoxyCompactList}\small\item\em Valor por omissão para temas de ficheiro (macro legada, não utilizada neste projeto). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{Data_8h_a712229425ddb542ee86ebf1b96d48478}{Super\+Node\+Default}}~-\/3
+\begin{DoxyCompactList}\small\item\em Identificador por omissão do super-\/nó (macro legada, não utilizada neste projeto). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Definição das estruturas de dados principais e da classe estática \mbox{\hyperlink{classData}{Data}}. 
+
+
+\begin{DoxyItemize}
+\item Este ficheiro agrupa as estruturas fundamentais (live ranges, webs/teias de interferência) e o estado global utilizado em todo o programa para alocação de registos por coloração de grafos.
+\item Projeto\+: Coloração de Grafos / Alocação de Registos (DA) Autores\+: Antonio Faria, Dalton Djoesman, Isaac Santos Grupo\+: DA2026\+\_\+\+PRJ2\+\_\+\+T13\+\_\+\+G05 
+\end{DoxyItemize}
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{Data_8h_a7fecb8ae8d057a5a2101b2afe2cc827a}\label{Data_8h_a7fecb8ae8d057a5a2101b2afe2cc827a}} 
+\index{Data.h@{Data.h}!FileThemeDefault@{FileThemeDefault}}
+\index{FileThemeDefault@{FileThemeDefault}!Data.h@{Data.h}}
+\doxysubsubsection{\texorpdfstring{FileThemeDefault}{FileThemeDefault}}
+{\footnotesize\ttfamily \#define File\+Theme\+Default~-\/2}
+
+
+
+Valor por omissão para temas de ficheiro (macro legada, não utilizada neste projeto). 
+
+\mbox{\Hypertarget{Data_8h_a97c59ffe0015b29f317622cd27bfd558}\label{Data_8h_a97c59ffe0015b29f317622cd27bfd558}} 
+\index{Data.h@{Data.h}!ReviewerThemeDefault@{ReviewerThemeDefault}}
+\index{ReviewerThemeDefault@{ReviewerThemeDefault}!Data.h@{Data.h}}
+\doxysubsubsection{\texorpdfstring{ReviewerThemeDefault}{ReviewerThemeDefault}}
+{\footnotesize\ttfamily \#define Reviewer\+Theme\+Default~-\/1}
+
+
+
+Valor por omissão para temas de revisor (macro legada, não utilizada neste projeto). 
+
+\mbox{\Hypertarget{Data_8h_a712229425ddb542ee86ebf1b96d48478}\label{Data_8h_a712229425ddb542ee86ebf1b96d48478}} 
+\index{Data.h@{Data.h}!SuperNodeDefault@{SuperNodeDefault}}
+\index{SuperNodeDefault@{SuperNodeDefault}!Data.h@{Data.h}}
+\doxysubsubsection{\texorpdfstring{SuperNodeDefault}{SuperNodeDefault}}
+{\footnotesize\ttfamily \#define Super\+Node\+Default~-\/3}
+
+
+
+Identificador por omissão do super-\/nó (macro legada, não utilizada neste projeto). 
+

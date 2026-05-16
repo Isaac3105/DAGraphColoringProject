@@ -1,9 +1,11 @@
-/*
- * MutablePriorityQueue.h
- * A simple implementation of mutable priority queues, required by Dijkstra algorithm.
- *
- * Created on: 17/03/2018
- *      Author: João Pascoal Faria
+/**
+ * @file MutablePriorityQueue.h
+ * @brief Fila de prioridade mutável implementada como min-heap binário.
+ * * Permite inserção, extração do mínimo e decrease-key em O(log n); requer que T tenha
+ * campo queueIndex e operador< definido. Incluída como utilitário genérico do curso de DA.
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
+ * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
+ * Grupo: DA2026_PRJ2_T13_G05
  */
 
 #ifndef DA_TP_CLASSES_MUTABLEPRIORITYQUEUE
@@ -12,9 +14,9 @@
 #include <vector>
 
 /**
- * class T must have: (i) accessible field int queueIndex; (ii) operator< defined.
+ * @brief Fila de prioridade com atualização de chaves (decrease-key).
+ * @tparam T Tipo dos elementos; deve expor int queueIndex e operator<.
  */
-
 template <class T>
 class MutablePriorityQueue {
     std::vector<T *> H;
@@ -22,10 +24,38 @@ class MutablePriorityQueue {
     void heapifyDown(unsigned i);
     inline void set(unsigned i, T * x);
 public:
+    /**
+     * @brief Constrói uma fila vazia (índice 0 reservado para facilitar cálculos pai/filho).
+     * @complexity O(1).
+     */
     MutablePriorityQueue();
+
+    /**
+     * @brief Insere um elemento na fila e reordena o heap.
+     * @complexity O(log n), onde n é o tamanho atual da fila.
+     * @param x Ponteiro para o elemento a inserir.
+     */
     void insert(T * x);
+
+    /**
+     * @brief Remove e devolve o elemento de menor prioridade.
+     * @complexity O(log n).
+     * @return Ponteiro para o mínimo; queueIndex do elemento fica a 0.
+     */
     T * extractMin();
+
+    /**
+     * @brief Diminui a chave de um elemento já presente na fila.
+     * @complexity O(log n).
+     * @param x Ponteiro para o elemento cuja prioridade diminuiu.
+     */
     void decreaseKey(T * x);
+
+    /**
+     * @brief Indica se a fila está vazia.
+     * @complexity O(1).
+     * @return true se não existirem elementos (além do sentinela), false caso contrário.
+     */
     bool empty();
 };
 

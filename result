@@ -1,19 +1,11 @@
 # Total number of webs followed by the listing of the program points of each one
 # program points in each web are sorted in ascending order
-Webs: 6
-web1: 2+,3,4,5-
-web2: 4+,5,6,7-
-web3: 6+,7,8,9-
-web4: 8+,9,10,11-
-web5: 1+,2,3
-web6: 10-
+Webs: 4
+web0: 1+,2,3,4-
+web1: 1,2+,3,4-
+web2: 1,2,3+,4-
+web3: 1,2,3,4-
 # Total number of registers used, followed by assignment to webs
-registers: 2
-r0: web2
-r0: web4
-r0: web5
-r1: web1
-r1: web3
-r1: web6
+registers: 0
 # Split webs
-split: web0
+split: none

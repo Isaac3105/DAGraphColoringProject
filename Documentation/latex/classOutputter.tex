@@ -1,0 +1,54 @@
+\hypertarget{classOutputter}{}\doxysection{Outputter Class Reference}
+\label{classOutputter}\index{Outputter@{Outputter}}
+
+
+Classe que gera o ficheiro de saída com webs e atribuição de registos.  
+
+
+
+
+{\ttfamily \#include $<$Outputter.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classOutputter_abd0290244c639991c3e08889fb5b7bb6}{create\+File}} (std\+::string filename=\char`\"{}output.\+txt\char`\"{})
+\begin{DoxyCompactList}\small\item\em Cria o ficheiro de alocação a partir do estado atual em \mbox{\hyperlink{classData}{Data}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe que gera o ficheiro de saída com webs e atribuição de registos. 
+
+
+\begin{DoxyItemize}
+\item Formata a listagem de webs, o número de registos usados e, consoante o algoritmo, webs com spill (-\/2) ou split. 
+\end{DoxyItemize}
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classOutputter_abd0290244c639991c3e08889fb5b7bb6}\label{classOutputter_abd0290244c639991c3e08889fb5b7bb6}} 
+\index{Outputter@{Outputter}!createFile@{createFile}}
+\index{createFile@{createFile}!Outputter@{Outputter}}
+\doxysubsubsection{\texorpdfstring{createFile()}{createFile()}}
+{\footnotesize\ttfamily int Outputter\+::create\+File (\begin{DoxyParamCaption}\item[{std\+::string}]{filename = {\ttfamily \char`\"{}output.txt\char`\"{}} }\end{DoxyParamCaption})}
+
+
+
+Cria o ficheiro de alocação a partir do estado atual em \mbox{\hyperlink{classData}{Data}}. 
+
+
+\begin{DoxyItemize}
+\item Escreve webs com pontos de programa, mapeamento registo-\/$>$web e secções spilled/split se aplicável. @complexity O(V + W), onde V é o número de vértices do grafo e W o número de webs. 
+\begin{DoxyParams}{Parameters}
+{\em filename} & Caminho do ficheiro de saída (por omissão \char`\"{}output.\+txt\char`\"{}). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 em sucesso, -\/1 se não for possível abrir o ficheiro para escrita. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Outputter_8h}{Outputter.\+h}}\item 
+src/\mbox{\hyperlink{Outputter_8cpp}{Outputter.\+cpp}}\end{DoxyCompactItemize}

@@ -1,3 +1,12 @@
+/**
+ * @file main.cpp
+ * @brief Ponto de entrada da aplicação de alocação de registos por coloração de grafos.
+ * * Suporta modo interativo (sem argumentos) e modo batch (-b ranges registers output).
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
+ * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
+ * Grupo: DA2026_PRJ2_T13_G05
+ */
+
 #include <iostream>
 #include <string>
 
@@ -8,6 +17,15 @@
 #include "Builder.h"
 #include "Runner.h"
 
+/**
+ * @brief Inicia o programa em modo menu ou em modo batch.
+ * * Sem argumentos: lança Menu::run(). Com -b: lê ficheiros, constrói grafo, executa Runner
+ * e grava o resultado via Outputter; em falha restaura o estado anterior.
+ * @complexity Modo batch: O(N + V + E + T_run), com T_run dependente do algoritmo escolhido.
+ * @param argc Número de argumentos da linha de comandos.
+ * @param argv Argumentos: vazio (menu) ou -b, ficheiro ranges, ficheiro registers, ficheiro saída.
+ * @return 0 em sucesso no modo menu; no batch termina com EXIT_FAILURE em erro.
+ */
 int main(int argc, char const *argv[])
 {
     if (argc == 1)

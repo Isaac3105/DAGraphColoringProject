@@ -1,3 +1,11 @@
+/**
+ * @file Menu.cpp
+ * @brief Implementação do menu interativo da aplicação.
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
+ * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
+ * Grupo: DA2026_PRJ2_T13_G05
+ */
+
 #include "Menu.h"
 #include "Builder.h"
 

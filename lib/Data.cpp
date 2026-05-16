@@ -1,3 +1,11 @@
+/**
+ * @file Data.cpp
+ * @brief Definição das variáveis estáticas da classe Data.
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
+ * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
+ * Grupo: DA2026_PRJ2_T13_G05
+ */
+
 #include "Data.h"
 
 vector<struct live_range> Data::listLiveRanges;

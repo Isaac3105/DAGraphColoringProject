@@ -1,3 +1,11 @@
+/**
+ * @file Outputter.cpp
+ * @brief Implementação da exportação do resultado de alocação para ficheiro.
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
+ * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
+ * Grupo: DA2026_PRJ2_T13_G05
+ */
+
 #include <iostream>
 #include <string>
 #include <fstream>

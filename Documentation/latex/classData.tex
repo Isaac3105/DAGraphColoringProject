@@ -1,0 +1,155 @@
+\hypertarget{classData}{}\doxysection{Data Class Reference}
+\label{classData}\index{Data@{Data}}
+
+
+Classe global de acesso aos dados do projeto.  
+
+
+
+
+{\ttfamily \#include $<$Data.\+h$>$}
+
+
+
+Collaboration diagram for Data\+:
+% FIG 0
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static vector$<$ struct \mbox{\hyperlink{structlive__range}{live\+\_\+range}} $>$ \mbox{\hyperlink{classData_a642e4892be498cb243e33ee3d4ceee19}{list\+Live\+Ranges}}
+\begin{DoxyCompactList}\small\item\em Lista de todos os live ranges carregados a partir do ficheiro de intervalos. \end{DoxyCompactList}\item 
+static vector$<$ struct \mbox{\hyperlink{structweb}{web}} $>$ \mbox{\hyperlink{classData_a34b00d5ff6ea369aafd6d78f9c10f427}{list\+Webs}}
+\begin{DoxyCompactList}\small\item\em Lista de webs (teias) construídas a partir dos live ranges fundidos. \end{DoxyCompactList}\item 
+static std\+::map$<$ struct \mbox{\hyperlink{structweb}{web}}, std\+::set$<$ struct \mbox{\hyperlink{structweb}{web}} $>$ $>$ \mbox{\hyperlink{classData_a9e59eb8949678535e3d18a0be85f11b2}{list\+Edges}}
+\begin{DoxyCompactList}\small\item\em Mapa de adjacência\+: cada web para o conjunto de webs com as quais interfere. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{classData_a404354ca440ea05ef79c87cde9ff141e}{num\+Registers}}
+\begin{DoxyCompactList}\small\item\em Número de registos físicos disponíveis (k na coloração). \end{DoxyCompactList}\item 
+static std\+::string \mbox{\hyperlink{classData_a089418d023f01f1167b84923bf7366d8}{algorithm\+Type}}
+\begin{DoxyCompactList}\small\item\em Tipo de algoritmo\+: \char`\"{}basic\char`\"{}, \char`\"{}free\char`\"{}, \char`\"{}spilling\char`\"{} ou \char`\"{}splitting\char`\"{}. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{classData_a7d387ec440ffd447fd660ec51618eaa3}{algorithm\+Limit}} = -\/1
+\begin{DoxyCompactList}\small\item\em Limite de spills/splits (-\/1 significa sem limite). \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{classData_af6c990933cf568d4d51f78d7133cce8b}{next\+Web\+Index}} = 0
+\begin{DoxyCompactList}\small\item\em Índice do próximo identificador de web a atribuir. \end{DoxyCompactList}\item 
+static vector$<$ string $>$ \mbox{\hyperlink{classData_a23b34d389d566af9e1f3ba3b0723c4e6}{list\+Split\+Webs}}
+\begin{DoxyCompactList}\small\item\em Nomes das webs que foram divididas (split) durante a execução. \end{DoxyCompactList}\item 
+static Graph$<$ int $>$ $\ast$ \mbox{\hyperlink{classData_a137f1fa70c82a1e01022d9b8f2fbc15e}{g}}
+\begin{DoxyCompactList}\small\item\em Grafo de interferência onde cada vértice é uma web e a cor é o registo atribuído. \end{DoxyCompactList}\item 
+static std\+::map$<$ int, vector$<$ \mbox{\hyperlink{structweb}{web}} $>$ $>$ \mbox{\hyperlink{classData_a3ff90436d8c10902dcb163ff343353ca}{dict\+Linha}}
+\begin{DoxyCompactList}\small\item\em Mapa linha -\/$>$ lista de webs vivas nessa linha (índice para construção de arestas). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe global de acesso aos dados do projeto. 
+
+
+\begin{DoxyItemize}
+\item Armazena estaticamente live ranges, webs, arestas de interferência, o grafo de alocação, parâmetros do algoritmo (número de registos, tipo e limite) e estruturas auxiliares. 
+\end{DoxyItemize}
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classData_a7d387ec440ffd447fd660ec51618eaa3}\label{classData_a7d387ec440ffd447fd660ec51618eaa3}} 
+\index{Data@{Data}!algorithmLimit@{algorithmLimit}}
+\index{algorithmLimit@{algorithmLimit}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{algorithmLimit}{algorithmLimit}}
+{\footnotesize\ttfamily int Data\+::algorithm\+Limit = -\/1\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Limite de spills/splits (-\/1 significa sem limite). 
+
+\mbox{\Hypertarget{classData_a089418d023f01f1167b84923bf7366d8}\label{classData_a089418d023f01f1167b84923bf7366d8}} 
+\index{Data@{Data}!algorithmType@{algorithmType}}
+\index{algorithmType@{algorithmType}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{algorithmType}{algorithmType}}
+{\footnotesize\ttfamily std\+::string Data\+::algorithm\+Type\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Tipo de algoritmo\+: \char`\"{}basic\char`\"{}, \char`\"{}free\char`\"{}, \char`\"{}spilling\char`\"{} ou \char`\"{}splitting\char`\"{}. 
+
+\mbox{\Hypertarget{classData_a3ff90436d8c10902dcb163ff343353ca}\label{classData_a3ff90436d8c10902dcb163ff343353ca}} 
+\index{Data@{Data}!dictLinha@{dictLinha}}
+\index{dictLinha@{dictLinha}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{dictLinha}{dictLinha}}
+{\footnotesize\ttfamily std\+::map$<$ int, vector$<$ \mbox{\hyperlink{structweb}{web}} $>$ $>$ Data\+::dict\+Linha\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Mapa linha -\/$>$ lista de webs vivas nessa linha (índice para construção de arestas). 
+
+\mbox{\Hypertarget{classData_a137f1fa70c82a1e01022d9b8f2fbc15e}\label{classData_a137f1fa70c82a1e01022d9b8f2fbc15e}} 
+\index{Data@{Data}!g@{g}}
+\index{g@{g}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{g}{g}}
+{\footnotesize\ttfamily Graph$<$ int $>$ $\ast$ Data\+::g\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Grafo de interferência onde cada vértice é uma web e a cor é o registo atribuído. 
+
+\mbox{\Hypertarget{classData_a9e59eb8949678535e3d18a0be85f11b2}\label{classData_a9e59eb8949678535e3d18a0be85f11b2}} 
+\index{Data@{Data}!listEdges@{listEdges}}
+\index{listEdges@{listEdges}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{listEdges}{listEdges}}
+{\footnotesize\ttfamily std\+::map$<$ struct \mbox{\hyperlink{structweb}{web}}, std\+::set$<$ struct \mbox{\hyperlink{structweb}{web}} $>$ $>$ Data\+::list\+Edges\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Mapa de adjacência\+: cada web para o conjunto de webs com as quais interfere. 
+
+\mbox{\Hypertarget{classData_a642e4892be498cb243e33ee3d4ceee19}\label{classData_a642e4892be498cb243e33ee3d4ceee19}} 
+\index{Data@{Data}!listLiveRanges@{listLiveRanges}}
+\index{listLiveRanges@{listLiveRanges}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{listLiveRanges}{listLiveRanges}}
+{\footnotesize\ttfamily vector$<$ struct \mbox{\hyperlink{structlive__range}{live\+\_\+range}} $>$ Data\+::list\+Live\+Ranges\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Lista de todos os live ranges carregados a partir do ficheiro de intervalos. 
+
+\mbox{\Hypertarget{classData_a23b34d389d566af9e1f3ba3b0723c4e6}\label{classData_a23b34d389d566af9e1f3ba3b0723c4e6}} 
+\index{Data@{Data}!listSplitWebs@{listSplitWebs}}
+\index{listSplitWebs@{listSplitWebs}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{listSplitWebs}{listSplitWebs}}
+{\footnotesize\ttfamily vector$<$ string $>$ Data\+::list\+Split\+Webs\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Nomes das webs que foram divididas (split) durante a execução. 
+
+\mbox{\Hypertarget{classData_a34b00d5ff6ea369aafd6d78f9c10f427}\label{classData_a34b00d5ff6ea369aafd6d78f9c10f427}} 
+\index{Data@{Data}!listWebs@{listWebs}}
+\index{listWebs@{listWebs}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{listWebs}{listWebs}}
+{\footnotesize\ttfamily vector$<$ struct \mbox{\hyperlink{structweb}{web}} $>$ Data\+::list\+Webs\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Lista de webs (teias) construídas a partir dos live ranges fundidos. 
+
+\mbox{\Hypertarget{classData_af6c990933cf568d4d51f78d7133cce8b}\label{classData_af6c990933cf568d4d51f78d7133cce8b}} 
+\index{Data@{Data}!nextWebIndex@{nextWebIndex}}
+\index{nextWebIndex@{nextWebIndex}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{nextWebIndex}{nextWebIndex}}
+{\footnotesize\ttfamily int Data\+::next\+Web\+Index = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Índice do próximo identificador de web a atribuir. 
+
+\mbox{\Hypertarget{classData_a404354ca440ea05ef79c87cde9ff141e}\label{classData_a404354ca440ea05ef79c87cde9ff141e}} 
+\index{Data@{Data}!numRegisters@{numRegisters}}
+\index{numRegisters@{numRegisters}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{numRegisters}{numRegisters}}
+{\footnotesize\ttfamily int Data\+::num\+Registers\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Número de registos físicos disponíveis (k na coloração). 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+lib/\mbox{\hyperlink{Data_8h}{Data.\+h}}\item 
+lib/\mbox{\hyperlink{Data_8cpp}{Data.\+cpp}}\end{DoxyCompactItemize}

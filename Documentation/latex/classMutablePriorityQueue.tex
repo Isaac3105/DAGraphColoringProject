@@ -1,0 +1,164 @@
+\hypertarget{classMutablePriorityQueue}{}\doxysection{Mutable\+Priority\+Queue$<$ T $>$ Class Template Reference}
+\label{classMutablePriorityQueue}\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+
+
+Fila de prioridade com atualização de chaves (decrease-\/key).  
+
+
+
+
+{\ttfamily \#include $<$Mutable\+Priority\+Queue.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classMutablePriorityQueue_aba8ebedcbe659f2680bac229cfaca526}{Mutable\+Priority\+Queue}} ()
+\begin{DoxyCompactList}\small\item\em Constrói uma fila vazia (índice 0 reservado para facilitar cálculos pai/filho). @complexity O(1). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMutablePriorityQueue_a058fc182052af82e10cc3719e448b62d}{insert}} (T $\ast$x)
+\begin{DoxyCompactList}\small\item\em Insere um elemento na fila e reordena o heap. @complexity O(log n), onde n é o tamanho atual da fila. \end{DoxyCompactList}\item 
+T $\ast$ \mbox{\hyperlink{classMutablePriorityQueue_a3880874d7364279ac0d6d31302b28853}{extract\+Min}} ()
+\begin{DoxyCompactList}\small\item\em Remove e devolve o elemento de menor prioridade. @complexity O(log n). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMutablePriorityQueue_a0878839cc1d2dba2b8ab2e589ecc6405}{decrease\+Key}} (T $\ast$x)
+\begin{DoxyCompactList}\small\item\em Diminui a chave de um elemento já presente na fila. @complexity O(log n). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classMutablePriorityQueue_a2edbb1f4a6fa3ff735700dfcebebe8d4}{empty}} ()
+\begin{DoxyCompactList}\small\item\em Indica se a fila está vazia. @complexity O(1). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classMutablePriorityQueue_ae2518c7a1be2bd1e7c633d82dede5450}{heapify\+Up}} (unsigned i)
+\item 
+void \mbox{\hyperlink{classMutablePriorityQueue_a699bfb6d976cabb01edead4c24284a08}{heapify\+Down}} (unsigned i)
+\item 
+void \mbox{\hyperlink{classMutablePriorityQueue_afbe461c0a2ea2f16006ed7e1bf9c105d}{set}} (unsigned i, T $\ast$x)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ T $\ast$ $>$ \mbox{\hyperlink{classMutablePriorityQueue_a28cece6545bdc0df529e7878ad2c3ad4}{H}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$class T$>$\newline
+class Mutable\+Priority\+Queue$<$ T $>$}
+
+Fila de prioridade com atualização de chaves (decrease-\/key). 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & Tipo dos elementos; deve expor int queue\+Index e operator$<$. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classMutablePriorityQueue_aba8ebedcbe659f2680bac229cfaca526}\label{classMutablePriorityQueue_aba8ebedcbe659f2680bac229cfaca526}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!MutablePriorityQueue@{MutablePriorityQueue}}
+\index{MutablePriorityQueue@{MutablePriorityQueue}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{MutablePriorityQueue()}{MutablePriorityQueue()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+\mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::\mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}}
+
+
+
+Constrói uma fila vazia (índice 0 reservado para facilitar cálculos pai/filho). @complexity O(1). 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classMutablePriorityQueue_a0878839cc1d2dba2b8ab2e589ecc6405}\label{classMutablePriorityQueue_a0878839cc1d2dba2b8ab2e589ecc6405}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!decreaseKey@{decreaseKey}}
+\index{decreaseKey@{decreaseKey}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{decreaseKey()}{decreaseKey()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::decrease\+Key (\begin{DoxyParamCaption}\item[{T $\ast$}]{x }\end{DoxyParamCaption})}
+
+
+
+Diminui a chave de um elemento já presente na fila. @complexity O(log n). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Ponteiro para o elemento cuja prioridade diminuiu. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMutablePriorityQueue_a2edbb1f4a6fa3ff735700dfcebebe8d4}\label{classMutablePriorityQueue_a2edbb1f4a6fa3ff735700dfcebebe8d4}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!empty@{empty}}
+\index{empty@{empty}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::empty}
+
+
+
+Indica se a fila está vazia. @complexity O(1). 
+
+\begin{DoxyReturn}{Returns}
+true se não existirem elementos (além do sentinela), false caso contrário. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classMutablePriorityQueue_a3880874d7364279ac0d6d31302b28853}\label{classMutablePriorityQueue_a3880874d7364279ac0d6d31302b28853}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!extractMin@{extractMin}}
+\index{extractMin@{extractMin}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{extractMin()}{extractMin()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+T $\ast$ \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::extract\+Min}
+
+
+
+Remove e devolve o elemento de menor prioridade. @complexity O(log n). 
+
+\begin{DoxyReturn}{Returns}
+Ponteiro para o mínimo; queue\+Index do elemento fica a 0. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classMutablePriorityQueue_a699bfb6d976cabb01edead4c24284a08}\label{classMutablePriorityQueue_a699bfb6d976cabb01edead4c24284a08}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!heapifyDown@{heapifyDown}}
+\index{heapifyDown@{heapifyDown}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{heapifyDown()}{heapifyDown()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::heapify\+Down (\begin{DoxyParamCaption}\item[{unsigned}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMutablePriorityQueue_ae2518c7a1be2bd1e7c633d82dede5450}\label{classMutablePriorityQueue_ae2518c7a1be2bd1e7c633d82dede5450}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!heapifyUp@{heapifyUp}}
+\index{heapifyUp@{heapifyUp}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{heapifyUp()}{heapifyUp()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::heapify\+Up (\begin{DoxyParamCaption}\item[{unsigned}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMutablePriorityQueue_a058fc182052af82e10cc3719e448b62d}\label{classMutablePriorityQueue_a058fc182052af82e10cc3719e448b62d}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!insert@{insert}}
+\index{insert@{insert}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::insert (\begin{DoxyParamCaption}\item[{T $\ast$}]{x }\end{DoxyParamCaption})}
+
+
+
+Insere um elemento na fila e reordena o heap. @complexity O(log n), onde n é o tamanho atual da fila. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Ponteiro para o elemento a inserir. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMutablePriorityQueue_afbe461c0a2ea2f16006ed7e1bf9c105d}\label{classMutablePriorityQueue_afbe461c0a2ea2f16006ed7e1bf9c105d}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!set@{set}}
+\index{set@{set}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{set()}{set()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::set (\begin{DoxyParamCaption}\item[{unsigned}]{i,  }\item[{T $\ast$}]{x }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classMutablePriorityQueue_a28cece6545bdc0df529e7878ad2c3ad4}\label{classMutablePriorityQueue_a28cece6545bdc0df529e7878ad2c3ad4}} 
+\index{MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}!H@{H}}
+\index{H@{H}!MutablePriorityQueue$<$ T $>$@{MutablePriorityQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{H}{H}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+std\+::vector$<$T $\ast$$>$ \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ T $>$\+::H\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+lib/\mbox{\hyperlink{MutablePriorityQueue_8h}{Mutable\+Priority\+Queue.\+h}}\end{DoxyCompactItemize}

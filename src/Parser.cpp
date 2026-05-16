@@ -1,3 +1,11 @@
+/**
+ * @file Parser.cpp
+ * @brief Implementação da leitura de ficheiros de live ranges e configuração de registos.
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
+ * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
+ * Grupo: DA2026_PRJ2_T13_G05
+ */
+
 #include <string>
 #include <fstream>
 #include <sstream>
@@ -7,6 +15,12 @@
 
 using std::ifstream;
 
+/**
+ * @brief Remove espaços em branco no início e no fim de uma string.
+ * @complexity O(n), onde n é o comprimento da string.
+ * @param value String de entrada.
+ * @return Cópia da string sem espaços à esquerda e à direita.
+ */
 static std::string trim(const std::string &value) {
   size_t start = 0;
   size_t end = value.size();

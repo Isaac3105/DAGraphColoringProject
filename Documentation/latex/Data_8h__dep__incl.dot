@@ -1,0 +1,35 @@
+digraph "lib/Data.h"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  Node1 [label="lib/Data.h",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Definição das estruturas de dados principais e da classe estática Data."];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="lib/Data.cpp",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Data_8cpp.html",tooltip="Definição das variáveis estáticas da classe Data."];
+  Node1 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="src/Builder.cpp",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Builder_8cpp.html",tooltip="Implementação da construção de webs, arestas de interferência e grafo."];
+  Node1 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="src/Builder.h",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Builder_8h.html",tooltip="Definição da classe responsável pela construção de webs, arestas e grafo de interferência."];
+  Node4 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="src/main.cpp",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$main_8cpp.html",tooltip="Ponto de entrada da aplicação de alocação de registos por coloração de grafos."];
+  Node4 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="src/Menu.cpp",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Menu_8cpp.html",tooltip="Implementação do menu interativo da aplicação."];
+  Node4 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node7 [label="src/Menu.h",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Menu_8h.html",tooltip="Definição da interface de utilizador baseada em terminal."];
+  Node7 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node7 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node1 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node1 -> Node8 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node8 [label="src/Outputter.cpp",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Outputter_8cpp.html",tooltip="Implementação da exportação do resultado de alocação para ficheiro."];
+  Node1 -> Node9 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node9 [label="src/Parser.cpp",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Parser_8cpp.html",tooltip="Implementação da leitura de ficheiros de live ranges e configuração de registos."];
+  Node1 -> Node10 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node10 [label="src/Runner.cpp",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Runner_8cpp.html",tooltip="Implementação dos algoritmos de coloração, spilling e splitting para alocação de registos."];
+  Node1 -> Node11 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node11 [label="src/Runner.h",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Runner_8h.html",tooltip="Definição da classe responsável pela execução dos algoritmos de coloração e alocação de registos."];
+  Node11 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node11 -> Node7 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node11 -> Node8 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node11 -> Node10 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+}

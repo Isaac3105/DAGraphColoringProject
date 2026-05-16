@@ -1,0 +1,13 @@
+digraph "Menu"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  Node1 [label="Menu",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Classe principal de interação com o sistema."];
+  Node2 -> Node1 [dir="back",color="darkorchid3",fontsize="10",style="dashed",label=" runner" ,fontname="Helvetica"];
+  Node2 [label="Runner",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classRunner.html",tooltip="Classe que orquestra a coloração do grafo de interferência e a alocação de registos."];
+  Node3 -> Node1 [dir="back",color="darkorchid3",fontsize="10",style="dashed",label=" parser" ,fontname="Helvetica"];
+  Node3 [label="Parser",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classParser.html",tooltip="Lê e interpreta ficheiros de entrada do formato do projeto (ranges e registers)."];
+  Node4 -> Node1 [dir="back",color="darkorchid3",fontsize="10",style="dashed",label=" builder" ,fontname="Helvetica"];
+  Node4 [label="Builder",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classBuilder.html",tooltip="Constrói webs a partir de live ranges, arestas de interferência e o grafo final."];
+}
