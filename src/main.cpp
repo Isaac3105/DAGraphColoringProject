@@ -36,6 +36,7 @@ int main(int argc, char const *argv[])
         
         if (res != 0) {
             std::cerr << "Error: Register allocation failed or exceeded limits." << std::endl;
+            exit(EXIT_FAILURE);
         }
 
         Outputter *outputter = new Outputter();
