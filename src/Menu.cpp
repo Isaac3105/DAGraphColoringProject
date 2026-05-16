@@ -25,6 +25,7 @@ void Menu::run() const
             std::cout << "7. Build graph" << std::endl;
             std::cout << "8. Run Program" << std::endl;
             std::cout << "9. Show results" << std::endl;
+            std::cout << "10. Outputter" << std::endl;
             std::string temp;
             if (!(std::cin >> temp)) return; // Handle EOF
             try
