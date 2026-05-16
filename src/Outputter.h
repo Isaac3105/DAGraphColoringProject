@@ -21,7 +21,7 @@ class Outputter {
   /**
    * @brief Cria o ficheiro de alocação a partir do estado atual em Data.
    * * Escreve webs com pontos de programa, mapeamento registo->web e secções spilled/split se aplicável.
-   * @complexity O(V + W), onde V é o número de vértices do grafo e W o número de webs.
+   * @complexity O(n) — n é o número de webs.
    * @param filename Caminho do ficheiro de saída (por omissão "output.txt").
    * @return 0 em sucesso, -1 se não for possível abrir o ficheiro para escrita.
    */

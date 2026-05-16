@@ -47,7 +47,7 @@ struct live_range
   /**
    * @brief Operador de comparação para ordenação de live ranges.
    * * Permite ordenar os intervalos com base no identificador (id).
-   * @complexity O(1).
+   * @complexity O(1) — tempo constante.
    * @param f Referência ao live range a comparar.
    * @return true se o id atual for menor que o id de f, false caso contrário.
    */
@@ -73,7 +73,7 @@ struct web
   /**
    * @brief Operador de comparação para ordenação de webs.
    * * Permite ordenar as teias com base no identificador (id).
-   * @complexity O(1).
+   * @complexity O(1) — tempo constante.
    * @param f Referência à web a comparar.
    * @return true se o id atual for menor que o id de f, false caso contrário.
    */

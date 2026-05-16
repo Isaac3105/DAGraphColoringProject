@@ -24,7 +24,7 @@ public:
     /**
      * @brief Constrói uma estrutura UFDS com N conjuntos singleton.
      * * Inicializa path[i]=i e rank[i]=0 para todos os elementos.
-     * @complexity O(N).
+     * @complexity O(n) — n é o número de elementos.
      * @param N Número de elementos (live ranges da mesma variável).
      */
     UFDS(unsigned int N);
@@ -32,7 +32,7 @@ public:
     /**
      * @brief Devolve o representante (raiz) do conjunto que contém o elemento i.
      * * Aplica path compression durante a descida recursiva.
-     * @complexity Amortizado O(α(N)), onde α é a função inversa de Ackermann.
+     * @complexity Quase O(1) por chamada — muito rápido na prática.
      * @param i Índice do elemento.
      * @return Índice do representante do conjunto.
      */
@@ -40,7 +40,7 @@ public:
 
     /**
      * @brief Verifica se dois elementos pertencem ao mesmo conjunto.
-     * @complexity Amortizado O(α(N)).
+     * @complexity Quase O(1) por chamada.
      * @param i Primeiro elemento.
      * @param j Segundo elemento.
      * @return true se i e j estão no mesmo conjunto, false caso contrário.
@@ -50,7 +50,7 @@ public:
     /**
      * @brief Une os conjuntos que contêm i e j (union by rank).
      * * Não faz nada se i e j já estiverem no mesmo conjunto.
-     * @complexity Amortizado O(α(N)).
+     * @complexity Quase O(1) por chamada.
      * @param i Primeiro elemento.
      * @param j Segundo elemento.
      */
@@ -59,7 +59,7 @@ public:
     /**
      * @brief Expande a estrutura UFDS numa lista de conjuntos disjuntos.
      * * Cada vetor interno contém os ids dos live ranges pertencentes à mesma componente.
-     * @complexity O(N · α(N)).
+     * @complexity O(n) — n é o número de elementos.
      * @return Vetor de conjuntos, cada um com os índices dos elementos agrupados.
      */
     std::vector<std::vector<int>> unpack();
