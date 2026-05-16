@@ -48,8 +48,8 @@ int Parser::readRanges(string filename) {
         std::set<int> startLine = {};
         std::set<int> endLine = {};
         while(std::getline(ss2,line,',')){
-          if(line[1] == '+'){startLine.insert(std::stoi(line));}
-          if(line[1] == '-'){endLine.insert(std::stoi(line));}
+          if(!line.empty() && line.back() == '+'){startLine.insert(std::stoi(line));}
+          if(!line.empty() && line.back() == '-'){endLine.insert(std::stoi(line));}
           allLines.insert(std::stoi(line));
         }
 
@@ -115,7 +115,14 @@ int Parser::readRegisters(string filename) {
       }
       if(rOrA){
         field = trim(field);
-        Data::algorithmType = field;
+        size_t commaPos = field.find(',');
+        if (commaPos != std::string::npos) {
+            Data::algorithmType = trim(field.substr(0, commaPos));
+            Data::algorithmLimit = std::stoi(trim(field.substr(commaPos + 1)));
+        } else {
+            Data::algorithmType = field;
+            Data::algorithmLimit = -1;
+        }
       }
     }
   }
@@ -123,4 +130,3 @@ int Parser::readRegisters(string filename) {
   f.close();
   return 0;
 }
-

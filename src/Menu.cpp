@@ -12,9 +12,10 @@ void Menu::run() const
     int action = -1;
     while (action == -1)
     {
-        while (action < 1 || action > 9)
+        while (action < 0 || action > 9)
         {
             action = -1;
+            std::cout << "0. Exit" << std::endl;
             std::cout << "1. Read ranges file" << std::endl;
             std::cout << "2. Read registers file" << std::endl;
             std::cout << "3. Build webs" << std::endl;
@@ -24,8 +25,9 @@ void Menu::run() const
             std::cout << "7. Build graph" << std::endl;
             std::cout << "8. Run Program" << std::endl;
             std::cout << "9. Show results" << std::endl;
+            std::cout << "10. Outputter" << std::endl;
             std::string temp;
-            std::cin >> temp;
+            if (!(std::cin >> temp)) return; // Handle EOF
             try
             {
                 action = std::stoi(temp);
@@ -35,7 +37,10 @@ void Menu::run() const
                 action = -1;
             }
         }
-        if(action == 1){
+        if(action == 0){
+            return;
+        }
+        else if(action == 1){
             readRangesMenu();
         }
         else if(action == 2){
@@ -177,12 +182,38 @@ void Menu::buildGraphMenu() const{
 
 void Menu::runProgramMenu() const{
     std::cout << "Running..." << std::endl;
+    vector<struct live_range> listLiveRanges = Data::listLiveRanges;
+    vector<struct web> listWebs = Data::listWebs;
+    map<struct web, set<struct web>> listEdges = Data::listEdges;
+    int numRegisters = Data::numRegisters;
+    string algorithmType = Data::algorithmType;
+    int algorithmLimit = Data::algorithmLimit;
+    int nextWebIndex = Data::nextWebIndex;
+    vector<string> listSplitWebs = Data::listSplitWebs;
+    Graph<int>* graphBackup = new Graph<int>(copyGraphByValue(*Data::g));
+    map<int, vector<web>> dictLinha = Data::dictLinha;
     int retv = runner->run();
-    if (retv) std::cout << "Error" << std::endl;
-    else std::cout << "Run Successful!" << std::endl;
+    if (retv){
+        std::cout << "Error" << std::endl;
+        delete Data::g;
+        Data::listLiveRanges = listLiveRanges;
+        Data::listWebs = listWebs;
+        Data::listEdges = listEdges;
+        Data::numRegisters = numRegisters;
+        Data::algorithmType = algorithmType;
+        Data::algorithmLimit = algorithmLimit;
+        Data::nextWebIndex = nextWebIndex;
+        Data::listSplitWebs = listSplitWebs;
+        Data::g = graphBackup;
+        Data::dictLinha = dictLinha;
+    } else {
+        delete graphBackup;
+        std::cout << "Run Successful!" << std::endl;
+    }
 }
 
 void Menu::showResultsMenu() const{
+    std::cout << "somewhere" << std::endl;
     std::cout << std::endl;
     if(Data::g == nullptr){
         std::cout << "No graph built yet." << std::endl;
@@ -191,8 +222,10 @@ void Menu::showResultsMenu() const{
         std::cout << "No results available." << std::endl;
     }
     else{
+        std::cout << "hi" << std::endl;
         std::cout << "Graph Coloring Results:" << std::endl;
         for (auto v : Data::g->getVertexSet()){
+            std::cout << "here" << std::endl;
             std::cout << "Web: " << v->getInfo() << " | Color: " << v->getNum() << std::endl;
         }
     }

@@ -19,6 +19,7 @@
 #include "UFDS.h"
 #include <set>
 #include "Graph.h"
+#include <map>
 
 //Macros
 #define ReviewerThemeDefault -1
@@ -54,6 +55,7 @@ struct live_range
 struct web
 {
   int id;
+  string name;
   string varName;
   std::set<int> allLines;
   std::set<int> startLine;
@@ -77,7 +79,11 @@ class Data
   static std::map<struct web, std::set<struct web>> listEdges;
   static int numRegisters;
   static std::string algorithmType;
+  static int algorithmLimit;
+  static int nextWebIndex;
+  static vector<string> listSplitWebs;
   static Graph<int>* g;
+  static std::map<int, vector<web>> dictLinha;
 };
 
 #endif /* MAXFLOW_PROJECT_DATA */
