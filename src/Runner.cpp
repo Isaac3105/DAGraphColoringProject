@@ -17,9 +17,151 @@ Vertex<int> *getMaxNode(std::map<Vertex<int> *, int>& currentDegrees)
   return maxNode;
 }
 
+static int runBasicFree(Graph<int>* g) {
+  std::stack<Vertex<int>*> s;
+  int numRemoved = 0;
+  int totalVertices = g->getNumVertex();
+
+  std::map<Vertex<int>*, int> currentDegrees;
+  for (auto node : g->getVertexSet()) {
+    node->setProcessing(false);
+    node->setNum(-1);
+    currentDegrees[node] = node->getAdj().size();
+  }
+
+  while (numRemoved < totalVertices) {
+    Vertex<int>* minNode = nullptr;
+    for (auto node : g->getVertexSet()) {
+      if (node->isProcessing()) continue;
+      if (minNode == nullptr || currentDegrees[node] < currentDegrees[minNode]) {
+        minNode = node;
+      }
+    }
+
+    if (minNode == nullptr) break;
+
+    s.push(minNode);
+    minNode->setProcessing(true);
+    numRemoved++;
+
+    for (auto e : minNode->getAdj()) {
+      auto neighbor = e->getDest();
+      if (!neighbor->isProcessing()) {
+        currentDegrees[neighbor]--;
+      }
+    }
+  }
+
+  int maxColor = -1;
+  while (!s.empty()) {
+    auto node = s.top();
+    s.pop();
+
+    std::vector<bool> available(totalVertices, true);
+    for (auto e : node->getAdj()) {
+      int neighborColor = e->getDest()->getNum();
+      if (neighborColor != -1) {
+        available[neighborColor] = false;
+      }
+    }
+
+    for (int i = 0; i < available.size(); i++) {
+      if (available[i]) {
+        node->setNum(i);
+        if (i > maxColor) maxColor = i;
+        break;
+      }
+    }
+  }
+  return maxColor + 1;
+}
+
+static int runDSaturFree(Graph<int>* g) {
+  int totalVertices = g->getNumVertex();
+  for (auto node : g->getVertexSet()) {
+    node->setNum(-1);
+    node->setProcessing(false);
+  }
+
+  int numColored = 0;
+  int maxColor = -1;
+
+  while (numColored < totalVertices) {
+    Vertex<int>* bestNode = nullptr;
+    int maxSatDegree = -1;
+    int maxDegree = -1;
+
+    for (auto node : g->getVertexSet()) {
+      if (node->getNum() != -1) continue;
+
+      std::set<int> neighborColors;
+      int degree = 0;
+      for (auto e : node->getAdj()) {
+        auto neighbor = e->getDest();
+        if (neighbor->getNum() != -1) {
+          neighborColors.insert(neighbor->getNum());
+        } else {
+          degree++;
+        }
+      }
+      int satDegree = neighborColors.size();
+
+      if (bestNode == nullptr || satDegree > maxSatDegree || (satDegree == maxSatDegree && degree > maxDegree)) {
+        bestNode = node;
+        maxSatDegree = satDegree;
+        maxDegree = degree;
+      }
+    }
+
+    if (bestNode == nullptr) break;
+
+    std::vector<bool> available(totalVertices, true);
+    for (auto e : bestNode->getAdj()) {
+      int neighborColor = e->getDest()->getNum();
+      if (neighborColor != -1) {
+        available[neighborColor] = false;
+      }
+    }
+
+    for (int i = 0; i < available.size(); i++) {
+      if (available[i]) {
+        bestNode->setNum(i);
+        if (i > maxColor) maxColor = i;
+        break;
+      }
+    }
+    numColored++;
+  }
+
+  return maxColor + 1;
+}
+
 Runner::Runner() {}
 
 int Runner::run() {
+  if (Data::algorithmType == "free") {
+    Graph<int> copiedGraph = copyGraphByValue(*Data::g);
+
+    int basicColors = runBasicFree(Data::g);
+    int dsaturColors = runDSaturFree(&copiedGraph);
+
+    if (dsaturColors < basicColors) {
+      for (Vertex<int>* vCopy : copiedGraph.getVertexSet()) {
+        Vertex<int>* vOrig = Data::g->findVertex(vCopy->getInfo());
+        if (vOrig != nullptr) {
+          vOrig->setNum(vCopy->getNum());
+        }
+      }
+    }
+
+    int bestColors = std::min(basicColors, dsaturColors);
+    if (Data::numRegisters > 0 && bestColors > Data::numRegisters) {
+      return 1;
+    }
+
+    return 0;
+  }
+
   std::stack<Vertex<int> *> s;
   int numRemoved = 0;
   int totalVertices = Data::g->getNumVertex();
