@@ -38,22 +38,21 @@ public:
 
     /**
      * @brief Construtor padrão da classe Runner.
-     * @complexity O(1) — tempo constante.
+     * @complexity O(1).
      */
     Runner();
 
     /**
      * @brief Executa o algoritmo de alocação configurado em Data::algorithmType.
      * * Despacha para runBasic, runSpilling, runSplitting ou modo "free" (compara basic e DSATUR).
-     * @complexity Depende do algoritmo; cresce com o número de webs e, em spilling/splitting,
-     * com quantas vezes for preciso derramar ou dividir webs.
+     * @complexity O(V²) no pior caso (basic/spilling/free); O(V · Σₗ nₗ) no modo splitting.
      * @return 0 se a alocação for bem-sucedida dentro dos limites, 1 em caso de falha ou limite excedido.
      */
     int run();
 
     /**
      * @brief Função reservada para mapeamento auxiliar (não implementada neste projeto).
-     * @complexity O(1) — tempo constante.
+     * @complexity O(1).
      * @return 1 (não implementado).
      */
     int mapper();
@@ -62,7 +61,7 @@ private:
 
     /**
      * @brief Seleciona o vértice não processado com maior grau efetivo.
-     * @complexity O(n) — n é o número de webs no grafo.
+     * @complexity O(V).
      * @param currentDegrees Mapa vértice -> grau atual no grafo de interferência.
      * @return Ponteiro para o vértice de maior grau, ou nullptr se todos estiverem processados.
      */
@@ -70,7 +69,7 @@ private:
 
     /**
      * @brief Ordena vértices por grau decrescente (para escolha de candidatos a split).
-     * @complexity O(n log n) — ordenação por grau, n webs.
+     * @complexity O(V log V).
      * @param vertexSet Conjunto de vértices a ordenar.
      * @param currentDegrees Mapa vértice -> grau atual.
      * @return Cópia do vetor ordenado por grau decrescente.
@@ -82,8 +81,7 @@ private:
      * @brief Divide o live range (web) quando a alocação fica bloqueada.
      * * Calcula pesos cumulativos de interferência por linha, escolhe uma linha de corte e substitui
      * a web por duas sub-webs, atualizando incrementalmente dictLinha, listEdges e o grafo nas linhas afetadas.
-     * @complexity O(m) — m é o tamanho da web dividida (linhas e webs vizinhas nessas linhas);
-     * só atualiza as linhas afetadas, sem reconstruir o grafo inteiro.
+     * @complexity O(Σₗ nₗ), com l sobre as linhas L da web dividida e nₗ = |dictLinha[l]|.
      * @param maxNode Vértice da web a dividir.
      * @param currentDegrees Mapa grau atual de cada vértice no grafo.
      * @param totalVertices Referência ao número total de vértices (atualizada após o split).
@@ -98,7 +96,7 @@ private:
     /**
      * @brief Coloração por simplificação (menor grau primeiro) sem limite de registos.
      * * Remove vértices de menor grau empilhando-os e, na fase de coloração, atribui a menor cor disponível.
-     * @complexity O(n²) no pior caso — n é o número de webs.
+     * @complexity O(V²) no pior caso pela seleção repetida do mínimo grau.
      * @param g Grafo de interferência a colorir.
      * @return Número de cores (registos) utilizadas.
      */
@@ -106,7 +104,7 @@ private:
 
     /**
      * @brief Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos.
-     * @complexity O(n²) no pior caso — n é o número de webs.
+     * @complexity O(V²) no pior caso pelo cálculo da saturação em cada iteração.
      * @param g Grafo de interferência a colorir.
      * @return Número de cores (registos) utilizadas.
      */
@@ -115,7 +113,7 @@ private:
     /**
      * @brief Alocação básica com k registos (simplificação estilo Chaitin).
      * * Remove apenas vértices com grau < k; falha se nenhum puder ser removido.
-     * @complexity O(n²) no pior caso — n é o número de webs.
+     * @complexity O(V²) no pior caso.
      * @return 0 se todos receberem registo em [0, k-1], 1 se a alocação falhar.
      */
     int runBasic();
@@ -123,7 +121,7 @@ private:
     /**
      * @brief Alocação com spilling: quando bloqueado, marca o vértice de maior grau como spilled (-2).
      * * Respeita Data::algorithmLimit no número máximo de spills.
-     * @complexity O(n²) no pior caso — n webs; pode repetir até n spills.
+     * @complexity O(V²) no pior caso, com até V spills.
      * @return 0 em sucesso, 1 se exceder o limite ou não for possível concluir.
      */
     int runSpilling();
@@ -131,7 +129,7 @@ private:
     /**
      * @brief Alocação com splitting: quando bloqueado, divide webs por linha de corte de interferência.
      * * Tenta split em vértices ordenados por grau; força split no maior se necessário.
-     * @complexity O(n²) no pior caso, mais o custo de cada split (proporcional às linhas da web dividida).
+     * @complexity O(V · Σₗ nₗ) no pior caso, com até V chamadas a splitting() (cada uma O(Σₗ nₗ)).
      * @return 0 em sucesso, 1 se exceder Data::algorithmLimit ou o split falhar.
      */
     int runSplitting();

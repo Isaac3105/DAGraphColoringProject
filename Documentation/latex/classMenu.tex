@@ -28,9 +28,9 @@ void \mbox{\hyperlink{classMenu_a4c8f9b0331159ed455ad8bbb1ba32127}{read\+Ranges\
 void \mbox{\hyperlink{classMenu_a5f19afb83ad2547614cd2824bb8028f9}{read\+Registers\+Menu}} () const
 \begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para carregar o ficheiro de registos e algoritmo. @complexity O(\+N) na leitura do ficheiro escolhido. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classMenu_a53f41715aadc43b787a8134cb6d2930b}{build\+Graph\+Menu}} () const
-\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para construir o grafo de interferência (arestas + vértices). @complexity O(V + E) na construção do grafo. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para construir o grafo de interferência (arestas + vértices). @complexity O(\+E) na construção do grafo. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classMenu_aa8b65162fcef2562887dc1c6af5e7633}{build\+Webs\+Menu}} () const
-\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para construir webs a partir dos live ranges carregados. @complexity O(L · R²) conforme web\+Builder. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classMenu}{Menu}} para construir webs a partir dos live ranges carregados. @complexity O(Σₗ Rₗ²) conforme web\+Builder. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classMenu_ae93f70eb05a9a81065fa91c4f79d37a3}{show\+Ranges\+Menu}} () const
 \begin{DoxyCompactList}\small\item\em Exibe os live ranges atualmente carregados. @complexity O(\+N), onde N é o número de live ranges. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classMenu_af2443af4b73bafed4f889c766e1173f9}{show\+Registers\+Menu}} () const
@@ -85,7 +85,7 @@ Construtor da classe \mbox{\hyperlink{classMenu}{Menu}}.
 
 
 
-\mbox{\hyperlink{classMenu}{Menu}} para construir o grafo de interferência (arestas + vértices). @complexity O(V + E) na construção do grafo. 
+\mbox{\hyperlink{classMenu}{Menu}} para construir o grafo de interferência (arestas + vértices). @complexity O(\+E) na construção do grafo. 
 
 \mbox{\Hypertarget{classMenu_aa8b65162fcef2562887dc1c6af5e7633}\label{classMenu_aa8b65162fcef2562887dc1c6af5e7633}} 
 \index{Menu@{Menu}!buildWebsMenu@{buildWebsMenu}}
@@ -95,7 +95,7 @@ Construtor da classe \mbox{\hyperlink{classMenu}{Menu}}.
 
 
 
-\mbox{\hyperlink{classMenu}{Menu}} para construir webs a partir dos live ranges carregados. @complexity O(L · R²) conforme web\+Builder. 
+\mbox{\hyperlink{classMenu}{Menu}} para construir webs a partir dos live ranges carregados. @complexity O(Σₗ Rₗ²) conforme web\+Builder. 
 
 \mbox{\Hypertarget{classMenu_a4c8f9b0331159ed455ad8bbb1ba32127}\label{classMenu_a4c8f9b0331159ed455ad8bbb1ba32127}} 
 \index{Menu@{Menu}!readRangesMenu@{readRangesMenu}}

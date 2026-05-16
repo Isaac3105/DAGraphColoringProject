@@ -26,34 +26,34 @@ class MutablePriorityQueue {
 public:
     /**
      * @brief Constrói uma fila vazia (índice 0 reservado para facilitar cálculos pai/filho).
-     * @complexity O(1) — tempo constante.
+     * @complexity O(1).
      */
     MutablePriorityQueue();
 
     /**
      * @brief Insere um elemento na fila e reordena o heap.
-     * @complexity O(log n) — n é o número de elementos na fila.
+     * @complexity O(log n), onde n é o tamanho atual da fila.
      * @param x Ponteiro para o elemento a inserir.
      */
     void insert(T * x);
 
     /**
      * @brief Remove e devolve o elemento de menor prioridade.
-     * @complexity O(log n) — n é o número de elementos na fila.
+     * @complexity O(log n).
      * @return Ponteiro para o mínimo; queueIndex do elemento fica a 0.
      */
     T * extractMin();
 
     /**
      * @brief Diminui a chave de um elemento já presente na fila.
-     * @complexity O(log n) — n é o número de elementos na fila.
+     * @complexity O(log n).
      * @param x Ponteiro para o elemento cuja prioridade diminuiu.
      */
     void decreaseKey(T * x);
 
     /**
      * @brief Indica se a fila está vazia.
-     * @complexity O(1) — tempo constante.
+     * @complexity O(1).
      * @return true se não existirem elementos (além do sentinela), false caso contrário.
      */
     bool empty();

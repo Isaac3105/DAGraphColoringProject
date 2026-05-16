@@ -32,14 +32,14 @@ class Builder
 public:
     /**
      * @brief Construtor padrão da classe Builder.
-     * @complexity O(1) — tempo constante.
+     * @complexity O(1).
      */
     Builder(){}
 
     /**
      * @brief Instancia o grafo de interferência a partir de Data::listWebs e Data::listEdges.
      * * Cria um vértice por web e adiciona arestas entre pares que interferem.
-     * @complexity O(n + a) — n webs, a arestas de interferência.
+     * @complexity O(E), onde E é o número de arestas de interferência.
      * @return 0 em caso de sucesso.
      */
     int graphBuilder();
@@ -47,7 +47,7 @@ public:
     /**
      * @brief Funde live ranges sobrepostos da mesma variável em webs (teias).
      * * Agrupa por linha, liga intervalos da mesma variável no UFDS e gera uma web por componente.
-     * @complexity O(l) — l é o total de linhas nos live ranges (poucos intervalos por linha na prática).
+     * @complexity O(Σₗ Rₗ²), com Rₗ live ranges na linha l (Rₗ pequeno na prática).
      * @return 0 em caso de sucesso.
      */
     int webBuilder();
@@ -55,7 +55,7 @@ public:
     /**
      * @brief Constrói o mapa de interferência entre webs (Data::listEdges e Data::dictLinha).
      * * Duas webs na mesma linha interferem exceto quando uma termina e a outra começa nessa linha.
-     * @complexity O(l) — l é o número de linhas do programa; em cada linha compara pares de webs.
+     * @complexity O(Σₗ nₗ²), com nₗ webs vivas na linha l.
      * @return 0 em caso de sucesso.
      */
     int edgeBuilder();

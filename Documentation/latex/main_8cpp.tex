@@ -44,7 +44,7 @@ Inicia o programa em modo menu ou em modo batch.
 
 
 \begin{DoxyItemize}
-\item Sem argumentos\+: lança \mbox{\hyperlink{classMenu_a7a25ab75aed8e3948af150590ed8c299}{Menu\+::run()}}. Com -\/b\+: lê ficheiros, constrói grafo, executa \mbox{\hyperlink{classRunner}{Runner}} e grava o resultado via \mbox{\hyperlink{classOutputter}{Outputter}}; em falha restaura o estado anterior. @complexity Modo batch\+: O(N + V + E + T\+\_\+run), com T\+\_\+run dependente do algoritmo escolhido. 
+\item Sem argumentos\+: lança \mbox{\hyperlink{classMenu_a7a25ab75aed8e3948af150590ed8c299}{Menu\+::run()}}. Com -\/b\+: lê ficheiros, constrói grafo, executa \mbox{\hyperlink{classRunner}{Runner}} e grava o resultado via \mbox{\hyperlink{classOutputter}{Outputter}}; em falha restaura o estado anterior. @complexity Modo batch\+: O(\+T\+\_\+run), onde T\+\_\+run é o custo dominante de \mbox{\hyperlink{classRunner_a8b3dd8871c4a2a5c38b6053db6213c20}{Runner\+::run}} (tipicamente O(V²)). 
 \begin{DoxyParams}{Parameters}
 {\em argc} & Número de argumentos da linha de comandos. \\
 \hline

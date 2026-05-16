@@ -35,7 +35,7 @@ int \mbox{\hyperlink{classRunner_a2f812c9bc4eec36e979c43ba66512284}{splitting}} 
 int \mbox{\hyperlink{classRunner_a0ca951484d50ad123df9c3106e5f74bb}{run\+Basic\+Free}} (Graph$<$ int $>$ $\ast$g)
 \begin{DoxyCompactList}\small\item\em Coloração por simplificação (menor grau primeiro) sem limite de registos. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{classRunner_ad4e3430557ae4acd00adc55832dcd645}{run\+DSatur\+Free}} (Graph$<$ int $>$ $\ast$g)
-\begin{DoxyCompactList}\small\item\em Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V² + E) no pior caso pelo cálculo da saturação em cada iteração. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V²) no pior caso pelo cálculo da saturação em cada iteração. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{classRunner_a1c621f36e514b281fc8d753d9d0e9ffd}{run\+Basic}} ()
 \begin{DoxyCompactList}\small\item\em Alocação básica com k registos (simplificação estilo Chaitin). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{classRunner_ab9f8f0e18bec270169feef8f4118182d}{run\+Spilling}} ()
@@ -109,7 +109,7 @@ Executa o algoritmo de alocação configurado em \mbox{\hyperlink{classData_a089
 
 
 \begin{DoxyItemize}
-\item Despacha para run\+Basic, run\+Spilling, run\+Splitting ou modo \char`\"{}free\char`\"{} (compara basic e DSATUR). @complexity Depende do modo\+: O(V+E) por passagem de simplificação; spilling/splitting podem repetir até O(\+V) vezes com reconstrução do grafo no splitting. \begin{DoxyReturn}{Returns}
+\item Despacha para run\+Basic, run\+Spilling, run\+Splitting ou modo \char`\"{}free\char`\"{} (compara basic e DSATUR). @complexity O(V²) no pior caso (basic/spilling/free); O(V · Σₗ nₗ) no modo splitting. \begin{DoxyReturn}{Returns}
 0 se a alocação for bem-\/sucedida dentro dos limites, 1 em caso de falha ou limite excedido. 
 \end{DoxyReturn}
 
@@ -125,7 +125,7 @@ Alocação básica com k registos (simplificação estilo Chaitin).
 
 
 \begin{DoxyItemize}
-\item Remove apenas vértices com grau $<$ k; falha se nenhum puder ser removido. @complexity O(V · (V + E)) no pior caso. \begin{DoxyReturn}{Returns}
+\item Remove apenas vértices com grau $<$ k; falha se nenhum puder ser removido. @complexity O(V²) no pior caso. \begin{DoxyReturn}{Returns}
 0 se todos receberem registo em \mbox{[}0, k-\/1\mbox{]}, 1 se a alocação falhar. 
 \end{DoxyReturn}
 
@@ -141,7 +141,7 @@ Coloração por simplificação (menor grau primeiro) sem limite de registos.
 
 
 \begin{DoxyItemize}
-\item Remove vértices de menor grau empilhando-\/os e, na fase de coloração, atribui a menor cor disponível. @complexity O(V² + E) no pior caso pela seleção repetida do mínimo grau. 
+\item Remove vértices de menor grau empilhando-\/os e, na fase de coloração, atribui a menor cor disponível. @complexity O(V²) no pior caso pela seleção repetida do mínimo grau. 
 \begin{DoxyParams}{Parameters}
 {\em g} & Grafo de interferência a colorir. \\
 \hline
@@ -158,7 +158,7 @@ Número de cores (registos) utilizadas.
 
 
 
-Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V² + E) no pior caso pelo cálculo da saturação em cada iteração. 
+Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V²) no pior caso pelo cálculo da saturação em cada iteração. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -180,7 +180,7 @@ Alocação com spilling\+: quando bloqueado, marca o vértice de maior grau como
 
 
 \begin{DoxyItemize}
-\item Respeita \mbox{\hyperlink{classData_a7d387ec440ffd447fd660ec51618eaa3}{Data\+::algorithm\+Limit}} no número máximo de spills. @complexity O(V · (V + E)) no pior caso, com até V spills. \begin{DoxyReturn}{Returns}
+\item Respeita \mbox{\hyperlink{classData_a7d387ec440ffd447fd660ec51618eaa3}{Data\+::algorithm\+Limit}} no número máximo de spills. @complexity O(V²) no pior caso, com até V spills. \begin{DoxyReturn}{Returns}
 0 em sucesso, 1 se exceder o limite ou não for possível concluir. 
 \end{DoxyReturn}
 
@@ -196,7 +196,7 @@ Alocação com splitting\+: quando bloqueado, divide webs por linha de corte de 
 
 
 \begin{DoxyItemize}
-\item Tenta split em vértices ordenados por grau; força split no maior se necessário. @complexity O(S · (L · n̄ + Σ\+\_\+\{l∈L\} n\+\_\+l) + V · (V + E)), onde S é o número de splits e L/n\+\_\+l referem-\/se à web dividida em cada split. \begin{DoxyReturn}{Returns}
+\item Tenta split em vértices ordenados por grau; força split no maior se necessário. @complexity O(V · Σₗ nₗ) no pior caso, com até V chamadas a \mbox{\hyperlink{classRunner_a2f812c9bc4eec36e979c43ba66512284}{splitting()}} (cada uma O(Σₗ nₗ)). \begin{DoxyReturn}{Returns}
 0 em sucesso, 1 se exceder \mbox{\hyperlink{classData_a7d387ec440ffd447fd660ec51618eaa3}{Data\+::algorithm\+Limit}} ou o split falhar. 
 \end{DoxyReturn}
 
@@ -232,7 +232,7 @@ Divide o live range (web) quando a alocação fica bloqueada.
 
 
 \begin{DoxyItemize}
-\item Calcula pesos cumulativos de interferência por linha, escolhe uma linha de corte e substitui a web por duas sub-\/webs, atualizando incrementalmente dict\+Linha, list\+Edges e o grafo nas linhas afetadas. @complexity O(L · n̄ + Σ\+\_\+\{l∈L\} n\+\_\+l + deg(cur\+Web)), onde L é o número de linhas da web dividida, n\+\_\+l webs na linha l e n̄ o tamanho médio de dict\+Linha\mbox{[}l\mbox{]}; evita reconstrução global O(Σ n\+\_\+l² + V + E). 
+\item Calcula pesos cumulativos de interferência por linha, escolhe uma linha de corte e substitui a web por duas sub-\/webs, atualizando incrementalmente dict\+Linha, list\+Edges e o grafo nas linhas afetadas. @complexity O(Σₗ nₗ), com l sobre as linhas L da web dividida e nₗ = $\vert$dict\+Linha\mbox{[}l\mbox{]}$\vert$. 
 \begin{DoxyParams}{Parameters}
 {\em max\+Node} & Vértice da web a dividir. \\
 \hline

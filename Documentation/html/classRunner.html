@@ -109,7 +109,7 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:a0ca951484d50ad123df9c3106e5f74bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloração por simplificação (menor grau primeiro) sem limite de registos.  <a href="classRunner.html#a0ca951484d50ad123df9c3106e5f74bb">More...</a><br /></td></tr>
 <tr class="separator:a0ca951484d50ad123df9c3106e5f74bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad4e3430557ae4acd00adc55832dcd645"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#ad4e3430557ae4acd00adc55832dcd645">runDSaturFree</a> (Graph&lt; int &gt; *g)</td></tr>
-<tr class="memdesc:ad4e3430557ae4acd00adc55832dcd645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V² + E) no pior caso pelo cálculo da saturação em cada iteração.  <a href="classRunner.html#ad4e3430557ae4acd00adc55832dcd645">More...</a><br /></td></tr>
+<tr class="memdesc:ad4e3430557ae4acd00adc55832dcd645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V²) no pior caso pelo cálculo da saturação em cada iteração.  <a href="classRunner.html#ad4e3430557ae4acd00adc55832dcd645">More...</a><br /></td></tr>
 <tr class="separator:ad4e3430557ae4acd00adc55832dcd645"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1c621f36e514b281fc8d753d9d0e9ffd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a1c621f36e514b281fc8d753d9d0e9ffd">runBasic</a> ()</td></tr>
 <tr class="memdesc:a1c621f36e514b281fc8d753d9d0e9ffd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alocação básica com k registos (simplificação estilo Chaitin).  <a href="classRunner.html#a1c621f36e514b281fc8d753d9d0e9ffd">More...</a><br /></td></tr>
@@ -219,7 +219,7 @@ Private Member Functions</h2></td></tr>
 
 <p>Executa o algoritmo de alocação configurado em <a class="el" href="classData.html#a089418d023f01f1167b84923bf7366d8" title="Tipo de algoritmo: &quot;basic&quot;, &quot;free&quot;, &quot;spilling&quot; ou &quot;splitting&quot;.">Data::algorithmType</a>. </p>
 <ul>
-<li>Despacha para runBasic, runSpilling, runSplitting ou modo "free" (compara basic e DSATUR). @complexity Depende do modo: O(V+E) por passagem de simplificação; spilling/splitting podem repetir até O(V) vezes com reconstrução do grafo no splitting. <dl class="section return"><dt>Returns</dt><dd>0 se a alocação for bem-sucedida dentro dos limites, 1 em caso de falha ou limite excedido. </dd></dl>
+<li>Despacha para runBasic, runSpilling, runSplitting ou modo "free" (compara basic e DSATUR). @complexity O(V²) no pior caso (basic/spilling/free); O(V · Σₗ nₗ) no modo splitting. <dl class="section return"><dt>Returns</dt><dd>0 se a alocação for bem-sucedida dentro dos limites, 1 em caso de falha ou limite excedido. </dd></dl>
 </li>
 </ul>
 
@@ -250,7 +250,7 @@ Private Member Functions</h2></td></tr>
 
 <p>Alocação básica com k registos (simplificação estilo Chaitin). </p>
 <ul>
-<li>Remove apenas vértices com grau &lt; k; falha se nenhum puder ser removido. @complexity O(V · (V + E)) no pior caso. <dl class="section return"><dt>Returns</dt><dd>0 se todos receberem registo em [0, k-1], 1 se a alocação falhar. </dd></dl>
+<li>Remove apenas vértices com grau &lt; k; falha se nenhum puder ser removido. @complexity O(V²) no pior caso. <dl class="section return"><dt>Returns</dt><dd>0 se todos receberem registo em [0, k-1], 1 se a alocação falhar. </dd></dl>
 </li>
 </ul>
 
@@ -282,7 +282,7 @@ Private Member Functions</h2></td></tr>
 
 <p>Coloração por simplificação (menor grau primeiro) sem limite de registos. </p>
 <ul>
-<li>Remove vértices de menor grau empilhando-os e, na fase de coloração, atribui a menor cor disponível. @complexity O(V² + E) no pior caso pela seleção repetida do mínimo grau. <dl class="params"><dt>Parameters</dt><dd>
+<li>Remove vértices de menor grau empilhando-os e, na fase de coloração, atribui a menor cor disponível. @complexity O(V²) no pior caso pela seleção repetida do mínimo grau. <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">g</td><td>Grafo de interferência a colorir. </td></tr>
   </table>
@@ -318,7 +318,7 @@ Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V² + E) no pior caso pelo cálculo da saturação em cada iteração. </p>
+<p>Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V²) no pior caso pelo cálculo da saturação em cada iteração. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">g</td><td>Grafo de interferência a colorir. </td></tr>
@@ -354,7 +354,7 @@ Private Member Functions</h2></td></tr>
 
 <p>Alocação com spilling: quando bloqueado, marca o vértice de maior grau como spilled (-2). </p>
 <ul>
-<li>Respeita <a class="el" href="classData.html#a7d387ec440ffd447fd660ec51618eaa3" title="Limite de spills/splits (-1 significa sem limite).">Data::algorithmLimit</a> no número máximo de spills. @complexity O(V · (V + E)) no pior caso, com até V spills. <dl class="section return"><dt>Returns</dt><dd>0 em sucesso, 1 se exceder o limite ou não for possível concluir. </dd></dl>
+<li>Respeita <a class="el" href="classData.html#a7d387ec440ffd447fd660ec51618eaa3" title="Limite de spills/splits (-1 significa sem limite).">Data::algorithmLimit</a> no número máximo de spills. @complexity O(V²) no pior caso, com até V spills. <dl class="section return"><dt>Returns</dt><dd>0 em sucesso, 1 se exceder o limite ou não for possível concluir. </dd></dl>
 </li>
 </ul>
 
@@ -385,7 +385,7 @@ Private Member Functions</h2></td></tr>
 
 <p>Alocação com splitting: quando bloqueado, divide webs por linha de corte de interferência. </p>
 <ul>
-<li>Tenta split em vértices ordenados por grau; força split no maior se necessário. @complexity O(S · (L · n̄ + Σ_{l∈L} n_l) + V · (V + E)), onde S é o número de splits e L/n_l referem-se à web dividida em cada split. <dl class="section return"><dt>Returns</dt><dd>0 em sucesso, 1 se exceder <a class="el" href="classData.html#a7d387ec440ffd447fd660ec51618eaa3" title="Limite de spills/splits (-1 significa sem limite).">Data::algorithmLimit</a> ou o split falhar. </dd></dl>
+<li>Tenta split em vértices ordenados por grau; força split no maior se necessário. @complexity O(V · Σₗ nₗ) no pior caso, com até V chamadas a <a class="el" href="classRunner.html#a2f812c9bc4eec36e979c43ba66512284" title="Divide o live range (web) quando a alocação fica bloqueada.">splitting()</a> (cada uma O(Σₗ nₗ)). <dl class="section return"><dt>Returns</dt><dd>0 em sucesso, 1 se exceder <a class="el" href="classData.html#a7d387ec440ffd447fd660ec51618eaa3" title="Limite de spills/splits (-1 significa sem limite).">Data::algorithmLimit</a> ou o split falhar. </dd></dl>
 </li>
 </ul>
 
@@ -497,7 +497,7 @@ Private Member Functions</h2></td></tr>
 
 <p>Divide o live range (web) quando a alocação fica bloqueada. </p>
 <ul>
-<li>Calcula pesos cumulativos de interferência por linha, escolhe uma linha de corte e substitui a web por duas sub-webs, atualizando incrementalmente dictLinha, listEdges e o grafo nas linhas afetadas. @complexity O(L · n̄ + Σ_{l∈L} n_l + deg(curWeb)), onde L é o número de linhas da web dividida, n_l webs na linha l e n̄ o tamanho médio de dictLinha[l]; evita reconstrução global O(Σ n_l² + V + E). <dl class="params"><dt>Parameters</dt><dd>
+<li>Calcula pesos cumulativos de interferência por linha, escolhe uma linha de corte e substitui a web por duas sub-webs, atualizando incrementalmente dictLinha, listEdges e o grafo nas linhas afetadas. @complexity O(Σₗ nₗ), com l sobre as linhas L da web dividida e nₗ = |dictLinha[l]|. <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">maxNode</td><td>Vértice da web a dividir. </td></tr>
     <tr><td class="paramname">currentDegrees</td><td>Mapa grau atual de cada vértice no grafo. </td></tr>

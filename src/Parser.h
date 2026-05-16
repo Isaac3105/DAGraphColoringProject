@@ -22,7 +22,7 @@ class Parser {
      * @brief Lê o ficheiro de live ranges e preenche Data::listLiveRanges.
      * * Cada linha descreve uma variável, linhas vivas e marcadores de início (+) e fim (-).
      * Atribui ids por variável e associa um UFDS partilhado por nome de variável.
-     * @complexity O(t) — t é o número de linhas do ficheiro.
+     * @complexity O(N · L), onde N é o número de linhas do ficheiro e L o tamanho médio de cada registo.
      * @param filename Caminho do ficheiro de intervalos de vida.
      * @return 0 em sucesso, -1 se o ficheiro não puder ser aberto.
      */
@@ -31,7 +31,7 @@ class Parser {
     /**
      * @brief Lê o ficheiro de configuração de registos e algoritmo.
      * * Extrai Data::numRegisters, Data::algorithmType e opcionalmente Data::algorithmLimit.
-     * @complexity O(t) — t é o número de linhas do ficheiro.
+     * @complexity O(N), onde N é o número de linhas do ficheiro.
      * @param filename Caminho do ficheiro de registos/algoritmo.
      * @return 0 em sucesso, -1 se o ficheiro não puder ser aberto.
      */

@@ -17,7 +17,7 @@ using std::ifstream;
 
 /**
  * @brief Remove espaços em branco no início e no fim de uma string.
- * @complexity O(t) — t é o tamanho da string.
+ * @complexity O(n), onde n é o comprimento da string.
  * @param value String de entrada.
  * @return Cópia da string sem espaços à esquerda e à direita.
  */
