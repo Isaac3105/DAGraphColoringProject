@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 
+#include "Graph.h"
 #include "Menu.h"
 #include "Outputter.h"
 #include "Parser.h"
@@ -32,16 +33,41 @@ int main(int argc, char const *argv[])
         builder->graphBuilder();
 
         Runner *runner = new Runner();
-        int res = runner->run();
-        
-        if (res != 0) {
-            std::cerr << "Error: Register allocation failed or exceeded limits." << std::endl;
-            exit(EXIT_FAILURE);
-        }
 
+        vector<struct live_range> listLiveRanges = Data::listLiveRanges;
+        vector<struct web> listWebs = Data::listWebs;
+        map<struct web, set<struct web>> listEdges = Data::listEdges;
+        int numRegisters = Data::numRegisters;
+        string algorithmType = Data::algorithmType;
+        int algorithmLimit = Data::algorithmLimit;
+        int nextWebIndex = Data::nextWebIndex;
+        vector<string> listSplitWebs = Data::listSplitWebs;
+        Graph<int> g = copyGraphByValue(*Data::g);
+        map<int, vector<web>> dictLinha = Data::dictLinha;
+
+        int res = runner->run();
+
+        if(res != 0){
+            Data::listLiveRanges = listLiveRanges;
+            Data::listWebs = listWebs;
+            Data::listEdges = listEdges;
+            Data::numRegisters = numRegisters;
+            Data::algorithmType = algorithmType;
+            Data::algorithmLimit = algorithmLimit;
+            Data::nextWebIndex = nextWebIndex;
+            Data::listSplitWebs = listSplitWebs;
+            Data::g = &g;
+            Data::dictLinha = dictLinha;
+        }
+        
         Outputter *outputter = new Outputter();
         if (outputter->createFile(argv[4]) != 0) {
             std::cerr << "Error: Could not create output file: " << argv[4] << std::endl;
+            exit(EXIT_FAILURE);
+        }
+
+        if (res != 0) {
+            std::cerr << "Error: Register allocation failed or exceeded limits." << std::endl;
             exit(EXIT_FAILURE);
         }
         

@@ -15,7 +15,7 @@ int Outputter::createFile(std::string filename) {
     ss << "Webs: " << Data::listWebs.size() << std::endl;
 
     for (int i = 0; i < Data::listWebs.size(); i++){
-        ss << "web" << i << ": ";
+        ss << Data::listWebs[i].name << ": ";
         
         int first = 0;
         for (auto l : Data::listWebs[i].allLines){
@@ -54,7 +54,7 @@ int Outputter::createFile(std::string filename) {
     for (auto regWeb : registerToWebs){
         for (int i = 0; i < regWeb.second.size(); i++){
             if (regWeb.first < 0) continue;
-            ss << "r" << regWeb.first << ": " << "web" << regWeb.second[i] << std::endl;
+            ss << "r" << regWeb.first << ": " << Data::listWebs[regWeb.second[i]].name << std::endl;
         }
     }
     
@@ -64,9 +64,9 @@ int Outputter::createFile(std::string filename) {
         int spilledCount = 0;
         for (int i = 0; i < Data::listWebs.size(); i++){
             auto vertex = Data::g->findVertex(Data::listWebs[i].id);
-            if (vertex != nullptr && vertex->getNum() < 0){
+            if (vertex != nullptr && vertex->getNum() == -2){
                 if (spilledCount > 0) ss << ",";
-                ss << "web" << i;
+                ss << Data::listWebs[i].name;
                 spilledCount++;
             }
         }

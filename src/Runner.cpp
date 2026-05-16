@@ -118,7 +118,7 @@ static int runDSaturFree(Graph<int>* g) {
     std::vector<bool> available(totalVertices, true);
     for (auto e : bestNode->getAdj()) {
       int neighborColor = e->getDest()->getNum();
-      if (neighborColor != -1) {
+      if (neighborColor >= 0) {
         available[neighborColor] = false;
       }
     }
@@ -177,7 +177,7 @@ static int runBasic() {
     std::vector<bool> available(Data::numRegisters, true);
     for (auto e : node->getAdj()) {
       int neighborColor = e->getDest()->getNum();
-      if (neighborColor != -1 && neighborColor < Data::numRegisters) {
+      if (neighborColor >= 0 && neighborColor < Data::numRegisters) {
         available[neighborColor] = false;
       }
     }
@@ -193,6 +193,7 @@ static int runBasic() {
 }
 
 static int runSpilling() {
+  
   std::stack<Vertex<int> *> s;
   int numRemoved = 0;
   int totalVertices = Data::g->getNumVertex();
@@ -226,10 +227,14 @@ static int runSpilling() {
       }
     }
     if (!again) {
+
+      if (Data::algorithmLimit != -1 && currentSpills == Data::algorithmLimit) return 1;
+
       Vertex<int>* maxNode = getMaxNode(currentDegrees);
       if (maxNode == nullptr) return 1;
 
       maxNode->setProcessing(true);
+      maxNode->setNum(-2);
       numRemoved++;
 
       for (auto e : maxNode->getAdj()) {
@@ -240,9 +245,7 @@ static int runSpilling() {
       }
       again = true;
       currentSpills++;
-      if (Data::algorithmLimit != -1 && currentSpills > Data::algorithmLimit) {
-        return 1;
-      }
+      
     }
   }
 
@@ -253,7 +256,7 @@ static int runSpilling() {
     std::vector<bool> available(Data::numRegisters, true);
     for (auto e : node->getAdj()) {
       int neighborColor = e->getDest()->getNum();
-      if (neighborColor != -1 && neighborColor < Data::numRegisters) {
+      if (neighborColor >= 0 && neighborColor < Data::numRegisters) {
         available[neighborColor] = false;
       }
     }
@@ -303,6 +306,8 @@ static int runSplitting() {
       }
     }
     if (!again) {
+      if (Data::algorithmLimit != -1 && currentSplits == Data::algorithmLimit) return 1;
+
       Vertex<int>* maxNode = getMaxNode(currentDegrees);
       if(maxNode == nullptr) return 1;
 
@@ -317,7 +322,7 @@ static int runSplitting() {
       }
 
       if(webIdx != -1) {
-          Data::listSplitWebs.push_back("web" + std::to_string(webIdx));
+          Data::listSplitWebs.push_back(Data::listWebs[webIdx].name);
       }
 
       if(curWeb.allLines.size() < 2){return 1;}
@@ -344,8 +349,10 @@ static int runSplitting() {
       for(web w : Data::listWebs){
         if(w.id > maxId){maxId = w.id;}
       }
-      web wLeft = {maxId+1, curWeb.varName, {}, {}, {}};
-      web wRight = {maxId+2, curWeb.varName, {}, {}, {}};
+      web wLeft = {maxId+1, "", curWeb.varName, {}, {}, {}};
+      wLeft.name = "web" + std::to_string(Data::nextWebIndex++);
+      web wRight = {maxId+2, "", curWeb.varName, {}, {}, {}};
+      wRight.name = "web" + std::to_string(Data::nextWebIndex++);
 
       for(int l : curWeb.allLines){
         if(l <= splittingLine){
@@ -433,9 +440,6 @@ static int runSplitting() {
       vertexSet = Data::g->getVertexSet();
       again = true;
       currentSplits++;
-      if (Data::algorithmLimit != -1 && currentSplits > Data::algorithmLimit) {
-        return 1;
-      }
     }
   }
 
@@ -446,7 +450,7 @@ static int runSplitting() {
     std::vector<bool> available(Data::numRegisters, true);
     for (auto e : node->getAdj()) {
       int neighborColor = e->getDest()->getNum();
-      if (neighborColor != -1 && neighborColor < Data::numRegisters) {
+      if (neighborColor >= 0 && neighborColor < Data::numRegisters) {
         available[neighborColor] = false;
       }
     }
@@ -465,6 +469,7 @@ Runner::Runner() {}
 
 int Runner::run() {
   Data::listSplitWebs.clear();
+  Data::nextWebIndex = Data::listWebs.size();
   if (Data::algorithmType == "free") {
     Graph<int> copiedGraph = copyGraphByValue(*Data::g);
 

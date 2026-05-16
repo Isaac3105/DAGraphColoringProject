@@ -182,8 +182,30 @@ void Menu::buildGraphMenu() const{
 
 void Menu::runProgramMenu() const{
     std::cout << "Running..." << std::endl;
+    vector<struct live_range> listLiveRanges = Data::listLiveRanges;
+    vector<struct web> listWebs = Data::listWebs;
+    map<struct web, set<struct web>> listEdges = Data::listEdges;
+    int numRegisters = Data::numRegisters;
+    string algorithmType = Data::algorithmType;
+    int algorithmLimit = Data::algorithmLimit;
+    int nextWebIndex = Data::nextWebIndex;
+    vector<string> listSplitWebs = Data::listSplitWebs;
+    Graph<int> g = copyGraphByValue(*Data::g);
+    map<int, vector<web>> dictLinha = Data::dictLinha;    
     int retv = runner->run();
-    if (retv) std::cout << "Error" << std::endl;
+    if (retv){
+        std::cout << "Error" << std::endl;
+        Data::listLiveRanges = listLiveRanges;
+        Data::listWebs = listWebs;
+        Data::listEdges = listEdges;
+        Data::numRegisters = numRegisters;
+        Data::algorithmType = algorithmType;
+        Data::algorithmLimit = algorithmLimit;
+        Data::nextWebIndex = nextWebIndex;
+        Data::listSplitWebs = listSplitWebs;
+        Data::g = &g;
+        Data::dictLinha = dictLinha;
+    }
     else std::cout << "Run Successful!" << std::endl;
 }
 

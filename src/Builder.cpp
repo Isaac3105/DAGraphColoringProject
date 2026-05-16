@@ -52,7 +52,8 @@ int Builder::webBuilder(){
                 }
             }
             
-            web teia = {webIndex++, lr.varName, mergedAllLines, mergedStartLine, mergedEndLine};
+            web teia = {webIndex++, "", lr.varName, mergedAllLines, mergedStartLine, mergedEndLine};
+            teia.name = "web" + std::to_string(teia.id);
             Data::listWebs.push_back(teia);
         }
     }
