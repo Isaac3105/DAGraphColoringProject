@@ -42,12 +42,13 @@ int main(int argc, char const *argv[])
         int algorithmLimit = Data::algorithmLimit;
         int nextWebIndex = Data::nextWebIndex;
         vector<string> listSplitWebs = Data::listSplitWebs;
-        Graph<int> g = copyGraphByValue(*Data::g);
+        Graph<int>* graphBackup = new Graph<int>(copyGraphByValue(*Data::g));
         map<int, vector<web>> dictLinha = Data::dictLinha;
 
         int res = runner->run();
 
         if(res != 0){
+            delete Data::g;
             Data::listLiveRanges = listLiveRanges;
             Data::listWebs = listWebs;
             Data::listEdges = listEdges;
@@ -56,8 +57,10 @@ int main(int argc, char const *argv[])
             Data::algorithmLimit = algorithmLimit;
             Data::nextWebIndex = nextWebIndex;
             Data::listSplitWebs = listSplitWebs;
-            Data::g = &g;
+            Data::g = graphBackup;
             Data::dictLinha = dictLinha;
+        } else {
+            delete graphBackup;
         }
         
         Outputter *outputter = new Outputter();

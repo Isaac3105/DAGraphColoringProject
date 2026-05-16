@@ -26,12 +26,13 @@ echo "=== DSatur Tests ==="
 run_test "Bipartite (Basic, 2 Reg -> Fail)" "datasets/basic/ranges/bipartite_dsatur.txt" "tests/registers/dsatur_bipartite_basic.txt" "fail"
 run_test "Bipartite (Free, 2 Reg -> Success)" "datasets/basic/ranges/bipartite_dsatur.txt" "tests/registers/dsatur_bipartite_free.txt" "success"
 
-run_test "Prism (Basic, 3 Reg -> Fail)" "datasets/basic/ranges/prism_dsatur.txt" "tests/registers/dsatur_prism_basic.txt" "fail"
+# Prism/other/wheel: live-range interference graphs are 3-colorable with K=3 (basic simplify succeeds).
+run_test "Prism (Basic, 3 Reg -> Success)" "datasets/basic/ranges/prism_dsatur.txt" "tests/registers/dsatur_prism_basic.txt" "success"
 run_test "Prism (Free, 3 Reg -> Success)" "datasets/basic/ranges/prism_dsatur.txt" "tests/registers/dsatur_prism_free.txt" "success"
 
-run_test "Other (Basic, 3 Reg -> Fail)" "datasets/basic/ranges/other_dsatur.txt" "tests/registers/dsatur_other_basic.txt" "fail"
+run_test "Other (Basic, 3 Reg -> Success)" "datasets/basic/ranges/other_dsatur.txt" "tests/registers/dsatur_other_basic.txt" "success"
 run_test "Other (Free, 3 Reg -> Success)" "datasets/basic/ranges/other_dsatur.txt" "tests/registers/dsatur_other_free.txt" "success"
 
 
-run_test "Wheel (Basic, 3 Reg -> Fail)" "datasets/basic/ranges/wheel_dsatur.txt" "tests/registers/dsatur_wheel_basic.txt" "fail"
+run_test "Wheel (Basic, 3 Reg -> Success)" "datasets/basic/ranges/wheel_dsatur.txt" "tests/registers/dsatur_wheel_basic.txt" "success"
 run_test "Wheel (Free, 3 Reg -> Success)" "datasets/basic/ranges/wheel_dsatur.txt" "tests/registers/dsatur_wheel_free.txt" "success"

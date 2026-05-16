@@ -190,11 +190,12 @@ void Menu::runProgramMenu() const{
     int algorithmLimit = Data::algorithmLimit;
     int nextWebIndex = Data::nextWebIndex;
     vector<string> listSplitWebs = Data::listSplitWebs;
-    Graph<int> g = copyGraphByValue(*Data::g);
-    map<int, vector<web>> dictLinha = Data::dictLinha;    
+    Graph<int>* graphBackup = new Graph<int>(copyGraphByValue(*Data::g));
+    map<int, vector<web>> dictLinha = Data::dictLinha;
     int retv = runner->run();
     if (retv){
         std::cout << "Error" << std::endl;
+        delete Data::g;
         Data::listLiveRanges = listLiveRanges;
         Data::listWebs = listWebs;
         Data::listEdges = listEdges;
@@ -203,10 +204,12 @@ void Menu::runProgramMenu() const{
         Data::algorithmLimit = algorithmLimit;
         Data::nextWebIndex = nextWebIndex;
         Data::listSplitWebs = listSplitWebs;
-        Data::g = &g;
+        Data::g = graphBackup;
         Data::dictLinha = dictLinha;
+    } else {
+        delete graphBackup;
+        std::cout << "Run Successful!" << std::endl;
     }
-    else std::cout << "Run Successful!" << std::endl;
 }
 
 void Menu::showResultsMenu() const{

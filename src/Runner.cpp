@@ -92,8 +92,10 @@ int splitting(Vertex<int>* maxNode, std::map<Vertex<int> *, int>& currentDegrees
   for(web w : Data::listWebs){
     if(w.id > maxId){maxId = w.id;}
   }
-  web wLeft = {maxId+1, curWeb.varName, {}, {}, {}};
-  web wRight = {maxId+2, curWeb.varName, {}, {}, {}};
+  web wLeft = {maxId + 1, "", curWeb.varName, {}, {}, {}};
+  web wRight = {maxId + 2, "", curWeb.varName, {}, {}, {}};
+  wLeft.name = "web" + std::to_string(wLeft.id);
+  wRight.name = "web" + std::to_string(wRight.id);
 
   for(int l : curWeb.allLines){
     if(l <= splittingLine){
@@ -115,6 +117,8 @@ int splitting(Vertex<int>* maxNode, std::map<Vertex<int> *, int>& currentDegrees
       }
     }
   }
+
+  Data::listSplitWebs.push_back(curWeb.name);
 
   //remove curWeb from listWebs
   for(int i = 0; i < Data::listWebs.size(); i++){
@@ -489,18 +493,22 @@ static int runSplitting() {
         }
       }
       if (!doneSomething) {
-        Vertex<int> *maxV;
+        Vertex<int> *maxV = nullptr;
         for (Vertex<int> *v : vertexSetTemp) {
           if (v->isProcessing() || v == nullptr) {
             continue;
           }
           maxV = v;
         }
-        int retVal = splitting(maxV, currentDegrees, totalVertices, vertexSet,
-                               again, true);
-        if (retVal == 2) {
+        if (maxV == nullptr) {
           return 1;
         }
+        int retVal = splitting(maxV, currentDegrees, totalVertices, vertexSet,
+                               again, true);
+        if (retVal != 0) {
+          return 1;
+        }
+        currentSplits++;
       }
     }
   }
