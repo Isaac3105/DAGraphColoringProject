@@ -1,0 +1,5 @@
+# clique de tamanho 4: impossível com 2 registos; splitting não termina
+a: 1+,2,3,4-
+b: 1,2+,3,4-
+c: 1,2,3+,4-
+d: 1,2,3,4+-

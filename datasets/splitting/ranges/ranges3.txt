@@ -1,0 +1,4 @@
+# triângulo (clique de tamanho 3): impossível com 2 registos
+a: 1+,2,3-
+b: 1,2+,3-
+c: 1,2,3+-

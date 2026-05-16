@@ -21,6 +21,12 @@
 #include "../lib/Graph.h"
 #include "../lib/Data.h"
 
+/**
+ * @brief Splits the live range (web) of maxNode into two sub-ranges along a weighted line boundary.
+ * @return 0 on success, 1 if the interference pattern cannot be split.
+ */
+int splitting(Vertex<int>* maxNode, std::map<Vertex<int> *, int>& currentDegrees,
+              int& totalVertices, std::vector<Vertex<int>*>& vertexSet, bool& again, bool force);
 
 /************************* Runner  **************************/
 

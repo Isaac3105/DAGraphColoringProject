@@ -1,0 +1,8 @@
+# Expected: basic returns error (ret=1); splitting does not complete
+# Initial webs (before any split)
+Webs: 4
+web0: 1+,2,3,4-
+web1: 1,2+,3,4-
+web2: 1,2,3+,4-
+web3: 1,2,3,4+-
+error: cannot allocate
