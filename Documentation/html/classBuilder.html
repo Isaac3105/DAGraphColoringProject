@@ -140,7 +140,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Constrói o mapa de interferência entre webs (<a class="el" href="classData.html#a9e59eb8949678535e3d18a0be85f11b2" title="Mapa de adjacência: cada web para o conjunto de webs com as quais interfere.">Data::listEdges</a> e <a class="el" href="classData.html#a3ff90436d8c10902dcb163ff343353ca" title="Mapa linha -&gt; lista de webs vivas nessa linha (índice para construção de arestas).">Data::dictLinha</a>). </p>
 <ul>
-<li>Duas webs na mesma linha interferem exceto quando uma termina e a outra começa nessa linha. @complexity O(Σₗ nₗ²), com nₗ webs vivas na linha l. <dl class="section return"><dt>Returns</dt><dd>0 em caso de sucesso. </dd></dl>
+<li>Duas webs na mesma linha interferem exceto quando uma termina e a outra começa nessa linha. @complexity O(Σₗ nₗ² * log(W)), com nₗ webs vivas na linha l e Wₗ o número de webs total. <dl class="section return"><dt>Returns</dt><dd>0 em caso de sucesso. </dd></dl>
 </li>
 </ul>
 
@@ -163,7 +163,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Instancia o grafo de interferência a partir de <a class="el" href="classData.html#a34b00d5ff6ea369aafd6d78f9c10f427" title="Lista de webs (teias) construídas a partir dos live ranges fundidos.">Data::listWebs</a> e <a class="el" href="classData.html#a9e59eb8949678535e3d18a0be85f11b2" title="Mapa de adjacência: cada web para o conjunto de webs com as quais interfere.">Data::listEdges</a>. </p>
 <ul>
-<li>Cria um vértice por web e adiciona arestas entre pares que interferem. @complexity O(E), onde E é o número de arestas de interferência. <dl class="section return"><dt>Returns</dt><dd>0 em caso de sucesso. </dd></dl>
+<li>Cria um vértice por web e adiciona arestas entre pares que interferem. @complexity O(E + V), onde E é o número de arestas de interferência e V é o número de webs. <dl class="section return"><dt>Returns</dt><dd>0 em caso de sucesso. </dd></dl>
 </li>
 </ul>
 

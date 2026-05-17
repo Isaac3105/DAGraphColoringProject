@@ -56,7 +56,7 @@ Constrói o mapa de interferência entre webs (\mbox{\hyperlink{classData_a9e59e
 
 
 \begin{DoxyItemize}
-\item Duas webs na mesma linha interferem exceto quando uma termina e a outra começa nessa linha. @complexity O(Σₗ nₗ²), com nₗ webs vivas na linha l. \begin{DoxyReturn}{Returns}
+\item Duas webs na mesma linha interferem exceto quando uma termina e a outra começa nessa linha. @complexity O(Σₗ nₗ² $\ast$ log(\+W)), com nₗ webs vivas na linha l e Wₗ o número de webs total. \begin{DoxyReturn}{Returns}
 0 em caso de sucesso. 
 \end{DoxyReturn}
 
@@ -72,7 +72,7 @@ Instancia o grafo de interferência a partir de \mbox{\hyperlink{classData_a34b0
 
 
 \begin{DoxyItemize}
-\item Cria um vértice por web e adiciona arestas entre pares que interferem. @complexity O(\+E), onde E é o número de arestas de interferência. \begin{DoxyReturn}{Returns}
+\item Cria um vértice por web e adiciona arestas entre pares que interferem. @complexity O(E + V), onde E é o número de arestas de interferência e V é o número de webs. \begin{DoxyReturn}{Returns}
 0 em caso de sucesso. 
 \end{DoxyReturn}
 
