@@ -39,7 +39,7 @@ public:
     /**
      * @brief Instancia o grafo de interferência a partir de Data::listWebs e Data::listEdges.
      * * Cria um vértice por web e adiciona arestas entre pares que interferem.
-     * @complexity O(E), onde E é o número de arestas de interferência.
+     * @complexity O(E + V), onde E é o número de arestas de interferência e V é o número de webs.
      * @return 0 em caso de sucesso.
      */
     int graphBuilder();
@@ -55,7 +55,7 @@ public:
     /**
      * @brief Constrói o mapa de interferência entre webs (Data::listEdges e Data::dictLinha).
      * * Duas webs na mesma linha interferem exceto quando uma termina e a outra começa nessa linha.
-     * @complexity O(Σₗ nₗ²), com nₗ webs vivas na linha l.
+     * @complexity O(Σₗ nₗ² * log(W)), com nₗ webs vivas na linha l e Wₗ o número de webs total.
      * @return 0 em caso de sucesso.
      */
     int edgeBuilder();
