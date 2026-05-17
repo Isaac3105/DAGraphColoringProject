@@ -15,26 +15,19 @@ Classe que orquestra a coloração do grafo de interferência e a alocação de 
 \mbox{\hyperlink{classRunner_a7acb8258c21da9daa62f9a177a2e5acd}{Runner}} ()
 \begin{DoxyCompactList}\small\item\em Construtor padrão da classe \mbox{\hyperlink{classRunner}{Runner}}. @complexity O(1). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{classRunner_a8b3dd8871c4a2a5c38b6053db6213c20}{run}} ()
-\begin{DoxyCompactList}\small\item\em Executa o algoritmo de alocação configurado em \mbox{\hyperlink{classData_a089418d023f01f1167b84923bf7366d8}{Data\+::algorithm\+Type}}. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{classRunner_ae7fadc27ec310905353748001fc7ec64}{mapper}} ()
-\begin{DoxyCompactList}\small\item\em Função reservada para mapeamento auxiliar (não implementada neste projeto). @complexity O(1). \end{DoxyCompactList}\end{DoxyCompactItemize}
-\doxysubsection*{Static Public Attributes}
-\begin{DoxyCompactItemize}
-\item 
-static bool \mbox{\hyperlink{classRunner_ada1b27cd7185b71c58a7694f49dc3054}{build\+Success}} = false
-\begin{DoxyCompactList}\small\item\em Indica se a construção do grafo e a alocação terminaram com sucesso. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Executa o algoritmo de alocação configurado em \mbox{\hyperlink{classData_a089418d023f01f1167b84923bf7366d8}{Data\+::algorithm\+Type}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Private Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-Vertex$<$ int $>$ $\ast$ \mbox{\hyperlink{classRunner_ad647654674f2a21523f194ba2a16a137}{get\+Max\+Node}} (std\+::map$<$ Vertex$<$ int $>$ $\ast$, int $>$ \&current\+Degrees)
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$ \mbox{\hyperlink{classRunner_ad647654674f2a21523f194ba2a16a137}{get\+Max\+Node}} (std\+::map$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$, int $>$ \&current\+Degrees)
 \begin{DoxyCompactList}\small\item\em Seleciona o vértice não processado com maior grau efetivo. @complexity O(\+V). \end{DoxyCompactList}\item 
-std\+::vector$<$ Vertex$<$ int $>$ $\ast$ $>$ \mbox{\hyperlink{classRunner_a48bc033c06dfa61821866bde7e6ad011}{sort\+Nodes}} (std\+::vector$<$ Vertex$<$ int $>$ $\ast$ $>$ vertex\+Set, std\+::map$<$ Vertex$<$ int $>$ $\ast$, int $>$ \&current\+Degrees)
+std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$ $>$ \mbox{\hyperlink{classRunner_a48bc033c06dfa61821866bde7e6ad011}{sort\+Nodes}} (std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$ $>$ vertex\+Set, std\+::map$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$, int $>$ \&current\+Degrees)
 \begin{DoxyCompactList}\small\item\em Ordena vértices por grau decrescente (para escolha de candidatos a split). @complexity O(\+V log V). \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{classRunner_a2f812c9bc4eec36e979c43ba66512284}{splitting}} (Vertex$<$ int $>$ $\ast$max\+Node, std\+::map$<$ Vertex$<$ int $>$ $\ast$, int $>$ \&current\+Degrees, int \&total\+Vertices, std\+::vector$<$ Vertex$<$ int $>$ $\ast$ $>$ \&vertex\+Set, bool \&again, bool force)
+int \mbox{\hyperlink{classRunner_a2f812c9bc4eec36e979c43ba66512284}{splitting}} (\mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$max\+Node, std\+::map$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$, int $>$ \&current\+Degrees, int \&total\+Vertices, std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$ $>$ \&vertex\+Set, bool \&again, bool force)
 \begin{DoxyCompactList}\small\item\em Divide o live range (web) quando a alocação fica bloqueada. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{classRunner_a0ca951484d50ad123df9c3106e5f74bb}{run\+Basic\+Free}} (Graph$<$ int $>$ $\ast$g)
+int \mbox{\hyperlink{classRunner_a0ca951484d50ad123df9c3106e5f74bb}{run\+Basic\+Free}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ int $>$ $\ast$g)
 \begin{DoxyCompactList}\small\item\em Coloração por simplificação (menor grau primeiro) sem limite de registos. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{classRunner_ad4e3430557ae4acd00adc55832dcd645}{run\+DSatur\+Free}} (Graph$<$ int $>$ $\ast$g)
+int \mbox{\hyperlink{classRunner_ad4e3430557ae4acd00adc55832dcd645}{run\+DSatur\+Free}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ int $>$ $\ast$g)
 \begin{DoxyCompactList}\small\item\em Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V²) no pior caso pelo cálculo da saturação em cada iteração. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{classRunner_a1c621f36e514b281fc8d753d9d0e9ffd}{run\+Basic}} ()
 \begin{DoxyCompactList}\small\item\em Alocação básica com k registos (simplificação estilo Chaitin). \end{DoxyCompactList}\item 
@@ -70,7 +63,7 @@ Construtor padrão da classe \mbox{\hyperlink{classRunner}{Runner}}. @complexity
 \index{Runner@{Runner}!getMaxNode@{getMaxNode}}
 \index{getMaxNode@{getMaxNode}!Runner@{Runner}}
 \doxysubsubsection{\texorpdfstring{getMaxNode()}{getMaxNode()}}
-{\footnotesize\ttfamily Vertex$<$ int $>$ $\ast$ Runner\+::get\+Max\+Node (\begin{DoxyParamCaption}\item[{std\+::map$<$ Vertex$<$ int $>$ $\ast$, int $>$ \&}]{current\+Degrees }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$ Runner\+::get\+Max\+Node (\begin{DoxyParamCaption}\item[{std\+::map$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$, int $>$ \&}]{current\+Degrees }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
@@ -83,19 +76,6 @@ Seleciona o vértice não processado com maior grau efetivo. @complexity O(\+V).
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
 Ponteiro para o vértice de maior grau, ou nullptr se todos estiverem processados. 
-\end{DoxyReturn}
-\mbox{\Hypertarget{classRunner_ae7fadc27ec310905353748001fc7ec64}\label{classRunner_ae7fadc27ec310905353748001fc7ec64}} 
-\index{Runner@{Runner}!mapper@{mapper}}
-\index{mapper@{mapper}!Runner@{Runner}}
-\doxysubsubsection{\texorpdfstring{mapper()}{mapper()}}
-{\footnotesize\ttfamily int Runner\+::mapper (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
-
-
-
-Função reservada para mapeamento auxiliar (não implementada neste projeto). @complexity O(1). 
-
-\begin{DoxyReturn}{Returns}
-1 (não implementado). 
 \end{DoxyReturn}
 \mbox{\Hypertarget{classRunner_a8b3dd8871c4a2a5c38b6053db6213c20}\label{classRunner_a8b3dd8871c4a2a5c38b6053db6213c20}} 
 \index{Runner@{Runner}!run@{run}}
@@ -133,7 +113,7 @@ Alocação básica com k registos (simplificação estilo Chaitin).
 \index{Runner@{Runner}!runBasicFree@{runBasicFree}}
 \index{runBasicFree@{runBasicFree}!Runner@{Runner}}
 \doxysubsubsection{\texorpdfstring{runBasicFree()}{runBasicFree()}}
-{\footnotesize\ttfamily int Runner\+::run\+Basic\+Free (\begin{DoxyParamCaption}\item[{Graph$<$ int $>$ $\ast$}]{g }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily int Runner\+::run\+Basic\+Free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ int $>$ $\ast$}]{g }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
@@ -154,7 +134,7 @@ Número de cores (registos) utilizadas.
 \index{Runner@{Runner}!runDSaturFree@{runDSaturFree}}
 \index{runDSaturFree@{runDSaturFree}!Runner@{Runner}}
 \doxysubsubsection{\texorpdfstring{runDSaturFree()}{runDSaturFree()}}
-{\footnotesize\ttfamily int Runner\+::run\+DSatur\+Free (\begin{DoxyParamCaption}\item[{Graph$<$ int $>$ $\ast$}]{g }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily int Runner\+::run\+DSatur\+Free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ int $>$ $\ast$}]{g }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
@@ -204,7 +184,7 @@ Alocação com splitting\+: quando bloqueado, divide webs por linha de corte de 
 \index{Runner@{Runner}!sortNodes@{sortNodes}}
 \index{sortNodes@{sortNodes}!Runner@{Runner}}
 \doxysubsubsection{\texorpdfstring{sortNodes()}{sortNodes()}}
-{\footnotesize\ttfamily std\+::vector$<$ Vertex$<$ int $>$ $\ast$ $>$ Runner\+::sort\+Nodes (\begin{DoxyParamCaption}\item[{std\+::vector$<$ Vertex$<$ int $>$ $\ast$ $>$}]{vertex\+Set,  }\item[{std\+::map$<$ Vertex$<$ int $>$ $\ast$, int $>$ \&}]{current\+Degrees }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$ $>$ Runner\+::sort\+Nodes (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$ $>$}]{vertex\+Set,  }\item[{std\+::map$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$, int $>$ \&}]{current\+Degrees }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
@@ -224,7 +204,7 @@ Cópia do vetor ordenado por grau decrescente.
 \index{Runner@{Runner}!splitting@{splitting}}
 \index{splitting@{splitting}!Runner@{Runner}}
 \doxysubsubsection{\texorpdfstring{splitting()}{splitting()}}
-{\footnotesize\ttfamily int Runner\+::splitting (\begin{DoxyParamCaption}\item[{Vertex$<$ int $>$ $\ast$}]{max\+Node,  }\item[{std\+::map$<$ Vertex$<$ int $>$ $\ast$, int $>$ \&}]{current\+Degrees,  }\item[{int \&}]{total\+Vertices,  }\item[{std\+::vector$<$ Vertex$<$ int $>$ $\ast$ $>$ \&}]{vertex\+Set,  }\item[{bool \&}]{again,  }\item[{bool}]{force }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily int Runner\+::splitting (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$}]{max\+Node,  }\item[{std\+::map$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$, int $>$ \&}]{current\+Degrees,  }\item[{int \&}]{total\+Vertices,  }\item[{std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ int $>$ $\ast$ $>$ \&}]{vertex\+Set,  }\item[{bool \&}]{again,  }\item[{bool}]{force }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
@@ -252,19 +232,6 @@ Divide o live range (web) quando a alocação fica bloqueada.
 \end{DoxyReturn}
 
 \end{DoxyItemize}
-
-\doxysubsection{Member Data Documentation}
-\mbox{\Hypertarget{classRunner_ada1b27cd7185b71c58a7694f49dc3054}\label{classRunner_ada1b27cd7185b71c58a7694f49dc3054}} 
-\index{Runner@{Runner}!buildSuccess@{buildSuccess}}
-\index{buildSuccess@{buildSuccess}!Runner@{Runner}}
-\doxysubsubsection{\texorpdfstring{buildSuccess}{buildSuccess}}
-{\footnotesize\ttfamily bool Runner\+::build\+Success = false\hspace{0.3cm}{\ttfamily [static]}}
-
-
-
-Indica se a construção do grafo e a alocação terminaram com sucesso. 
-
-
 
 The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
 \item 

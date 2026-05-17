@@ -32,11 +32,6 @@ class Runner {
 public:
 
     /**
-     * @brief Indica se a construção do grafo e a alocação terminaram com sucesso.
-     */
-    static bool buildSuccess;
-
-    /**
      * @brief Construtor padrão da classe Runner.
      * @complexity O(1).
      */
@@ -49,13 +44,6 @@ public:
      * @return 0 se a alocação for bem-sucedida dentro dos limites, 1 em caso de falha ou limite excedido.
      */
     int run();
-
-    /**
-     * @brief Função reservada para mapeamento auxiliar (não implementada neste projeto).
-     * @complexity O(1).
-     * @return 1 (não implementado).
-     */
-    int mapper();
 
 private:
 

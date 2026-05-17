@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['h_170',['H',['../classMutablePriorityQueue.html#a28cece6545bdc0df529e7878ad2c3ad4',1,'MutablePriorityQueue']]]
+  ['g_299',['g',['../classData.html#a137f1fa70c82a1e01022d9b8f2fbc15e',1,'Data']]]
 ];

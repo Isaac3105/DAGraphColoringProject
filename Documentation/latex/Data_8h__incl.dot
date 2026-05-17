@@ -19,5 +19,18 @@ digraph "lib/Data.h"
   Node7 -> Node4 [color="midnightblue",fontsize="10",style="solid"];
   Node7 -> Node6 [color="midnightblue",fontsize="10",style="solid"];
   Node1 -> Node8 [color="midnightblue",fontsize="10",style="solid"];
-  Node8 [label="Graph.h",height=0.2,width=0.4,color="grey75", fillcolor="white", style="filled",tooltip=" "];
+  Node8 [label="Graph.h",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$Graph_8h.html",tooltip="Estruturas de dados e algoritmos genéricos para grafos orientados."];
+  Node8 -> Node2 [color="midnightblue",fontsize="10",style="solid"];
+  Node8 -> Node4 [color="midnightblue",fontsize="10",style="solid"];
+  Node8 -> Node9 [color="midnightblue",fontsize="10",style="solid"];
+  Node9 [label="queue",height=0.2,width=0.4,color="grey75", fillcolor="white", style="filled",tooltip=" "];
+  Node8 -> Node10 [color="midnightblue",fontsize="10",style="solid"];
+  Node10 [label="limits",height=0.2,width=0.4,color="grey75", fillcolor="white", style="filled",tooltip=" "];
+  Node8 -> Node11 [color="midnightblue",fontsize="10",style="solid"];
+  Node11 [label="algorithm",height=0.2,width=0.4,color="grey75", fillcolor="white", style="filled",tooltip=" "];
+  Node8 -> Node12 [color="midnightblue",fontsize="10",style="solid"];
+  Node12 [label="unordered_map",height=0.2,width=0.4,color="grey75", fillcolor="white", style="filled",tooltip=" "];
+  Node8 -> Node13 [color="midnightblue",fontsize="10",style="solid"];
+  Node13 [label="MutablePriorityQueue.h",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$MutablePriorityQueue_8h.html",tooltip="Fila de prioridade mutável implementada como min-heap binário."];
+  Node13 -> Node4 [color="midnightblue",fontsize="10",style="solid"];
 }

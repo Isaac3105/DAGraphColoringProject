@@ -1,8 +1,8 @@
 /**
  * @file MutablePriorityQueue.h
  * @brief Fila de prioridade mutável implementada como min-heap binário.
- * * Permite inserção, extração do mínimo e decrease-key em O(log n); requer que T tenha
- * campo queueIndex e operador< definido. Incluída como utilitário genérico do curso de DA.
+ * * Permite inserção, extração do mínimo e decrease-key em tempo logarítmico.
+ * Utilitário genérico do curso de Algoritmos e Estruturas de Dados (ex.: Dijkstra).
  * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
  * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
  * Grupo: DA2026_PRJ2_T13_G05
@@ -15,24 +15,48 @@
 
 /**
  * @brief Fila de prioridade com atualização de chaves (decrease-key).
- * @tparam T Tipo dos elementos; deve expor int queueIndex e operator<.
+ * * Os índices do heap começam em 1 (posição 0 reservada) para simplificar os macros
+ * parent/leftChild. O elemento de menor prioridade está sempre na raiz H[1].
+ * @tparam T Tipo armazenado na fila; deve expor int queueIndex e operator&lt; (min-heap).
  */
 template <class T>
 class MutablePriorityQueue {
+    /** @brief Heap binário de ponteiros; H[0] é sentinela nula. */
     std::vector<T *> H;
+
+    /**
+     * @brief Restaura a propriedade de heap subindo um elemento.
+     * @complexity O(log n).
+     * @param i Índice do nó a subir.
+     */
     void heapifyUp(unsigned i);
+
+    /**
+     * @brief Restaura a propriedade de heap descendo um elemento.
+     * @complexity O(log n).
+     * @param i Índice do nó a descer.
+     */
     void heapifyDown(unsigned i);
+
+    /**
+     * @brief Coloca x na posição i e atualiza queueIndex.
+     * @complexity O(1).
+     * @param i Posição no heap.
+     * @param x Elemento a guardar.
+     */
     inline void set(unsigned i, T * x);
+
 public:
     /**
-     * @brief Constrói uma fila vazia (índice 0 reservado para facilitar cálculos pai/filho).
+     * @brief Constrói uma fila vazia.
+     * * Insere nullptr em H[0] para que os índices úteis comecem em 1.
      * @complexity O(1).
      */
     MutablePriorityQueue();
 
     /**
-     * @brief Insere um elemento na fila e reordena o heap.
-     * @complexity O(log n), onde n é o tamanho atual da fila.
+     * @brief Insere um elemento e reordena o heap.
+     * @complexity O(log n), com n = |H| − 1.
      * @param x Ponteiro para o elemento a inserir.
      */
     void insert(T * x);
@@ -40,12 +64,13 @@ public:
     /**
      * @brief Remove e devolve o elemento de menor prioridade.
      * @complexity O(log n).
-     * @return Ponteiro para o mínimo; queueIndex do elemento fica a 0.
+     * @return Ponteiro para o mínimo; queueIndex do elemento passa a 0.
      */
     T * extractMin();
 
     /**
      * @brief Diminui a chave de um elemento já presente na fila.
+     * * Assume que x->queueIndex aponta para a posição atual no heap.
      * @complexity O(log n).
      * @param x Ponteiro para o elemento cuja prioridade diminuiu.
      */
@@ -54,20 +79,19 @@ public:
     /**
      * @brief Indica se a fila está vazia.
      * @complexity O(1).
-     * @return true se não existirem elementos (além do sentinela), false caso contrário.
+     * @return true se só existir o sentinela em H[0], false caso contrário.
      */
     bool empty();
 };
 
-// Index calculations
+/** @brief Índice do pai do nó i no heap (indexação a partir de 1). */
 #define parent(i) ((i) / 2)
+/** @brief Índice do filho esquerdo do nó i no heap. */
 #define leftChild(i) ((i) * 2)
 
 template <class T>
 MutablePriorityQueue<T>::MutablePriorityQueue() {
     H.push_back(nullptr);
-    // indices will be used starting in 1
-    // to facilitate parent/child calculations
 }
 
 template <class T>
@@ -114,7 +138,7 @@ void MutablePriorityQueue<T>::heapifyDown(unsigned i) {
         if (k >= H.size())
             break;
         if (k+1 < H.size() && *H[k+1] < *H[k])
-            ++k; // right child of i
+            ++k;
         if ( ! (*H[k] < *x) )
             break;
         set(i, H[k]);

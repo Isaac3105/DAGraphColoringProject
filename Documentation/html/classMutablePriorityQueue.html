@@ -79,16 +79,16 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aba8ebedcbe659f2680bac229cfaca526"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#aba8ebedcbe659f2680bac229cfaca526">MutablePriorityQueue</a> ()</td></tr>
-<tr class="memdesc:aba8ebedcbe659f2680bac229cfaca526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrói uma fila vazia (índice 0 reservado para facilitar cálculos pai/filho). @complexity O(1).  <a href="classMutablePriorityQueue.html#aba8ebedcbe659f2680bac229cfaca526">More...</a><br /></td></tr>
+<tr class="memdesc:aba8ebedcbe659f2680bac229cfaca526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrói uma fila vazia.  <a href="classMutablePriorityQueue.html#aba8ebedcbe659f2680bac229cfaca526">More...</a><br /></td></tr>
 <tr class="separator:aba8ebedcbe659f2680bac229cfaca526"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a058fc182052af82e10cc3719e448b62d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#a058fc182052af82e10cc3719e448b62d">insert</a> (T *x)</td></tr>
-<tr class="memdesc:a058fc182052af82e10cc3719e448b62d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insere um elemento na fila e reordena o heap. @complexity O(log n), onde n é o tamanho atual da fila.  <a href="classMutablePriorityQueue.html#a058fc182052af82e10cc3719e448b62d">More...</a><br /></td></tr>
+<tr class="memdesc:a058fc182052af82e10cc3719e448b62d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insere um elemento e reordena o heap. @complexity O(log n), com n = |H| − 1.  <a href="classMutablePriorityQueue.html#a058fc182052af82e10cc3719e448b62d">More...</a><br /></td></tr>
 <tr class="separator:a058fc182052af82e10cc3719e448b62d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3880874d7364279ac0d6d31302b28853"><td class="memItemLeft" align="right" valign="top">T *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#a3880874d7364279ac0d6d31302b28853">extractMin</a> ()</td></tr>
 <tr class="memdesc:a3880874d7364279ac0d6d31302b28853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove e devolve o elemento de menor prioridade. @complexity O(log n).  <a href="classMutablePriorityQueue.html#a3880874d7364279ac0d6d31302b28853">More...</a><br /></td></tr>
 <tr class="separator:a3880874d7364279ac0d6d31302b28853"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0878839cc1d2dba2b8ab2e589ecc6405"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#a0878839cc1d2dba2b8ab2e589ecc6405">decreaseKey</a> (T *x)</td></tr>
-<tr class="memdesc:a0878839cc1d2dba2b8ab2e589ecc6405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Diminui a chave de um elemento já presente na fila. @complexity O(log n).  <a href="classMutablePriorityQueue.html#a0878839cc1d2dba2b8ab2e589ecc6405">More...</a><br /></td></tr>
+<tr class="memdesc:a0878839cc1d2dba2b8ab2e589ecc6405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Diminui a chave de um elemento já presente na fila.  <a href="classMutablePriorityQueue.html#a0878839cc1d2dba2b8ab2e589ecc6405">More...</a><br /></td></tr>
 <tr class="separator:a0878839cc1d2dba2b8ab2e589ecc6405"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2edbb1f4a6fa3ff735700dfcebebe8d4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#a2edbb1f4a6fa3ff735700dfcebebe8d4">empty</a> ()</td></tr>
 <tr class="memdesc:a2edbb1f4a6fa3ff735700dfcebebe8d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a fila está vazia. @complexity O(1).  <a href="classMutablePriorityQueue.html#a2edbb1f4a6fa3ff735700dfcebebe8d4">More...</a><br /></td></tr>
@@ -97,15 +97,19 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:ae2518c7a1be2bd1e7c633d82dede5450"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#ae2518c7a1be2bd1e7c633d82dede5450">heapifyUp</a> (unsigned i)</td></tr>
+<tr class="memdesc:ae2518c7a1be2bd1e7c633d82dede5450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restaura a propriedade de heap subindo um elemento. @complexity O(log n).  <a href="classMutablePriorityQueue.html#ae2518c7a1be2bd1e7c633d82dede5450">More...</a><br /></td></tr>
 <tr class="separator:ae2518c7a1be2bd1e7c633d82dede5450"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a699bfb6d976cabb01edead4c24284a08"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#a699bfb6d976cabb01edead4c24284a08">heapifyDown</a> (unsigned i)</td></tr>
+<tr class="memdesc:a699bfb6d976cabb01edead4c24284a08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restaura a propriedade de heap descendo um elemento. @complexity O(log n).  <a href="classMutablePriorityQueue.html#a699bfb6d976cabb01edead4c24284a08">More...</a><br /></td></tr>
 <tr class="separator:a699bfb6d976cabb01edead4c24284a08"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afbe461c0a2ea2f16006ed7e1bf9c105d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#afbe461c0a2ea2f16006ed7e1bf9c105d">set</a> (unsigned i, T *x)</td></tr>
+<tr class="memdesc:afbe461c0a2ea2f16006ed7e1bf9c105d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloca x na posição i e atualiza queueIndex. @complexity O(1).  <a href="classMutablePriorityQueue.html#afbe461c0a2ea2f16006ed7e1bf9c105d">More...</a><br /></td></tr>
 <tr class="separator:afbe461c0a2ea2f16006ed7e1bf9c105d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a28cece6545bdc0df529e7878ad2c3ad4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; T * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMutablePriorityQueue.html#a28cece6545bdc0df529e7878ad2c3ad4">H</a></td></tr>
+<tr class="memdesc:a28cece6545bdc0df529e7878ad2c3ad4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Heap binário de ponteiros; H[0] é sentinela nula.  <a href="classMutablePriorityQueue.html#a28cece6545bdc0df529e7878ad2c3ad4">More...</a><br /></td></tr>
 <tr class="separator:a28cece6545bdc0df529e7878ad2c3ad4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -113,12 +117,15 @@ Private Attributes</h2></td></tr>
 class MutablePriorityQueue&lt; T &gt;</h3>
 
 <p>Fila de prioridade com atualização de chaves (decrease-key). </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+<ul>
+<li>Os índices do heap começam em 1 (posição 0 reservada) para simplificar os macros parent/leftChild. O elemento de menor prioridade está sempre na raiz H[1]. <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>Tipo dos elementos; deve expor int queueIndex e operator&lt;. </td></tr>
+    <tr><td class="paramname">T</td><td>Tipo armazenado na fila; deve expor int queueIndex e operator&lt; (min-heap). </td></tr>
   </table>
   </dd>
 </dl>
+</li>
+</ul>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aba8ebedcbe659f2680bac229cfaca526"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aba8ebedcbe659f2680bac229cfaca526">&#9670;&nbsp;</a></span>MutablePriorityQueue()</h2>
@@ -134,7 +141,10 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Constrói uma fila vazia (índice 0 reservado para facilitar cálculos pai/filho). @complexity O(1). </p>
+<p>Constrói uma fila vazia. </p>
+<ul>
+<li>Insere nullptr em H[0] para que os índices úteis comecem em 1. @complexity O(1). </li>
+</ul>
 
 </div>
 </div>
@@ -157,13 +167,16 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Diminui a chave de um elemento já presente na fila. @complexity O(log n). </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Diminui a chave de um elemento já presente na fila. </p>
+<ul>
+<li>Assume que x-&gt;queueIndex aponta para a posição atual no heap. @complexity O(log n). <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Ponteiro para o elemento cuja prioridade diminuiu. </td></tr>
   </table>
   </dd>
 </dl>
+</li>
+</ul>
 
 </div>
 </div>
@@ -182,7 +195,7 @@ template&lt;class T &gt; </div>
 </div><div class="memdoc">
 
 <p>Indica se a fila está vazia. @complexity O(1). </p>
-<dl class="section return"><dt>Returns</dt><dd>true se não existirem elementos (além do sentinela), false caso contrário. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se só existir o sentinela em H[0], false caso contrário. </dd></dl>
 
 </div>
 </div>
@@ -201,7 +214,7 @@ template&lt;class T &gt; </div>
 </div><div class="memdoc">
 
 <p>Remove e devolve o elemento de menor prioridade. @complexity O(log n). </p>
-<dl class="section return"><dt>Returns</dt><dd>Ponteiro para o mínimo; queueIndex do elemento fica a 0. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Ponteiro para o mínimo; queueIndex do elemento passa a 0. </dd></dl>
 
 </div>
 </div>
@@ -231,6 +244,14 @@ template&lt;class T &gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Restaura a propriedade de heap descendo um elemento. @complexity O(log n). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Índice do nó a descer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <a id="ae2518c7a1be2bd1e7c633d82dede5450"></a>
@@ -259,6 +280,14 @@ template&lt;class T &gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Restaura a propriedade de heap subindo um elemento. @complexity O(log n). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Índice do nó a subir. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <a id="a058fc182052af82e10cc3719e448b62d"></a>
@@ -279,7 +308,7 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Insere um elemento na fila e reordena o heap. @complexity O(log n), onde n é o tamanho atual da fila. </p>
+<p>Insere um elemento e reordena o heap. @complexity O(log n), com n = |H| − 1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Ponteiro para o elemento a inserir. </td></tr>
@@ -325,6 +354,15 @@ template&lt;class T &gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Coloca x na posição i e atualiza queueIndex. @complexity O(1). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Posição no heap. </td></tr>
+    <tr><td class="paramname">x</td><td>Elemento a guardar. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
@@ -349,6 +387,8 @@ template&lt;class T &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Heap binário de ponteiros; H[0] é sentinela nula. </p>
 
 </div>
 </div>

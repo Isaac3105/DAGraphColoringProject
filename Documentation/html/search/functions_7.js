@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['insert_132',['insert',['../classMutablePriorityQueue.html#a058fc182052af82e10cc3719e448b62d',1,'MutablePriorityQueue']]],
-  ['issameset_133',['isSameSet',['../classUFDS.html#a793b0e0337223456401318c652f0cdd0',1,'UFDS']]]
+  ['heapifydown_236',['heapifyDown',['../classMutablePriorityQueue.html#a699bfb6d976cabb01edead4c24284a08',1,'MutablePriorityQueue']]],
+  ['heapifyup_237',['heapifyUp',['../classMutablePriorityQueue.html#ae2518c7a1be2bd1e7c633d82dede5450',1,'MutablePriorityQueue']]]
 ];

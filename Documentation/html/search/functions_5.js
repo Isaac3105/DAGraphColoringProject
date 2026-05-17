@@ -1,5 +1,8 @@
 var searchData=
 [
-  ['getmaxnode_128',['getMaxNode',['../classRunner.html#ad647654674f2a21523f194ba2a16a137',1,'Runner']]],
-  ['graphbuilder_129',['graphBuilder',['../classBuilder.html#a3fa57121e3a6718fef558efd758eafab',1,'Builder']]]
+  ['findaugmentingpath_214',['findAugmentingPath',['../Graph_8h.html#a7ef59ca73ad539b2405ee93bb9e1b8de',1,'Graph.h']]],
+  ['findminresidualalongpath_215',['findMinResidualAlongPath',['../Graph_8h.html#ab38647bac4738e296aba7b1bc4744835',1,'Graph.h']]],
+  ['findset_216',['findSet',['../classUFDS.html#afe161413e4cd6702b2ca2f475eddeca0',1,'UFDS']]],
+  ['findvertex_217',['findVertex',['../classGraph.html#a8b7b7465fbfd562e2a469f90a437ab75',1,'Graph']]],
+  ['findvertexidx_218',['findVertexIdx',['../classGraph.html#a676cdfb976eccfa82b631d2094c1cdac',1,'Graph']]]
 ];

@@ -63,7 +63,6 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
 <a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="classRunner-members.html">List of all members</a>  </div>
   <div class="headertitle">
@@ -84,31 +83,22 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8b3dd8871c4a2a5c38b6053db6213c20"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a8b3dd8871c4a2a5c38b6053db6213c20">run</a> ()</td></tr>
 <tr class="memdesc:a8b3dd8871c4a2a5c38b6053db6213c20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa o algoritmo de alocação configurado em <a class="el" href="classData.html#a089418d023f01f1167b84923bf7366d8" title="Tipo de algoritmo: &quot;basic&quot;, &quot;free&quot;, &quot;spilling&quot; ou &quot;splitting&quot;.">Data::algorithmType</a>.  <a href="classRunner.html#a8b3dd8871c4a2a5c38b6053db6213c20">More...</a><br /></td></tr>
 <tr class="separator:a8b3dd8871c4a2a5c38b6053db6213c20"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae7fadc27ec310905353748001fc7ec64"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#ae7fadc27ec310905353748001fc7ec64">mapper</a> ()</td></tr>
-<tr class="memdesc:ae7fadc27ec310905353748001fc7ec64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função reservada para mapeamento auxiliar (não implementada neste projeto). @complexity O(1).  <a href="classRunner.html#ae7fadc27ec310905353748001fc7ec64">More...</a><br /></td></tr>
-<tr class="separator:ae7fadc27ec310905353748001fc7ec64"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-attribs"></a>
-Static Public Attributes</h2></td></tr>
-<tr class="memitem:ada1b27cd7185b71c58a7694f49dc3054"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#ada1b27cd7185b71c58a7694f49dc3054">buildSuccess</a> = false</td></tr>
-<tr class="memdesc:ada1b27cd7185b71c58a7694f49dc3054"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a construção do grafo e a alocação terminaram com sucesso.  <a href="classRunner.html#ada1b27cd7185b71c58a7694f49dc3054">More...</a><br /></td></tr>
-<tr class="separator:ada1b27cd7185b71c58a7694f49dc3054"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:ad647654674f2a21523f194ba2a16a137"><td class="memItemLeft" align="right" valign="top">Vertex&lt; int &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#ad647654674f2a21523f194ba2a16a137">getMaxNode</a> (std::map&lt; Vertex&lt; int &gt; *, int &gt; &amp;currentDegrees)</td></tr>
+<tr class="memitem:ad647654674f2a21523f194ba2a16a137"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#ad647654674f2a21523f194ba2a16a137">getMaxNode</a> (std::map&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *, int &gt; &amp;currentDegrees)</td></tr>
 <tr class="memdesc:ad647654674f2a21523f194ba2a16a137"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seleciona o vértice não processado com maior grau efetivo. @complexity O(V).  <a href="classRunner.html#ad647654674f2a21523f194ba2a16a137">More...</a><br /></td></tr>
 <tr class="separator:ad647654674f2a21523f194ba2a16a137"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a48bc033c06dfa61821866bde7e6ad011"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Vertex&lt; int &gt; * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a48bc033c06dfa61821866bde7e6ad011">sortNodes</a> (std::vector&lt; Vertex&lt; int &gt; * &gt; vertexSet, std::map&lt; Vertex&lt; int &gt; *, int &gt; &amp;currentDegrees)</td></tr>
+<tr class="memitem:a48bc033c06dfa61821866bde7e6ad011"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a48bc033c06dfa61821866bde7e6ad011">sortNodes</a> (std::vector&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; * &gt; vertexSet, std::map&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *, int &gt; &amp;currentDegrees)</td></tr>
 <tr class="memdesc:a48bc033c06dfa61821866bde7e6ad011"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordena vértices por grau decrescente (para escolha de candidatos a split). @complexity O(V log V).  <a href="classRunner.html#a48bc033c06dfa61821866bde7e6ad011">More...</a><br /></td></tr>
 <tr class="separator:a48bc033c06dfa61821866bde7e6ad011"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2f812c9bc4eec36e979c43ba66512284"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a2f812c9bc4eec36e979c43ba66512284">splitting</a> (Vertex&lt; int &gt; *maxNode, std::map&lt; Vertex&lt; int &gt; *, int &gt; &amp;currentDegrees, int &amp;totalVertices, std::vector&lt; Vertex&lt; int &gt; * &gt; &amp;vertexSet, bool &amp;again, bool force)</td></tr>
+<tr class="memitem:a2f812c9bc4eec36e979c43ba66512284"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a2f812c9bc4eec36e979c43ba66512284">splitting</a> (<a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *maxNode, std::map&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *, int &gt; &amp;currentDegrees, int &amp;totalVertices, std::vector&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; * &gt; &amp;vertexSet, bool &amp;again, bool force)</td></tr>
 <tr class="memdesc:a2f812c9bc4eec36e979c43ba66512284"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divide o live range (web) quando a alocação fica bloqueada.  <a href="classRunner.html#a2f812c9bc4eec36e979c43ba66512284">More...</a><br /></td></tr>
 <tr class="separator:a2f812c9bc4eec36e979c43ba66512284"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ca951484d50ad123df9c3106e5f74bb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a0ca951484d50ad123df9c3106e5f74bb">runBasicFree</a> (Graph&lt; int &gt; *g)</td></tr>
+<tr class="memitem:a0ca951484d50ad123df9c3106e5f74bb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a0ca951484d50ad123df9c3106e5f74bb">runBasicFree</a> (<a class="el" href="classGraph.html">Graph</a>&lt; int &gt; *g)</td></tr>
 <tr class="memdesc:a0ca951484d50ad123df9c3106e5f74bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloração por simplificação (menor grau primeiro) sem limite de registos.  <a href="classRunner.html#a0ca951484d50ad123df9c3106e5f74bb">More...</a><br /></td></tr>
 <tr class="separator:a0ca951484d50ad123df9c3106e5f74bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad4e3430557ae4acd00adc55832dcd645"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#ad4e3430557ae4acd00adc55832dcd645">runDSaturFree</a> (Graph&lt; int &gt; *g)</td></tr>
+<tr class="memitem:ad4e3430557ae4acd00adc55832dcd645"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#ad4e3430557ae4acd00adc55832dcd645">runDSaturFree</a> (<a class="el" href="classGraph.html">Graph</a>&lt; int &gt; *g)</td></tr>
 <tr class="memdesc:ad4e3430557ae4acd00adc55832dcd645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloração DSATUR (maior grau de saturação, desempate por grau) sem limite de registos. @complexity O(V²) no pior caso pelo cálculo da saturação em cada iteração.  <a href="classRunner.html#ad4e3430557ae4acd00adc55832dcd645">More...</a><br /></td></tr>
 <tr class="separator:ad4e3430557ae4acd00adc55832dcd645"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1c621f36e514b281fc8d753d9d0e9ffd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRunner.html#a1c621f36e514b281fc8d753d9d0e9ffd">runBasic</a> ()</td></tr>
@@ -157,9 +147,9 @@ Private Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vertex&lt; int &gt; * Runner::getMaxNode </td>
+          <td class="memname"><a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; * Runner::getMaxNode </td>
           <td>(</td>
-          <td class="paramtype">std::map&lt; Vertex&lt; int &gt; *, int &gt; &amp;&#160;</td>
+          <td class="paramtype">std::map&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *, int &gt; &amp;&#160;</td>
           <td class="paramname"><em>currentDegrees</em></td><td>)</td>
           <td></td>
         </tr>
@@ -179,26 +169,6 @@ Private Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Ponteiro para o vértice de maior grau, ou nullptr se todos estiverem processados. </dd></dl>
-
-</div>
-</div>
-<a id="ae7fadc27ec310905353748001fc7ec64"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae7fadc27ec310905353748001fc7ec64">&#9670;&nbsp;</a></span>mapper()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int Runner::mapper </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Função reservada para mapeamento auxiliar (não implementada neste projeto). @complexity O(1). </p>
-<dl class="section return"><dt>Returns</dt><dd>1 (não implementado). </dd></dl>
 
 </div>
 </div>
@@ -268,7 +238,7 @@ Private Member Functions</h2></td></tr>
         <tr>
           <td class="memname">int Runner::runBasicFree </td>
           <td>(</td>
-          <td class="paramtype">Graph&lt; int &gt; *&#160;</td>
+          <td class="paramtype"><a class="el" href="classGraph.html">Graph</a>&lt; int &gt; *&#160;</td>
           <td class="paramname"><em>g</em></td><td>)</td>
           <td></td>
         </tr>
@@ -306,7 +276,7 @@ Private Member Functions</h2></td></tr>
         <tr>
           <td class="memname">int Runner::runDSaturFree </td>
           <td>(</td>
-          <td class="paramtype">Graph&lt; int &gt; *&#160;</td>
+          <td class="paramtype"><a class="el" href="classGraph.html">Graph</a>&lt; int &gt; *&#160;</td>
           <td class="paramname"><em>g</em></td><td>)</td>
           <td></td>
         </tr>
@@ -401,15 +371,15 @@ Private Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; Vertex&lt; int &gt; * &gt; Runner::sortNodes </td>
+          <td class="memname">std::vector&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; * &gt; Runner::sortNodes </td>
           <td>(</td>
-          <td class="paramtype">std::vector&lt; Vertex&lt; int &gt; * &gt;&#160;</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; * &gt;&#160;</td>
           <td class="paramname"><em>vertexSet</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::map&lt; Vertex&lt; int &gt; *, int &gt; &amp;&#160;</td>
+          <td class="paramtype">std::map&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *, int &gt; &amp;&#160;</td>
           <td class="paramname"><em>currentDegrees</em>&#160;</td>
         </tr>
         <tr>
@@ -449,13 +419,13 @@ Private Member Functions</h2></td></tr>
         <tr>
           <td class="memname">int Runner::splitting </td>
           <td>(</td>
-          <td class="paramtype">Vertex&lt; int &gt; *&#160;</td>
+          <td class="paramtype"><a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *&#160;</td>
           <td class="paramname"><em>maxNode</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::map&lt; Vertex&lt; int &gt; *, int &gt; &amp;&#160;</td>
+          <td class="paramtype">std::map&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; *, int &gt; &amp;&#160;</td>
           <td class="paramname"><em>currentDegrees</em>, </td>
         </tr>
         <tr>
@@ -467,7 +437,7 @@ Private Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::vector&lt; Vertex&lt; int &gt; * &gt; &amp;&#160;</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classVertex.html">Vertex</a>&lt; int &gt; * &gt; &amp;&#160;</td>
           <td class="paramname"><em>vertexSet</em>, </td>
         </tr>
         <tr>
@@ -511,31 +481,6 @@ Private Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>0 se o split foi aplicado, 1 se o padrão impede o split, 2 se a web tem uma só linha. </dd></dl>
 </li>
 </ul>
-
-</div>
-</div>
-<h2 class="groupheader">Member Data Documentation</h2>
-<a id="ada1b27cd7185b71c58a7694f49dc3054"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ada1b27cd7185b71c58a7694f49dc3054">&#9670;&nbsp;</a></span>buildSuccess</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool Runner::buildSuccess = false</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Indica se a construção do grafo e a alocação terminaram com sucesso. </p>
 
 </div>
 </div>

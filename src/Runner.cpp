@@ -110,8 +110,6 @@ void removeWebFromDictLinha(const web& w, const std::set<int>& lines)
 
 } // namespace
 
-bool Runner::buildSuccess = false;
-
 Runner::Runner() {}
 
 Vertex<int>* Runner::getMaxNode(std::map<Vertex<int>*, int>& currentDegrees)
@@ -643,5 +641,3 @@ int Runner::run()
     return runBasic();
   }
 }
-
-int Runner::mapper() { return 1; }

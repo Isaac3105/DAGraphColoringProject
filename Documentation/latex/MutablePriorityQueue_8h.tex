@@ -8,6 +8,8 @@ Fila de prioridade mutável implementada como min-\/heap binário.
 {\ttfamily \#include $<$vector$>$}\newline
 Include dependency graph for Mutable\+Priority\+Queue.\+h\+:
 % FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
 \doxysubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
@@ -17,9 +19,9 @@ class \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue$<$ T 
 \begin{DoxyCompactItemize}
 \item 
 \#define \mbox{\hyperlink{MutablePriorityQueue_8h_a915a9564b15f2c25e828da2e9a05769c}{parent}}(i)~((i) / 2)
-\item 
+\begin{DoxyCompactList}\small\item\em Índice do pai do nó i no heap (indexação a partir de 1). \end{DoxyCompactList}\item 
 \#define \mbox{\hyperlink{MutablePriorityQueue_8h_ac84ef3998ba958fd8abf03d08cc5ffcb}{left\+Child}}(i)~((i) $\ast$ 2)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Índice do filho esquerdo do nó i no heap. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -27,7 +29,7 @@ Fila de prioridade mutável implementada como min-\/heap binário.
 
 
 \begin{DoxyItemize}
-\item Permite inserção, extração do mínimo e decrease-\/key em O(log n); requer que T tenha campo queue\+Index e operador$<$ definido. Incluída como utilitário genérico do curso de DA.
+\item Permite inserção, extração do mínimo e decrease-\/key em tempo logarítmico. Utilitário genérico do curso de Algoritmos e Estruturas de Dados (ex.\+: Dijkstra).
 \item Projeto\+: Coloração de Grafos / Alocação de Registos (DA) Autores\+: Antonio Faria, Dalton Djoesman, Isaac Santos Grupo\+: DA2026\+\_\+\+PRJ2\+\_\+\+T13\+\_\+\+G05 
 \end{DoxyItemize}
 
@@ -38,9 +40,17 @@ Fila de prioridade mutável implementada como min-\/heap binário.
 \doxysubsubsection{\texorpdfstring{leftChild}{leftChild}}
 {\footnotesize\ttfamily \#define left\+Child(\begin{DoxyParamCaption}\item[{}]{i }\end{DoxyParamCaption})~((i) $\ast$ 2)}
 
+
+
+Índice do filho esquerdo do nó i no heap. 
+
 \mbox{\Hypertarget{MutablePriorityQueue_8h_a915a9564b15f2c25e828da2e9a05769c}\label{MutablePriorityQueue_8h_a915a9564b15f2c25e828da2e9a05769c}} 
 \index{MutablePriorityQueue.h@{MutablePriorityQueue.h}!parent@{parent}}
 \index{parent@{parent}!MutablePriorityQueue.h@{MutablePriorityQueue.h}}
 \doxysubsubsection{\texorpdfstring{parent}{parent}}
 {\footnotesize\ttfamily \#define parent(\begin{DoxyParamCaption}\item[{}]{i }\end{DoxyParamCaption})~((i) / 2)}
+
+
+
+Índice do pai do nó i no heap (indexação a partir de 1). 
 

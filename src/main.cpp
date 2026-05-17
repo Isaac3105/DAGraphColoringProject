@@ -96,7 +96,7 @@ int main(int argc, char const *argv[])
     }
     else
     {
-        std::cerr << "Invalid arguments. Usage: myProg -b <ranges.txt> <registers.txt> <allocation.txt>" << std::endl;
+        std::cerr << "Invalid arguments. Usage: Graph_Coloring_DA -b <ranges.txt> <registers.txt> <allocation.txt>" << std::endl;
         exit(EXIT_FAILURE);
     }
     return 0;

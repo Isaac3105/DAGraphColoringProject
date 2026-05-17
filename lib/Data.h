@@ -19,12 +19,6 @@
 #include "UFDS.h"
 #include "Graph.h"
 
-/** @brief Valor por omissão para temas de revisor (macro legada, não utilizada neste projeto). */
-#define ReviewerThemeDefault -1
-/** @brief Valor por omissão para temas de ficheiro (macro legada, não utilizada neste projeto). */
-#define FileThemeDefault -2
-/** @brief Identificador por omissão do super-nó (macro legada, não utilizada neste projeto). */
-#define SuperNodeDefault -3
 
 using std::string;
 using std::vector;

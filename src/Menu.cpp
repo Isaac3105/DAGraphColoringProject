@@ -221,7 +221,6 @@ void Menu::runProgramMenu() const{
 }
 
 void Menu::showResultsMenu() const{
-    std::cout << "somewhere" << std::endl;
     std::cout << std::endl;
     if(Data::g == nullptr){
         std::cout << "No graph built yet." << std::endl;
@@ -230,10 +229,8 @@ void Menu::showResultsMenu() const{
         std::cout << "No results available." << std::endl;
     }
     else{
-        std::cout << "hi" << std::endl;
         std::cout << "Graph Coloring Results:" << std::endl;
         for (auto v : Data::g->getVertexSet()){
-            std::cout << "here" << std::endl;
             std::cout << "Web: " << v->getInfo() << " | Color: " << v->getNum() << std::endl;
         }
     }

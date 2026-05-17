@@ -1,0 +1,321 @@
+\hypertarget{classGraph}{}\doxysection{Graph$<$ T $>$ Class Template Reference}
+\label{classGraph}\index{Graph$<$ T $>$@{Graph$<$ T $>$}}
+
+
+Grafo orientado genérico armazenado em listas de adjacência.  
+
+
+
+
+{\ttfamily \#include $<$Graph.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGraph_a43eab1460b5c8ceaa526b40e56a0fb0c}{$\sim$\+Graph}} ()
+\begin{DoxyCompactList}\small\item\em Destrutor\+: liberta vértices e matrizes auxiliares Floyd-\/\+Warshall. @complexity O(\+V). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGraph_a8e35ab5994cd709581dac1855789923f}{add\+Filled\+Vertex}} (\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ v)
+\begin{DoxyCompactList}\small\item\em Adiciona um vértice já com o campo num preenchido. @complexity O(\+V). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGraph_a5e60a515d82b9c6ab3e11c3e8e8f152d}{remove\+Vertex\+Incomming}} (const T \&in)
+\begin{DoxyCompactList}\small\item\em Remove um vértice e todas as arestas que lhe chegam (sem remover as de saída primeiro). @complexity O(V · deḡ), com deḡ grau médio; O(\+E) no pior caso. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$ \mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{find\+Vertex}} (const T \&in) const
+\begin{DoxyCompactList}\small\item\em Procura um vértice pelo conteúdo. @complexity O(\+V). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGraph_a00be284ea2be3b3d0f0d2e493b70245b}{add\+Vertex}} (const T \&in)
+\begin{DoxyCompactList}\small\item\em Adiciona um vértice com conteúdo in. @complexity O(\+V). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGraph_af9c903104ad69a7782979fa9caedf163}{remove\+Vertex}} (const T \&in)
+\begin{DoxyCompactList}\small\item\em Remove um vértice e todas as arestas incidentes. @complexity O(\+E) no pior caso. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGraph_ac61af3aafe6277215f5a3b3cc7d58ce2}{add\+Edge}} (const T \&sourc, const T \&dest, double w)
+\begin{DoxyCompactList}\small\item\em Adiciona uma aresta orientada sourc → dest. @complexity O(\+V). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGraph_a8949d071d45bf93e171e275462e1007a}{remove\+Edge}} (const T \&source, const T \&dest)
+\begin{DoxyCompactList}\small\item\em Remove a aresta orientada sourc → dest. @complexity O(\+V). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGraph_aeb94a42983b1612ddbeade1a2a0132ea}{add\+Bidirectional\+Edge}} (const T \&sourc, const T \&dest, double w)
+\begin{DoxyCompactList}\small\item\em Adiciona par de arestas opostas com capacidade w e ligação reverse. @complexity O(\+V). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classGraph_a0853eac15cdf0f06d63f4b8a7820ec71}{get\+Num\+Vertex}} () const
+\begin{DoxyCompactList}\small\item\em Devolve o número de vértices. @complexity O(1). \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$ $>$ \mbox{\hyperlink{classGraph_a41624b03fcb6bd29e4df574a1ec58541}{get\+Vertex\+Set}} () const
+\begin{DoxyCompactList}\small\item\em Devolve o conjunto de vértices. @complexity O(1). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classGraph_a676cdfb976eccfa82b631d2094c1cdac}{find\+Vertex\+Idx}} (const T \&in) const
+\begin{DoxyCompactList}\small\item\em Índice do vértice com conteúdo in no vertex\+Set. @complexity O(\+V). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$ $>$ \mbox{\hyperlink{classGraph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertex\+Set}}
+\item 
+double $\ast$$\ast$ \mbox{\hyperlink{classGraph_a4517f4351bc7f0348369b25b7c0b44fe}{dist\+Matrix}} = nullptr
+\item 
+int $\ast$$\ast$ \mbox{\hyperlink{classGraph_afb9524726f8f3cda3115a0d03e3f6e09}{path\+Matrix}} = nullptr
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$class T$>$\newline
+class Graph$<$ T $>$}
+
+Grafo orientado genérico armazenado em listas de adjacência. 
+
+
+\begin{DoxyItemize}
+\item Usado como grafo de interferência\+: vértices = webs, arestas = interferências. 
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & Tipo do identificador de cada vértice. \\
+\hline
+\end{DoxyTemplParams}
+
+\end{DoxyItemize}
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classGraph_a43eab1460b5c8ceaa526b40e56a0fb0c}\label{classGraph_a43eab1460b5c8ceaa526b40e56a0fb0c}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!````~Graph@{$\sim$Graph}}
+\index{````~Graph@{$\sim$Graph}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{$\sim$Graph()}{~Graph()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+\mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::$\sim$\mbox{\hyperlink{classGraph}{Graph}}}
+
+
+
+Destrutor\+: liberta vértices e matrizes auxiliares Floyd-\/\+Warshall. @complexity O(\+V). 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGraph_aeb94a42983b1612ddbeade1a2a0132ea}\label{classGraph_aeb94a42983b1612ddbeade1a2a0132ea}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addBidirectionalEdge@{addBidirectionalEdge}}
+\index{addBidirectionalEdge@{addBidirectionalEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addBidirectionalEdge()}{addBidirectionalEdge()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::add\+Bidirectional\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{sourc,  }\item[{const T \&}]{dest,  }\item[{double}]{w }\end{DoxyParamCaption})}
+
+
+
+Adiciona par de arestas opostas com capacidade w e ligação reverse. @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sourc} & Conteúdo do vértice origem. \\
+\hline
+{\em dest} & Conteúdo do vértice destino. \\
+\hline
+{\em w} & Capacidade partilhada. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+false se algum vértice não existir. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_ac61af3aafe6277215f5a3b3cc7d58ce2}\label{classGraph_ac61af3aafe6277215f5a3b3cc7d58ce2}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addEdge@{addEdge}}
+\index{addEdge@{addEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addEdge()}{addEdge()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::add\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{sourc,  }\item[{const T \&}]{dest,  }\item[{double}]{w }\end{DoxyParamCaption})}
+
+
+
+Adiciona uma aresta orientada sourc → dest. @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sourc} & Conteúdo do vértice origem. \\
+\hline
+{\em dest} & Conteúdo do vértice destino. \\
+\hline
+{\em w} & Peso da aresta. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+false se origem ou destino não existirem. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_a8e35ab5994cd709581dac1855789923f}\label{classGraph_a8e35ab5994cd709581dac1855789923f}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addFilledVertex@{addFilledVertex}}
+\index{addFilledVertex@{addFilledVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addFilledVertex()}{addFilledVertex()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::add\+Filled\+Vertex (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$}]{v }\end{DoxyParamCaption})}
+
+
+
+Adiciona um vértice já com o campo num preenchido. @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & Vértice modelo (usa-\/se apenas get\+Info e get\+Num). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+false se já existir vértice com o mesmo info. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_a00be284ea2be3b3d0f0d2e493b70245b}\label{classGraph_a00be284ea2be3b3d0f0d2e493b70245b}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addVertex@{addVertex}}
+\index{addVertex@{addVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addVertex()}{addVertex()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::add\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in }\end{DoxyParamCaption})}
+
+
+
+Adiciona um vértice com conteúdo in. @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Conteúdo do novo vértice. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+false se já existir vértice com o mesmo in. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}\label{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findVertex@{findVertex}}
+\index{findVertex@{findVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findVertex()}{findVertex()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$ \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::find\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in }\end{DoxyParamCaption}) const}
+
+
+
+Procura um vértice pelo conteúdo. @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Identificador procurado. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Ponteiro para o vértice, ou nullptr se não existir. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_a676cdfb976eccfa82b631d2094c1cdac}\label{classGraph_a676cdfb976eccfa82b631d2094c1cdac}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findVertexIdx@{findVertexIdx}}
+\index{findVertexIdx@{findVertexIdx}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findVertexIdx()}{findVertexIdx()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+int \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::find\+Vertex\+Idx (\begin{DoxyParamCaption}\item[{const T \&}]{in }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Índice do vértice com conteúdo in no vertex\+Set. @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Conteúdo procurado. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Índice, ou -\/1 se não existir. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_a0853eac15cdf0f06d63f4b8a7820ec71}\label{classGraph_a0853eac15cdf0f06d63f4b8a7820ec71}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getNumVertex@{getNumVertex}}
+\index{getNumVertex@{getNumVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getNumVertex()}{getNumVertex()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+int \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::get\+Num\+Vertex}
+
+
+
+Devolve o número de vértices. @complexity O(1). 
+
+\begin{DoxyReturn}{Returns}
+$\vert$\+V$\vert$. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_a41624b03fcb6bd29e4df574a1ec58541}\label{classGraph_a41624b03fcb6bd29e4df574a1ec58541}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getVertexSet@{getVertexSet}}
+\index{getVertexSet@{getVertexSet}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getVertexSet()}{getVertexSet()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+std\+::vector$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$ $>$ \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::get\+Vertex\+Set}
+
+
+
+Devolve o conjunto de vértices. @complexity O(1). 
+
+\begin{DoxyReturn}{Returns}
+Cópia do vetor de ponteiros para vértices. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_a8949d071d45bf93e171e275462e1007a}\label{classGraph_a8949d071d45bf93e171e275462e1007a}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeEdge@{removeEdge}}
+\index{removeEdge@{removeEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeEdge()}{removeEdge()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::remove\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{source,  }\item[{const T \&}]{dest }\end{DoxyParamCaption})}
+
+
+
+Remove a aresta orientada sourc → dest. @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em source} & Conteúdo do vértice origem. \\
+\hline
+{\em dest} & Conteúdo do vértice destino. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true se a aresta existia. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_af9c903104ad69a7782979fa9caedf163}\label{classGraph_af9c903104ad69a7782979fa9caedf163}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeVertex@{removeVertex}}
+\index{removeVertex@{removeVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeVertex()}{removeVertex()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::remove\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in }\end{DoxyParamCaption})}
+
+
+
+Remove um vértice e todas as arestas incidentes. @complexity O(\+E) no pior caso. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Conteúdo do vértice a remover. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true se o vértice existia e foi removido. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGraph_a5e60a515d82b9c6ab3e11c3e8e8f152d}\label{classGraph_a5e60a515d82b9c6ab3e11c3e8e8f152d}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeVertexIncomming@{removeVertexIncomming}}
+\index{removeVertexIncomming@{removeVertexIncomming}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeVertexIncomming()}{removeVertexIncomming()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::remove\+Vertex\+Incomming (\begin{DoxyParamCaption}\item[{const T \&}]{in }\end{DoxyParamCaption})}
+
+
+
+Remove um vértice e todas as arestas que lhe chegam (sem remover as de saída primeiro). @complexity O(V · deḡ), com deḡ grau médio; O(\+E) no pior caso. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Conteúdo do vértice a remover. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true se o vértice existia e foi removido. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classGraph_a4517f4351bc7f0348369b25b7c0b44fe}\label{classGraph_a4517f4351bc7f0348369b25b7c0b44fe}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!distMatrix@{distMatrix}}
+\index{distMatrix@{distMatrix}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{distMatrix}{distMatrix}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+double$\ast$$\ast$ \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::dist\+Matrix = nullptr\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classGraph_afb9524726f8f3cda3115a0d03e3f6e09}\label{classGraph_afb9524726f8f3cda3115a0d03e3f6e09}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!pathMatrix@{pathMatrix}}
+\index{pathMatrix@{pathMatrix}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{pathMatrix}{pathMatrix}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+int$\ast$$\ast$ \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::path\+Matrix = nullptr\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classGraph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}\label{classGraph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!vertexSet@{vertexSet}}
+\index{vertexSet@{vertexSet}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{vertexSet}{vertexSet}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+std\+::vector$<$\mbox{\hyperlink{classVertex}{Vertex}}$<$T$>$ $\ast$$>$ \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$\+::vertex\+Set\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+lib/\mbox{\hyperlink{Graph_8h}{Graph.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,149 @@
+\label{index_md_README}%
+\Hypertarget{index_md_README}%
+\hypertarget{index_autotoc_md1}{}\doxysection{Authors}\label{index_autotoc_md1}
+
+\begin{DoxyItemize}
+\item Antonio Faria
+\item Dalton Djoesman
+\item Isaac Santos
+\item {\bfseries{Group\+:}} DA2026\+\_\+\+PRJ2\+\_\+\+T13\+\_\+\+G05
+\end{DoxyItemize}\hypertarget{index_autotoc_md2}{}\doxysection{Features}\label{index_autotoc_md2}
+
+\begin{DoxyItemize}
+\item Parse live ranges and register/algorithm configuration from text files.
+\item Build interference webs (\mbox{\hyperlink{classUFDS}{UFDS}} merge) and the interference graph.
+\item Allocate registers using {\bfseries{basic}}, {\bfseries{spilling}}, {\bfseries{splitting}}, or {\bfseries{free}} (basic vs DSATUR) algorithms.
+\item Interactive menu or batch mode for automated testing.
+\item Export allocation results (webs, register mapping, spilled/split webs).
+\end{DoxyItemize}\hypertarget{index_autotoc_md3}{}\doxysection{Project Structure}\label{index_autotoc_md3}
+The project is organized into several key components\+:
+
+
+\begin{DoxyItemize}
+\item {\ttfamily \mbox{\hyperlink{classData}{Data}}}\+: Static global state (live ranges, webs, interference edges, graph, register count, algorithm type).
+\item {\ttfamily \mbox{\hyperlink{classParser}{Parser}}}\+: Reads range files and register/algorithm configuration files.
+\item {\ttfamily \mbox{\hyperlink{classBuilder}{Builder}}}\+: Builds webs from live ranges ({\ttfamily web\+Builder}), interference edges ({\ttfamily edge\+Builder}), and the graph ({\ttfamily graph\+Builder}).
+\item {\ttfamily \mbox{\hyperlink{classRunner}{Runner}}}\+: Runs register allocation (simplification, coloring, spilling, splitting).
+\item {\ttfamily \mbox{\hyperlink{classOutputter}{Outputter}}}\+: Writes the allocation result to a text file.
+\item {\ttfamily \mbox{\hyperlink{classMenu}{Menu}}}\+: Interactive command-\/line interface.
+\item {\ttfamily main}\+: Entry point; launches the menu or batch mode ({\ttfamily -\/b}).
+\item {\ttfamily \mbox{\hyperlink{Graph_8h}{lib/\+Graph.\+h}}}, {\ttfamily \mbox{\hyperlink{UFDS_8h}{lib/\+UFDS.\+h}}}, {\ttfamily \mbox{\hyperlink{MutablePriorityQueue_8h}{lib/\+Mutable\+Priority\+Queue.\+h}}}\+: \mbox{\hyperlink{classGraph}{Graph}} and utility structures from the DA course.
+\end{DoxyItemize}
+
+Example datasets are under {\ttfamily datasets/basic} and {\ttfamily datasets/splitting}. Tests are in {\ttfamily tests/}.\hypertarget{index_autotoc_md4}{}\doxysection{Compilation}\label{index_autotoc_md4}
+This project uses CMake. Ensure you have CMake and a C++14 compiler installed.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\# From the project root, generate the build files}
+\DoxyCodeLine{cmake -\/B build}
+\DoxyCodeLine{}
+\DoxyCodeLine{\# Compile}
+\DoxyCodeLine{cmake -\/-\/build build}
+
+\end{DoxyCode}
+
+
+The executable is {\ttfamily build/\+Graph\+\_\+\+Coloring\+\_\+\+DA} (or {\ttfamily Graph\+\_\+\+Coloring\+\_\+\+DA} in the build directory, depending on the generator).\hypertarget{index_autotoc_md5}{}\doxysection{Usage}\label{index_autotoc_md5}
+The program can be run in two modes.\hypertarget{index_autotoc_md6}{}\doxysubsection{1. Interactive Mode}\label{index_autotoc_md6}
+Run without arguments to open the menu\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./build/Graph\_Coloring\_DA}
+
+\end{DoxyCode}
+
+
+Typical workflow\+:
+
+
+\begin{DoxyEnumerate}
+\item Read ranges file.
+\item Read registers file.
+\item Build webs.
+\item Build graph (edges + vertices).
+\item Run program.
+\item Show results.
+\end{DoxyEnumerate}
+
+The menu also allows viewing loaded ranges, registers, and webs.\hypertarget{index_autotoc_md7}{}\doxysubsection{2. Batch Mode}\label{index_autotoc_md7}
+Run with {\ttfamily -\/b} and three file paths (ranges, registers, output)\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./build/Graph\_Coloring\_DA -\/b <ranges.txt> <registers.txt> <allocation.txt>}
+
+\end{DoxyCode}
+
+
+Example\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./build/Graph\_Coloring\_DA -\/b datasets/basic/ranges/ranges1.txt datasets/basic/registers/registers2.txt output.txt}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyItemize}
+\item {\ttfamily $<$ranges.\+txt$>$}\+: Live ranges per variable (lines with {\ttfamily +} / {\ttfamily -\/} markers).
+\item {\ttfamily $<$registers.\+txt$>$}\+: Number of registers and algorithm ({\ttfamily basic}, {\ttfamily spilling}, {\ttfamily splitting}, {\ttfamily free}).
+\item {\ttfamily $<$allocation.\+txt$>$}\+: Output path for the allocation file.
+\end{DoxyItemize}\hypertarget{index_autotoc_md8}{}\doxysubsection{Tests}\label{index_autotoc_md8}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{bash tests/run\_all\_tests.sh}
+
+\end{DoxyCode}
+
+
+Requires a built binary ({\ttfamily build/\+Graph\+\_\+\+Coloring\+\_\+\+DA} or {\ttfamily ./\+Graph\+\_\+\+Coloring\+\_\+\+DA} in the project root).\hypertarget{index_autotoc_md9}{}\doxysection{Algorithm and Model}\label{index_autotoc_md9}
+Register allocation is modeled as {\bfseries{graph coloring}} on an {\bfseries{interference graph}}\+: each web is a vertex; an edge means two webs cannot share the same register at overlapping program points.\hypertarget{index_autotoc_md10}{}\doxysubsection{Graph Construction}\label{index_autotoc_md10}
+
+\begin{DoxyEnumerate}
+\item {\bfseries{Live ranges}} are read from the ranges file (variable name, live lines, start/end markers).
+\item $\ast$$\ast${\ttfamily web\+Builder}$\ast$$\ast$ merges overlapping ranges of the same variable (\mbox{\hyperlink{classUFDS}{UFDS}}) into {\bfseries{webs}}.
+\item $\ast$$\ast${\ttfamily edge\+Builder}$\ast$$\ast$ adds interference edges between webs active on the same line (except valid start/end patterns).
+\item $\ast$$\ast${\ttfamily graph\+Builder}$\ast$$\ast$ creates the graph used by the allocation algorithms.
+\end{DoxyEnumerate}\hypertarget{index_autotoc_md11}{}\doxysubsection{Solving}\label{index_autotoc_md11}
+$\ast$$\ast${\ttfamily \mbox{\hyperlink{classRunner_a8b3dd8871c4a2a5c38b6053db6213c20}{Runner\+::run()}}}$\ast$$\ast$ selects the algorithm from the registers file\+:
+
+\tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{2}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Algorithm   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Description    }\\\cline{1-2}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Algorithm   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Description    }\\\cline{1-2}
+\endhead
+{\ttfamily basic}   &Chaitin-\/style simplification with {\itshape k} registers; fails if no vertex has degree $<$ {\itshape k}.    \\\cline{1-2}
+{\ttfamily spilling}   &Like basic, but spills the highest-\/degree web (mark {\ttfamily -\/2}) when stuck.    \\\cline{1-2}
+{\ttfamily splitting}   &Like basic, but splits a web into two when stuck (incremental graph update).    \\\cline{1-2}
+{\ttfamily free}   &Colors without a fixed {\itshape k} (basic and DSATUR); picks the fewer colors; checks against {\itshape k} if set.   \\\cline{1-2}
+\end{longtabu}
+
+
+After simplification, vertices are {\bfseries{colored}} in stack order (register index stored in {\ttfamily \mbox{\hyperlink{classVertex_aeb941bcd51ef71c6101e02eaed1cae12}{Vertex\+::num}}}).\hypertarget{index_autotoc_md12}{}\doxysubsection{Input Format (registers file)}\label{index_autotoc_md12}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{registers: 2}
+\DoxyCodeLine{algorithm: basic}
+
+\end{DoxyCode}
+
+
+Optional limit for spilling/splitting\+: {\ttfamily algorithm\+: splitting, 1} (max one spill/split).\hypertarget{index_autotoc_md13}{}\doxysection{Documentation}\label{index_autotoc_md13}
+API documentation (Doxygen)\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{doxygen Doxyfile}
+
+\end{DoxyCode}
+
+
+Open {\ttfamily Documentation/html/index.\+html}. For PDF\+: {\ttfamily make -\/C Documentation/latex}. 

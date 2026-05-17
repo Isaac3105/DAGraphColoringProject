@@ -1,11 +1,12 @@
 /**
  * @file Graph.h
- * @brief Estruturas de dados e algoritmos essenciais para manipulação de grafos e fluxo máximo.
- * * Adaptação e implementação de algoritmos de Grafos como o Edmonds-Karp e DFS, 
- * utilizados primariamente para o emparelhamento entre revisores e artigos da conferência.
- * * Projeto: Organização de Conferências Científicas (DA)
+ * @brief Estruturas de dados e algoritmos genéricos para grafos orientados.
+ * * Fornece vértices, arestas e operações de manipulação usadas no grafo de interferência
+ * do projeto (webs como vértices, interferências como arestas). Inclui funções opcionais
+ * de fluxo do módulo de AEAD (não utilizadas na alocação de registos deste projeto).
+ * * Projeto: Coloração de Grafos / Alocação de Registos (DA)
  * Autores: Antonio Faria, Dalton Djoesman, Isaac Santos
- * Grupo: DA2026_PRJ1_T13_G05
+ * Grupo: DA2026_PRJ2_T13_G05
  */
 
 #ifndef DA_TP_CLASSES_GRAPH
@@ -21,199 +22,369 @@
 template <class T>
 class Edge;
 
+/** @brief Valor sentinela para capacidade residual infinita nos algoritmos de fluxo. */
 #define INF std::numeric_limits<double>::max()
 
 /************************* Vertex  **************************/
 
 /**
- * @brief Representação genérica de um Vértice num Grafo.
- * * Encapsula a informação do nó assim como as suas arestas de saída e de entrada,
- * contendo ainda variáveis auxiliares necessárias para múltiplos algoritmos de travessia e fluxo.
- * * @tparam T Tipo de dados guardado no vértice.
+ * @brief Vértice genérico de um grafo orientado.
+ * * Armazena o identificador (info), adjacências e campos auxiliares para travessias,
+ * coloração (num), simplificação (processing) e algoritmos de fluxo (flow, path).
+ * @tparam T Tipo do conteúdo associado ao vértice (ex.: id da web).
  */
 template <class T>
 class Vertex {
 public:
+    /**
+     * @brief Constrói um vértice com o conteúdo indicado.
+     * @complexity O(1).
+     * @param in Valor guardado em info.
+     */
     Vertex(T in);
-    bool operator<(Vertex<T> & vertex) const; // equired by MutablePriorityQueue
 
+    /**
+     * @brief Compara vértices pela distância (requerido por MutablePriorityQueue).
+     * @complexity O(1).
+     * @param vertex Vértice a comparar.
+     * @return true se dist deste vértice for menor que a do outro.
+     */
+    bool operator<(Vertex<T> & vertex) const;
+
+    /** @brief Devolve o conteúdo do vértice. @complexity O(1). @return Valor info. */
     T getInfo() const;
+    /** @brief Devolve as arestas de saída. @complexity O(1). @return Lista de arestas adjacentes. */
     std::vector<Edge<T> *> getAdj() const;
+    /** @brief Indica se o vértice foi visitado numa travessia. @complexity O(1). @return Estado visited. */
     bool isVisited() const;
+    /** @brief Indica se o vértice está marcado como removido na simplificação. @complexity O(1). @return Estado processing. */
     bool isProcessing() const;
+    /** @brief Devolve o indegree do vértice. @complexity O(1). @return Número de arestas de entrada. */
     unsigned int getIndegree() const;
+    /** @brief Devolve a distância acumulada (ex.: Dijkstra). @complexity O(1). @return Valor dist. */
     double getDist() const;
+    /** @brief Devolve a aresta predecessor no caminho atual. @complexity O(1). @return Ponteiro para aresta do caminho. */
     Edge<T> *getPath() const;
+    /** @brief Devolve as arestas de entrada. @complexity O(1). @return Lista de arestas incoming. */
     std::vector<Edge<T> *> getIncoming() const;
 
+    /** @brief Atualiza o conteúdo do vértice. @complexity O(1). @param info Novo valor. */
     void setInfo(T info);
+    /** @brief Define o flag visited. @complexity O(1). @param visited Novo estado. */
     void setVisited(bool visited);
+    /** @brief Define o flag processing (vértice removido na pilha de simplificação). @complexity O(1). @param processing Novo estado. */
     void setProcessing(bool processing);
 
+    /** @brief Devolve o valor low (Tarjan SCC). @complexity O(1). @return Valor low. */
     int getLow() const;
+    /** @brief Define o valor low. @complexity O(1). @param value Novo low. */
     void setLow(int value);
+    /** @brief Devolve num (cor/registo atribuído, ou -1/-2 para estados especiais). @complexity O(1). @return Valor num. */
     int getNum() const;
+    /** @brief Define num. @complexity O(1). @param value Novo num. */
     void setNum(int value);
 
+    /** @brief Define o indegree. @complexity O(1). @param indegree Novo indegree. */
     void setIndegree(unsigned int indegree);
+    /** @brief Define a distância. @complexity O(1). @param dist Novo dist. */
     void setDist(double dist);
+    /** @brief Define a aresta predecessor. @complexity O(1). @param path Ponteiro para aresta. */
     void setPath(Edge<T> *path);
 
     /**
-     * @brief Cria e adiciona uma aresta de saída deste vértice.
-     * * @param dest Apontador para o vértice de destino.
-     * @param w Peso / Capacidade da aresta criada.
-     * @return Edge<T>* O apontador para a aresta recém-criada.
+     * @brief Cria e adiciona uma aresta de saída para dest.
+     * @complexity O(1) amortizado (push na lista de adjacência).
+     * @param dest Vértice de destino.
+     * @param w Peso/capacidade da aresta.
+     * @return Ponteiro para a aresta criada.
      */
     Edge<T> * addEdge(Vertex<T> *dest, double w);
 
+    /**
+     * @brief Remove a aresta de saída cujo destino tem conteúdo in.
+     * @complexity O(deg⁺), com deg⁺ o grau de saída deste vértice.
+     * @param in Conteúdo do vértice destino.
+     * @return true se alguma aresta foi removida.
+     */
     bool removeEdge(T in);
+
+    /**
+     * @brief Remove todas as arestas de saída do vértice.
+     * @complexity O(deg⁺).
+     */
     void removeOutgoingEdges();
 
-    //friend class MutablePriorityQueue<Vertex>;
 protected:
-    T info;                // info node
-    std::vector<Edge<T> *> adj;  // outgoing edges
+    T info;
+    std::vector<Edge<T> *> adj;
 
-    // auxiliary fields
-    bool visited = false; // used by DFS, BFS, Prim ...
-    bool processing = false; // used by isDAG (in addition to the visited attribute)
-    int low = -1, num = -1; // used by SCC Tarjan
-    unsigned int indegree; // used by topsort
+    bool visited = false;
+    bool processing = false;
+    int low = -1, num = -1;
+    unsigned int indegree;
     double dist = 0;
     Edge<T> *path = nullptr;
 
-    std::vector<Edge<T> *> incoming; // incoming edges
+    std::vector<Edge<T> *> incoming;
 
-    int queueIndex = 0; 		// required by MutablePriorityQueue and UFDS
+    int queueIndex = 0;
 
+    /**
+     * @brief Remove uma aresta da lista de adjacência e atualiza incoming do destino.
+     * @complexity O(deg⁺).
+     * @param edge Aresta a eliminar.
+     */
     void deleteEdge(Edge<T> *edge);
 };
 
 /********************** Edge  ****************************/
 
 /**
- * @brief Representação genérica de uma Aresta num Grafo.
- * * Contém informações essenciais para algoritmos de fluxo em rede, tais como
- * capacidade (weight), fluxo atual e aresta reversa.
- * * @tparam T Tipo de dados guardado nos vértices ligados pela aresta.
+ * @brief Aresta orientada entre dois vértices.
+ * * Suporta peso/capacidade, fluxo e par reverso (campos usados pelas funções opcionais de fluxo em AEAD).
+ * @tparam T Tipo do conteúdo dos vértices extremos.
  */
 template <class T>
 class Edge {
 public:
+    /**
+     * @brief Constrói uma aresta de orig para dest.
+     * @complexity O(1).
+     * @param orig Vértice de origem.
+     * @param dest Vértice de destino.
+     * @param w Peso/capacidade.
+     */
     Edge(Vertex<T> *orig, Vertex<T> *dest, double w);
 
+    /** @brief Devolve o vértice destino. @complexity O(1). @return Ponteiro dest. */
     Vertex<T> * getDest() const;
+    /** @brief Devolve o peso/capacidade. @complexity O(1). @return weight. */
     double getWeight() const;
+    /** @brief Indica se a aresta está selecionada. @complexity O(1). @return Estado selected. */
     bool isSelected() const;
+    /** @brief Devolve o vértice origem. @complexity O(1). @return Ponteiro orig. */
     Vertex<T> * getOrig() const;
+    /** @brief Devolve a aresta reversa (grafos bidirecionais de fluxo). @complexity O(1). @return Ponteiro reverse. */
     Edge<T> *getReverse() const;
+    /** @brief Devolve o fluxo atual na aresta. @complexity O(1). @return flow. */
     double getFlow() const;
 
+    /** @brief Define selected. @complexity O(1). @param selected Novo estado. */
     void setSelected(bool selected);
+    /** @brief Associa a aresta reversa. @complexity O(1). @param reverse Ponteiro para aresta inversa. */
     void setReverse(Edge<T> *reverse);
+    /** @brief Define o fluxo. @complexity O(1). @param flow Novo fluxo. */
     void setFlow(double flow);
 protected:
-    Vertex<T> * dest; // destination vertex
-    double weight; // edge weight, can also be used for capacity
+    Vertex<T> * dest;
+    double weight;
 
-    // auxiliary fields
     bool selected = false;
 
-    // used for bidirectional edges
     Vertex<T> *orig;
     Edge<T> *reverse = nullptr;
 
-    double flow; // for flow-related problems
+    double flow;
 };
 
 /********************** Graph  ****************************/
 
 /**
- * @brief Implementação de um Grafo Direcionado.
- * * Estrutura responsável por gerir a coleção de vértices e agilizar 
- * a manipulação geral do grafo construído no programa.
- * * @tparam T Tipo de dados a ser armazenado no grafo.
+ * @brief Grafo orientado genérico armazenado em listas de adjacência.
+ * * Usado como grafo de interferência: vértices = webs, arestas = interferências.
+ * @tparam T Tipo do identificador de cada vértice.
  */
 template <class T>
 class Graph {
 public:
+    /**
+     * @brief Destrutor: liberta vértices e matrizes auxiliares Floyd-Warshall.
+     * @complexity O(V).
+     */
     ~Graph();
+
+    /**
+     * @brief Adiciona um vértice já com o campo num preenchido.
+     * @complexity O(V).
+     * @param v Vértice modelo (usa-se apenas getInfo e getNum).
+     * @return false se já existir vértice com o mesmo info.
+     */
     bool addFilledVertex(Vertex<T> v);
+
+    /**
+     * @brief Remove um vértice e todas as arestas que lhe chegam (sem remover as de saída primeiro).
+     * @complexity O(V · deḡ), com deḡ grau médio; O(E) no pior caso.
+     * @param in Conteúdo do vértice a remover.
+     * @return true se o vértice existia e foi removido.
+     */
     bool removeVertexIncomming(const T &in);
-    /*
-     * Auxiliary function to find a vertex with a given the content.
+
+    /**
+     * @brief Procura um vértice pelo conteúdo.
+     * @complexity O(V).
+     * @param in Identificador procurado.
+     * @return Ponteiro para o vértice, ou nullptr se não existir.
      */
     Vertex<T> *findVertex(const T &in) const;
-    /*
-     *  Adds a vertex with a given content or info (in) to a graph (this).
-     *  Returns true if successful, and false if a vertex with that content already exists.
-     */
+
     /**
-     * @brief Adiciona um novo vértice ao grafo.
-     * * @param in Conteúdo a guardar no novo vértice.
-     * @return true se o vértice for inserido com sucesso, false se já existir.
+     * @brief Adiciona um vértice com conteúdo in.
+     * @complexity O(V).
+     * @param in Conteúdo do novo vértice.
+     * @return false se já existir vértice com o mesmo in.
      */
     bool addVertex(const T &in);
+
+    /**
+     * @brief Remove um vértice e todas as arestas incidentes.
+     * @complexity O(E) no pior caso.
+     * @param in Conteúdo do vértice a remover.
+     * @return true se o vértice existia e foi removido.
+     */
     bool removeVertex(const T &in);
 
-    /*
-     * Adds an edge to a graph (this), given the contents of the source and
-     * destination vertices and the edge weight (w).
-     * Returns true if successful, and false if the source or destination vertex does not exist.
-     */
     /**
-     * @brief Adiciona uma aresta ao grafo.
-     * * @param sourc Conteúdo do vértice de origem.
-     * @param dest Conteúdo do vértice de destino.
-     * @param w Peso/Capacidade da aresta.
-     * @return true se a aresta foi adicionada, false se a origem ou destino não existirem.
+     * @brief Adiciona uma aresta orientada sourc → dest.
+     * @complexity O(V).
+     * @param sourc Conteúdo do vértice origem.
+     * @param dest Conteúdo do vértice destino.
+     * @param w Peso da aresta.
+     * @return false se origem ou destino não existirem.
      */
     bool addEdge(const T &sourc, const T &dest, double w);
+
+    /**
+     * @brief Remove a aresta orientada sourc → dest.
+     * @complexity O(V).
+     * @param source Conteúdo do vértice origem.
+     * @param dest Conteúdo do vértice destino.
+     * @return true se a aresta existia.
+     */
     bool removeEdge(const T &source, const T &dest);
 
     /**
-     * @brief Adiciona uma aresta bidirecional entre dois vértices.
-     * * Cria ambas as direções associando-as mutuamente no atributo 'reverse'.
-     * * @param sourc Conteúdo do vértice de origem.
-     * @param dest Conteúdo do vértice de destino.
-     * @param w Capacidade partilhada por ambas as direções.
-     * @return true em caso de sucesso, false caso contrário.
+     * @brief Adiciona par de arestas opostas com capacidade w e ligação reverse.
+     * @complexity O(V).
+     * @param sourc Conteúdo do vértice origem.
+     * @param dest Conteúdo do vértice destino.
+     * @param w Capacidade partilhada.
+     * @return false se algum vértice não existir.
      */
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
 
+    /**
+     * @brief Devolve o número de vértices.
+     * @complexity O(1).
+     * @return |V|.
+     */
     int getNumVertex() const;
 
+    /**
+     * @brief Devolve o conjunto de vértices.
+     * @complexity O(1).
+     * @return Cópia do vetor de ponteiros para vértices.
+     */
     std::vector<Vertex<T> *> getVertexSet() const;
 
 protected:
-    std::vector<Vertex<T> *> vertexSet;    // vertex set
+    std::vector<Vertex<T> *> vertexSet;
 
-    double ** distMatrix = nullptr;   // dist matrix for Floyd-Warshall
-    int **pathMatrix = nullptr;   // path matrix for Floyd-Warshall
+    double ** distMatrix = nullptr;
+    int **pathMatrix = nullptr;
 
-    /*
-     * Finds the index of the vertex with a given content.
+    /**
+     * @brief Índice do vértice com conteúdo in no vertexSet.
+     * @complexity O(V).
+     * @param in Conteúdo procurado.
+     * @return Índice, ou -1 se não existir.
      */
     int findVertexIdx(const T &in) const;
-    /**
-    * Auxiliary function to set the "path" field to make a spanning tree.
-    */
 
 };
 
+/**
+ * @brief Liberta uma matriz quadrada de inteiros n×n.
+ * @complexity O(n²).
+ * @param m Matriz a libertar.
+ * @param n Dimensão.
+ */
 void deleteMatrix(int **m, int n);
+
+/**
+ * @brief Liberta uma matriz quadrada de doubles n×n.
+ * @complexity O(n²).
+ * @param m Matriz a libertar.
+ * @param n Dimensão.
+ */
 void deleteMatrix(double **m, int n);
 
+/**
+ * @brief Cria uma cópia profunda do grafo por valor.
+ * * Duplica vértices, arestas, flags auxiliares e ligações reverse/path.
+ * @complexity O(E).
+ * @param sourceGraph Grafo de origem.
+ * @return Novo grafo independente.
+ */
+template <class T>
+Graph<T> copyGraphByValue(const Graph<T> &sourceGraph);
 
-/************************* Vertex  **************************/
+/**
+ * @brief Expande um vértice na BFS de fluxo se houver capacidade residual.
+ * @complexity O(1).
+ * @param q Fila BFS.
+ * @param e Aresta que chega a w.
+ * @param w Vértice candidato.
+ * @param residual Capacidade residual em e.
+ */
+template <class T>
+void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual);
+
+/**
+ * @brief Procura um caminho de aumento (BFS) num grafo de fluxo.
+ * @complexity O(E).
+ * @param g Grafo de fluxo.
+ * @param s Vértice fonte.
+ * @param t Vértice destino.
+ * @return true se t for alcançável a partir de s com capacidade residual.
+ */
+template <class T>
+bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t);
+
+/**
+ * @brief Calcula o mínimo residual ao longo do caminho s→t definido por getPath().
+ * @complexity O(V).
+ * @param s Fonte.
+ * @param t Destino.
+ * @return Fluxo máximo admissível no caminho (gargalo).
+ */
+template <class T>
+double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t);
+
+/**
+ * @brief Aumenta o fluxo ao longo do caminho atual em f unidades.
+ * @complexity O(V).
+ * @param s Fonte.
+ * @param t Destino.
+ * @param f Fluxo a adicionar.
+ */
+template <class T>
+void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f);
+
+/**
+ * @brief Edmonds-Karp (opcional, módulo AEAD; não usado na alocação de registos).
+ * @complexity O(V · E²).
+ * @param g Grafo de fluxo.
+ * @param source Identificador da fonte.
+ * @param target Identificador do sumidouro.
+ */
+template <class T>
+void edmondsKarp(Graph<T> *g, T source, T target);
+
+/************************* Implementações (templates) **************************/
 
 template <class T>
 Vertex<T>::Vertex(T in): info(in) {}
-/*
- * Auxiliary function to add an outgoing edge to a vertex (this),
- * with a given destination vertex (d) and edge weight (w).
- */
+
 template <class T>
 Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w) {
     auto newEdge = new Edge<T>(this, d, w);
@@ -222,11 +393,6 @@ Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w) {
     return newEdge;
 }
 
-/*
- * Auxiliary function to remove an outgoing edge (with a given destination (d))
- * from a vertex (this).
- * Returns true if successful, and false if such edge does not exist.
- */
 template <class T>
 bool Vertex<T>::removeEdge(T in) {
     bool removedEdge = false;
@@ -237,7 +403,7 @@ bool Vertex<T>::removeEdge(T in) {
         if (dest->getInfo() == in) {
             it = adj.erase(it);
             deleteEdge(edge);
-            removedEdge = true; // allows for multiple edges to connect the same pair of vertices (multigraph)
+            removedEdge = true;
         }
         else {
             it++;
@@ -246,9 +412,6 @@ bool Vertex<T>::removeEdge(T in) {
     return removedEdge;
 }
 
-/*
- * Auxiliary function to remove an outgoing edge of a vertex.
- */
 template <class T>
 void Vertex<T>::removeOutgoingEdges() {
     auto it = adj.begin();
@@ -357,7 +520,6 @@ void Vertex<T>::setPath(Edge<T> *path) {
 template <class T>
 void Vertex<T>::deleteEdge(Edge<T> *edge) {
     Vertex<T> *dest = edge->getDest();
-    // Remove the corresponding edge from the incoming list
     auto it = dest->incoming.begin();
     while (it != dest->incoming.end()) {
         if ((*it)->getOrig()->getInfo() == info) {
@@ -369,8 +531,6 @@ void Vertex<T>::deleteEdge(Edge<T> *edge) {
     }
     delete edge;
 }
-
-/********************** Edge  ****************************/
 
 template <class T>
 Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double w): orig(orig), dest(dest), weight(w) {}
@@ -420,8 +580,6 @@ void Edge<T>::setFlow(double flow) {
     this->flow = flow;
 }
 
-/********************** Graph  ****************************/
-
 template <class T>
 int Graph<T>::getNumVertex() const {
     return vertexSet.size();
@@ -432,9 +590,6 @@ std::vector<Vertex<T> *> Graph<T>::getVertexSet() const {
     return vertexSet;
 }
 
-/*
- * Auxiliary function to find a vertex with a given content.
- */
 template <class T>
 Vertex<T> * Graph<T>::findVertex(const T &in) const {
     for (auto v : vertexSet)
@@ -443,9 +598,6 @@ Vertex<T> * Graph<T>::findVertex(const T &in) const {
     return nullptr;
 }
 
-/*
- * Finds the index of the vertex with a given content.
- */
 template <class T>
 int Graph<T>::findVertexIdx(const T &in) const {
     for (unsigned i = 0; i < vertexSet.size(); i++)
@@ -453,10 +605,7 @@ int Graph<T>::findVertexIdx(const T &in) const {
             return i;
     return -1;
 }
-/*
- *  Adds a vertex with a given content or info (in) to a graph (this).
- *  Returns true if successful, and false if a vertex with that content already exists.
- */
+
 template <class T>
 bool Graph<T>::addVertex(const T &in) {
     if (findVertex(in) != nullptr)
@@ -465,11 +614,6 @@ bool Graph<T>::addVertex(const T &in) {
     return true;
 }
 
-/*
- *  Removes a vertex with a given content (in) from a graph (this), and
- *  all outgoing and incoming edges.
- *  Returns true if successful, and false if such vertex does not exist.
- */
 template <class T>
 bool Graph<T>::removeVertex(const T &in) {
     for (auto it = vertexSet.begin(); it != vertexSet.end(); it++) {
@@ -487,11 +631,6 @@ bool Graph<T>::removeVertex(const T &in) {
     return false;
 }
 
-/*
- * Adds an edge to a graph (this), given the contents of the source and
- * destination vertices and the edge weight (w).
- * Returns true if successful, and false if the source or destination vertex does not exist.
- */
 template <class T>
 bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
     auto v1 = findVertex(sourc);
@@ -502,11 +641,6 @@ bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
     return true;
 }
 
-/*
- * Removes an edge from a graph (this).
- * The edge is identified by the source (sourc) and destination (dest) contents.
- * Returns true if successful, and false if such edge does not exist.
- */
 template <class T>
 bool Graph<T>::removeEdge(const T &sourc, const T &dest) {
     Vertex<T> * srcVertex = findVertex(sourc);
@@ -609,42 +743,17 @@ Graph<T> copyGraphByValue(const Graph<T> &sourceGraph) {
     return copiedGraph;
 }
 
-// Function to test the given vertex 'w' and visit it if conditions are met
-/**
- * @brief Testa um vértice e adiciona-o à fila BFS de pesquisa se for elegível.
- * * Usado pelo BFS (findAugmentingPath) para visitar nós não percorridos caso haja 
- * capacidade residual para passar fluxo.
- * @complexity O(1) de tempo e espaço.
- * * @param q Fila de processamento BFS.
- * @param e Aresta que chega ao vértice.
- * @param w Vértice destino sendo testado.
- * @param residual Capacidade residual calculada.
- */
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
-    // Check if the vertex 'w' is not visited and there is residual capacity
     if (! w->isVisited() && residual > 0) {
-        // Mark 'w' as visited, set the path through which it was reached, and enqueue it
         w->setVisited(true);
         w->setPath(e);
         q.push(w);
     }
 }
 
-/**
- * @brief Encontra um caminho de aumento num grafo de fluxo utilizando uma pesquisa BFS.
- * * Explora a rede de fluxos atual partindo do ponto inicial 's' e tentado chegar
- * a 't' procurando arestas com capacidade residual válida. 
- * @complexity O(V + E) onde V é o número de Vértices e E o número de Arestas do grafo.
- * * @param g Apontador para o grafo.
- * @param s Vértice de origem (source).
- * @param t Vértice de destino (target ou sink).
- * @return true se foi encontrado um caminho até ao target, false caso contrário.
- */
-// Function to find an augmenting path using Breadth-First Search
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
-    // Mark all vertices as not visited
     for(Vertex<T>* v : g->getVertexSet()) {
         v->setVisited(false);
         v->setPath(nullptr);
@@ -666,20 +775,9 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         if(t->isVisited()){break;}
     }
 
-    // Return true if a path to the target is found, false otherwise
     return t->isVisited();
 }
 
-/**
- * @brief Calcula a capacidade mínima residual ao longo de um caminho encontrado.
- * * Retraça o caminho a partir do target (t) pelo pointer guardado em getPath(), até
- * chegar à origem (s), para definir o gargalo limitador de fluxo.
- * @complexity O(V) no pior caso de tempo (tamanho do caminho).
- * * @param s Vértice de origem.
- * @param t Vértice de destino do qual se faz o backtracking do caminho.
- * @return double Valor numérico representando o fluxo máximo capaz de passar pelo caminho.
- */
-// Function to find the minimum residual capacity along the augmenting path
 template <class T>
 double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t) {
     double f = INF;
@@ -693,20 +791,9 @@ double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t) {
         if(residual < f){f = residual;}
     }
 
-    // Return the minimum residual capacity
     return f;
 }
 
-/**
- * @brief Atualiza a quantidade de fluxo nas arestas ao longo do caminho descoberto.
- * * Efetua a atualização somando fluxo às direções normais do caminho ou subtraindo 
- * caso atravesse arestas residuais invertidas.
- * @complexity O(V) no pior caso (tamanho do caminho).
- * * @param s Vértice de origem.
- * @param t Vértice de destino (sink).
- * @param f O valor de fluxo de aumento a aplicar no caminho.
- */
-// Function to augment flow along the augmenting path with the given flow value
 template <class T>
 void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
    
@@ -719,20 +806,8 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
 
 }
 
-/**
- * @brief Aplica o algoritmo de fluxo máximo Edmonds-Karp a um grafo.
- * * Determina o fluxo máximo que pode ser encaminhado no grafo partindo de source 
- * para target utilizando travessias contínuas BFS (caminhos mais curtos de augmentation).
- * Este algoritmo é a base da afetação das revisões no vosso projeto.
- * @complexity O(V * E^2) onde V é o número de vértices e E o número de arestas.
- * * @param g Apontador para o grafo alvo.
- * @param source Conteúdo que identifica o vértice "Source/Super Source".
- * @param target Conteúdo que identifica o vértice "Target/Super Target".
- */
-// Main function implementing the Edmonds-Karp algorithm
 template <class T>
 void edmondsKarp(Graph<T> *g, T source, T target) {
-    // Find source and target vertices in the graph
     Vertex<T>* s = g->findVertex(source);
     Vertex<T>* t = g->findVertex(target);
 
@@ -773,7 +848,5 @@ bool Graph<T>::removeVertexIncomming(const T &in) {
     }
     return false;
 }
-
-
 
 #endif /* DA_TP_CLASSES_GRAPH */

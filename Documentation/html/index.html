@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.9.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>DA Graph Coloring - Grupo 05: Main Page</title>
+<title>DA Graph Coloring - Grupo 05: DA Graph Coloring: Register Allocation</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -60,11 +60,122 @@ $(function() {
 </iframe>
 </div>
 
-<div class="header">
+<div class="PageDoc"><div class="header">
   <div class="headertitle">
-<div class="title">DA Graph Coloring - Grupo 05 Documentation</div>  </div>
+<div class="title">DA <a class="el" href="classGraph.html" title="Grafo orientado genérico armazenado em listas de adjacência.">Graph</a> Coloring: Register Allocation </div>  </div>
 </div><!--header-->
 <div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_README"></a></p>
+<h1><a class="anchor" id="autotoc_md1"></a>
+Authors</h1>
+<ul>
+<li>Antonio Faria</li>
+<li>Dalton Djoesman</li>
+<li>Isaac Santos</li>
+<li><b>Group:</b> DA2026_PRJ2_T13_G05</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md2"></a>
+Features</h1>
+<ul>
+<li>Parse live ranges and register/algorithm configuration from text files.</li>
+<li>Build interference webs (<a class="el" href="classUFDS.html" title="Estrutura Union-Find para agrupar conjuntos disjuntos de live ranges.">UFDS</a> merge) and the interference graph.</li>
+<li>Allocate registers using <b>basic</b>, <b>spilling</b>, <b>splitting</b>, or <b>free</b> (basic vs DSATUR) algorithms.</li>
+<li>Interactive menu or batch mode for automated testing.</li>
+<li>Export allocation results (webs, register mapping, spilled/split webs).</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md3"></a>
+Project Structure</h1>
+<p>The project is organized into several key components:</p>
+<ul>
+<li><code><a class="el" href="classData.html" title="Classe global de acesso aos dados do projeto.">Data</a></code>: Static global state (live ranges, webs, interference edges, graph, register count, algorithm type).</li>
+<li><code><a class="el" href="classParser.html" title="Lê e interpreta ficheiros de entrada do formato do projeto (ranges e registers).">Parser</a></code>: Reads range files and register/algorithm configuration files.</li>
+<li><code><a class="el" href="classBuilder.html" title="Constrói webs a partir de live ranges, arestas de interferência e o grafo final.">Builder</a></code>: Builds webs from live ranges (<code>webBuilder</code>), interference edges (<code>edgeBuilder</code>), and the graph (<code>graphBuilder</code>).</li>
+<li><code><a class="el" href="classRunner.html" title="Classe que orquestra a coloração do grafo de interferência e a alocação de registos.">Runner</a></code>: Runs register allocation (simplification, coloring, spilling, splitting).</li>
+<li><code><a class="el" href="classOutputter.html" title="Classe que gera o ficheiro de saída com webs e atribuição de registos.">Outputter</a></code>: Writes the allocation result to a text file.</li>
+<li><code><a class="el" href="classMenu.html" title="Classe principal de interação com o sistema.">Menu</a></code>: Interactive command-line interface.</li>
+<li><code>main</code>: Entry point; launches the menu or batch mode (<code>-b</code>).</li>
+<li><code><a class="el" href="Graph_8h.html" title="Estruturas de dados e algoritmos genéricos para grafos orientados.">lib/Graph.h</a></code>, <code><a class="el" href="UFDS_8h.html" title="Implementação de Union-Find Disjoint Set (UFDS) com path compression e union by rank.">lib/UFDS.h</a></code>, <code><a class="el" href="MutablePriorityQueue_8h.html" title="Fila de prioridade mutável implementada como min-heap binário.">lib/MutablePriorityQueue.h</a></code>: <a class="el" href="classGraph.html" title="Grafo orientado genérico armazenado em listas de adjacência.">Graph</a> and utility structures from the DA course.</li>
+</ul>
+<p>Example datasets are under <code>datasets/basic</code> and <code>datasets/splitting</code>. Tests are in <code>tests/</code>.</p>
+<h1><a class="anchor" id="autotoc_md4"></a>
+Compilation</h1>
+<p>This project uses CMake. Ensure you have CMake and a C++14 compiler installed.</p>
+<div class="fragment"><div class="line"># From the project root, generate the build files</div>
+<div class="line">cmake -B build</div>
+<div class="line"> </div>
+<div class="line"># Compile</div>
+<div class="line">cmake --build build</div>
+</div><!-- fragment --><p>The executable is <code>build/Graph_Coloring_DA</code> (or <code>Graph_Coloring_DA</code> in the build directory, depending on the generator).</p>
+<h1><a class="anchor" id="autotoc_md5"></a>
+Usage</h1>
+<p>The program can be run in two modes.</p>
+<h2><a class="anchor" id="autotoc_md6"></a>
+1. Interactive Mode</h2>
+<p>Run without arguments to open the menu:</p>
+<div class="fragment"><div class="line">./build/Graph_Coloring_DA</div>
+</div><!-- fragment --><p>Typical workflow:</p>
+<ol type="1">
+<li>Read ranges file.</li>
+<li>Read registers file.</li>
+<li>Build webs.</li>
+<li>Build graph (edges + vertices).</li>
+<li>Run program.</li>
+<li>Show results.</li>
+</ol>
+<p>The menu also allows viewing loaded ranges, registers, and webs.</p>
+<h2><a class="anchor" id="autotoc_md7"></a>
+2. Batch Mode</h2>
+<p>Run with <code>-b</code> and three file paths (ranges, registers, output):</p>
+<div class="fragment"><div class="line">./build/Graph_Coloring_DA -b &lt;ranges.txt&gt; &lt;registers.txt&gt; &lt;allocation.txt&gt;</div>
+</div><!-- fragment --><p>Example:</p>
+<div class="fragment"><div class="line">./build/Graph_Coloring_DA -b datasets/basic/ranges/ranges1.txt datasets/basic/registers/registers2.txt output.txt</div>
+</div><!-- fragment --><ul>
+<li><code>&lt;ranges.txt&gt;</code>: Live ranges per variable (lines with <code>+</code> / <code>-</code> markers).</li>
+<li><code>&lt;registers.txt&gt;</code>: Number of registers and algorithm (<code>basic</code>, <code>spilling</code>, <code>splitting</code>, <code>free</code>).</li>
+<li><code>&lt;allocation.txt&gt;</code>: Output path for the allocation file.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md8"></a>
+Tests</h2>
+<div class="fragment"><div class="line">bash tests/run_all_tests.sh</div>
+</div><!-- fragment --><p>Requires a built binary (<code>build/Graph_Coloring_DA</code> or <code>./Graph_Coloring_DA</code> in the project root).</p>
+<h1><a class="anchor" id="autotoc_md9"></a>
+Algorithm and Model</h1>
+<p>Register allocation is modeled as <b>graph coloring</b> on an <b>interference graph</b>: each web is a vertex; an edge means two webs cannot share the same register at overlapping program points.</p>
+<h2><a class="anchor" id="autotoc_md10"></a>
+Graph Construction</h2>
+<ol type="1">
+<li><b>Live ranges</b> are read from the ranges file (variable name, live lines, start/end markers).</li>
+<li>**<code>webBuilder</code>** merges overlapping ranges of the same variable (<a class="el" href="classUFDS.html" title="Estrutura Union-Find para agrupar conjuntos disjuntos de live ranges.">UFDS</a>) into <b>webs</b>.</li>
+<li>**<code>edgeBuilder</code>** adds interference edges between webs active on the same line (except valid start/end patterns).</li>
+<li>**<code>graphBuilder</code>** creates the graph used by the allocation algorithms.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md11"></a>
+Solving</h2>
+<p>**<code><a class="el" href="classRunner.html#a8b3dd8871c4a2a5c38b6053db6213c20" title="Executa o algoritmo de alocação configurado em Data::algorithmType.">Runner::run()</a></code>** selects the algorithm from the registers file:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Algorithm   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>basic</code>   </td><td class="markdownTableBodyNone">Chaitin-style simplification with <em>k</em> registers; fails if no vertex has degree &lt; <em>k</em>.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>spilling</code>   </td><td class="markdownTableBodyNone">Like basic, but spills the highest-degree web (mark <code>-2</code>) when stuck.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>splitting</code>   </td><td class="markdownTableBodyNone">Like basic, but splits a web into two when stuck (incremental graph update).    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>free</code>   </td><td class="markdownTableBodyNone">Colors without a fixed <em>k</em> (basic and DSATUR); picks the fewer colors; checks against <em>k</em> if set.   </td></tr>
+</table>
+<p>After simplification, vertices are <b>colored</b> in stack order (register index stored in <code><a class="el" href="classVertex.html#aeb941bcd51ef71c6101e02eaed1cae12">Vertex::num</a></code>).</p>
+<h2><a class="anchor" id="autotoc_md12"></a>
+Input Format (registers file)</h2>
+<div class="fragment"><div class="line">registers: 2</div>
+<div class="line">algorithm: basic</div>
+</div><!-- fragment --><p>Optional limit for spilling/splitting: <code>algorithm: splitting, 1</code> (max one spill/split).</p>
+<h1><a class="anchor" id="autotoc_md13"></a>
+Documentation</h1>
+<p>API documentation (Doxygen):</p>
+<div class="fragment"><div class="line">doxygen Doxyfile</div>
+</div><!-- fragment --><p>Open <code>Documentation/html/index.html</code>. For PDF: <code>make -C Documentation/latex</code>. </p>
+</div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

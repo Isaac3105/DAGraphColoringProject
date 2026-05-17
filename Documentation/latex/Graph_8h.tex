@@ -1,0 +1,238 @@
+\hypertarget{Graph_8h}{}\doxysection{lib/\+Graph.h File Reference}
+\label{Graph_8h}\index{lib/Graph.h@{lib/Graph.h}}
+
+
+Estruturas de dados e algoritmos genéricos para grafos orientados.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$queue$>$}\newline
+{\ttfamily \#include $<$limits$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include \char`\"{}Mutable\+Priority\+Queue.\+h\char`\"{}}\newline
+Include dependency graph for Graph.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classVertex}{Vertex$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em Vértice genérico de um grafo orientado. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classEdge}{Edge$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em Aresta orientada entre dois vértices. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classGraph}{Graph$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em Grafo orientado genérico armazenado em listas de adjacência. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{Graph_8h_a12c2040f25d8e3a7b9e1c2024c618cb6}{INF}}~std\+::numeric\+\_\+limits$<$double$>$\+::max()
+\begin{DoxyCompactList}\small\item\em Valor sentinela para capacidade residual infinita nos algoritmos de fluxo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{Graph_8h_ad56527992afe31a371065e795da57d25}{delete\+Matrix}} (int $\ast$$\ast$m, int n)
+\begin{DoxyCompactList}\small\item\em Liberta uma matriz quadrada de inteiros n×n. @complexity O(n²). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Graph_8h_af077bc8682a1a1d97e30b08eb1131b19}{delete\+Matrix}} (double $\ast$$\ast$m, int n)
+\begin{DoxyCompactList}\small\item\em Liberta uma matriz quadrada de doubles n×n. @complexity O(n²). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T $>$ }\\\mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$ \mbox{\hyperlink{Graph_8h_a2c36e6d812bf77eb516d8734c384b859}{copy\+Graph\+By\+Value}} (const \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$ \&source\+Graph)
+\begin{DoxyCompactList}\small\item\em Cria uma cópia profunda do grafo por valor. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T $>$ }\\void \mbox{\hyperlink{Graph_8h_acb329d42a9a476d072878ef35a6a343c}{test\+And\+Visit}} (std\+::queue$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$ $>$ \&q, \mbox{\hyperlink{classEdge}{Edge}}$<$ T $>$ $\ast$e, \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$w, double residual)
+\begin{DoxyCompactList}\small\item\em Expande um vértice na BFS de fluxo se houver capacidade residual. @complexity O(1). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T $>$ }\\bool \mbox{\hyperlink{Graph_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{find\+Augmenting\+Path}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$ $\ast$g, \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$s, \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$t)
+\begin{DoxyCompactList}\small\item\em Procura um caminho de aumento (BFS) num grafo de fluxo. @complexity O(\+E). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T $>$ }\\double \mbox{\hyperlink{Graph_8h_ab38647bac4738e296aba7b1bc4744835}{find\+Min\+Residual\+Along\+Path}} (\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$s, \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$t)
+\begin{DoxyCompactList}\small\item\em Calcula o mínimo residual ao longo do caminho s→t definido por get\+Path(). @complexity O(\+V). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T $>$ }\\void \mbox{\hyperlink{Graph_8h_a9813dc412187df7cc322afea1283c22c}{augment\+Flow\+Along\+Path}} (\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$s, \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$t, double f)
+\begin{DoxyCompactList}\small\item\em Aumenta o fluxo ao longo do caminho atual em f unidades. @complexity O(\+V). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T $>$ }\\void \mbox{\hyperlink{Graph_8h_a545b76fa760ad102592428e46b18808d}{edmonds\+Karp}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$ $\ast$g, T source, T target)
+\begin{DoxyCompactList}\small\item\em Edmonds-\/\+Karp (opcional, módulo AEAD; não usado na alocação de registos). @complexity O(V · E²). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Estruturas de dados e algoritmos genéricos para grafos orientados. 
+
+
+\begin{DoxyItemize}
+\item Fornece vértices, arestas e operações de manipulação usadas no grafo de interferência do projeto (webs como vértices, interferências como arestas). Inclui funções opcionais de fluxo do módulo de AEAD (não utilizadas na alocação de registos deste projeto).
+\item Projeto\+: Coloração de Grafos / Alocação de Registos (DA) Autores\+: Antonio Faria, Dalton Djoesman, Isaac Santos Grupo\+: DA2026\+\_\+\+PRJ2\+\_\+\+T13\+\_\+\+G05 
+\end{DoxyItemize}
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{Graph_8h_a12c2040f25d8e3a7b9e1c2024c618cb6}\label{Graph_8h_a12c2040f25d8e3a7b9e1c2024c618cb6}} 
+\index{Graph.h@{Graph.h}!INF@{INF}}
+\index{INF@{INF}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{INF}{INF}}
+{\footnotesize\ttfamily \#define INF~std\+::numeric\+\_\+limits$<$double$>$\+::max()}
+
+
+
+Valor sentinela para capacidade residual infinita nos algoritmos de fluxo. 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{Graph_8h_a9813dc412187df7cc322afea1283c22c}\label{Graph_8h_a9813dc412187df7cc322afea1283c22c}} 
+\index{Graph.h@{Graph.h}!augmentFlowAlongPath@{augmentFlowAlongPath}}
+\index{augmentFlowAlongPath@{augmentFlowAlongPath}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{augmentFlowAlongPath()}{augmentFlowAlongPath()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void augment\+Flow\+Along\+Path (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$}]{s,  }\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$}]{t,  }\item[{double}]{f }\end{DoxyParamCaption})}
+
+
+
+Aumenta o fluxo ao longo do caminho atual em f unidades. @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & Fonte. \\
+\hline
+{\em t} & Destino. \\
+\hline
+{\em f} & Fluxo a adicionar. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{Graph_8h_a2c36e6d812bf77eb516d8734c384b859}\label{Graph_8h_a2c36e6d812bf77eb516d8734c384b859}} 
+\index{Graph.h@{Graph.h}!copyGraphByValue@{copyGraphByValue}}
+\index{copyGraphByValue@{copyGraphByValue}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{copyGraphByValue()}{copyGraphByValue()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+\mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$ copy\+Graph\+By\+Value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$ \&}]{source\+Graph }\end{DoxyParamCaption})}
+
+
+
+Cria uma cópia profunda do grafo por valor. 
+
+
+\begin{DoxyItemize}
+\item Duplica vértices, arestas, flags auxiliares e ligações reverse/path. @complexity O(\+E). 
+\begin{DoxyParams}{Parameters}
+{\em source\+Graph} & Grafo de origem. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Novo grafo independente. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\mbox{\Hypertarget{Graph_8h_af077bc8682a1a1d97e30b08eb1131b19}\label{Graph_8h_af077bc8682a1a1d97e30b08eb1131b19}} 
+\index{Graph.h@{Graph.h}!deleteMatrix@{deleteMatrix}}
+\index{deleteMatrix@{deleteMatrix}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{deleteMatrix()}{deleteMatrix()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void delete\+Matrix (\begin{DoxyParamCaption}\item[{double $\ast$$\ast$}]{m,  }\item[{int}]{n }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Liberta uma matriz quadrada de doubles n×n. @complexity O(n²). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Matriz a libertar. \\
+\hline
+{\em n} & Dimensão. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{Graph_8h_ad56527992afe31a371065e795da57d25}\label{Graph_8h_ad56527992afe31a371065e795da57d25}} 
+\index{Graph.h@{Graph.h}!deleteMatrix@{deleteMatrix}}
+\index{deleteMatrix@{deleteMatrix}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{deleteMatrix()}{deleteMatrix()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void delete\+Matrix (\begin{DoxyParamCaption}\item[{int $\ast$$\ast$}]{m,  }\item[{int}]{n }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Liberta uma matriz quadrada de inteiros n×n. @complexity O(n²). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Matriz a libertar. \\
+\hline
+{\em n} & Dimensão. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{Graph_8h_a545b76fa760ad102592428e46b18808d}\label{Graph_8h_a545b76fa760ad102592428e46b18808d}} 
+\index{Graph.h@{Graph.h}!edmondsKarp@{edmondsKarp}}
+\index{edmondsKarp@{edmondsKarp}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{edmondsKarp()}{edmondsKarp()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void edmonds\+Karp (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$ $\ast$}]{g,  }\item[{T}]{source,  }\item[{T}]{target }\end{DoxyParamCaption})}
+
+
+
+Edmonds-\/\+Karp (opcional, módulo AEAD; não usado na alocação de registos). @complexity O(V · E²). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Grafo de fluxo. \\
+\hline
+{\em source} & Identificador da fonte. \\
+\hline
+{\em target} & Identificador do sumidouro. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{Graph_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}\label{Graph_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}} 
+\index{Graph.h@{Graph.h}!findAugmentingPath@{findAugmentingPath}}
+\index{findAugmentingPath@{findAugmentingPath}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{findAugmentingPath()}{findAugmentingPath()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+bool find\+Augmenting\+Path (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ T $>$ $\ast$}]{g,  }\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$}]{s,  }\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$}]{t }\end{DoxyParamCaption})}
+
+
+
+Procura um caminho de aumento (BFS) num grafo de fluxo. @complexity O(\+E). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Grafo de fluxo. \\
+\hline
+{\em s} & Vértice fonte. \\
+\hline
+{\em t} & Vértice destino. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true se t for alcançável a partir de s com capacidade residual. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{Graph_8h_ab38647bac4738e296aba7b1bc4744835}\label{Graph_8h_ab38647bac4738e296aba7b1bc4744835}} 
+\index{Graph.h@{Graph.h}!findMinResidualAlongPath@{findMinResidualAlongPath}}
+\index{findMinResidualAlongPath@{findMinResidualAlongPath}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{findMinResidualAlongPath()}{findMinResidualAlongPath()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+double find\+Min\+Residual\+Along\+Path (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$}]{s,  }\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$}]{t }\end{DoxyParamCaption})}
+
+
+
+Calcula o mínimo residual ao longo do caminho s→t definido por get\+Path(). @complexity O(\+V). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & Fonte. \\
+\hline
+{\em t} & Destino. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Fluxo máximo admissível no caminho (gargalo). 
+\end{DoxyReturn}
+\mbox{\Hypertarget{Graph_8h_acb329d42a9a476d072878ef35a6a343c}\label{Graph_8h_acb329d42a9a476d072878ef35a6a343c}} 
+\index{Graph.h@{Graph.h}!testAndVisit@{testAndVisit}}
+\index{testAndVisit@{testAndVisit}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{testAndVisit()}{testAndVisit()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+void test\+And\+Visit (\begin{DoxyParamCaption}\item[{std\+::queue$<$ \mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$ $>$ \&}]{q,  }\item[{\mbox{\hyperlink{classEdge}{Edge}}$<$ T $>$ $\ast$}]{e,  }\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ T $>$ $\ast$}]{w,  }\item[{double}]{residual }\end{DoxyParamCaption})}
+
+
+
+Expande um vértice na BFS de fluxo se houver capacidade residual. @complexity O(1). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & Fila BFS. \\
+\hline
+{\em e} & Aresta que chega a w. \\
+\hline
+{\em w} & Vértice candidato. \\
+\hline
+{\em residual} & Capacidade residual em e. \\
+\hline
+\end{DoxyParams}
